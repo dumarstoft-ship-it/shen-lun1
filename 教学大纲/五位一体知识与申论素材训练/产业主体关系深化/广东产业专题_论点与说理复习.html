@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>广东产业专题 · 论点与说理复习</title>
+<style>
+:root {
+  /* 版式：左侧八模块目录 + 右侧大纲正文；层级靠字号、字重和缩进区分，不靠色块。 */
+  --bg: #F8F8F6;
+  --surface: #FFFFFF;
+  --fg: #1C1F26;
+  --muted: #5B626E;
+  --faint: #8C929C;
+  --line: #E2E4E8;
+  --accent: #27467F;
+  --accent-soft: rgba(39,70,127,.08);
+  --weak: #B2412B;
+  --fav: #A8740C;
+  --mark: #FFEFA8;
+  --mark-fg: #1C1F26;
+  --scrim: rgba(20,24,32,.36);
+  --shadow: 0 6px 24px rgba(20,24,32,.12);
+  --sans: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14161A; --surface: #1A1D22; --fg: #E3E5E9; --muted: #A0A7B2; --faint: #7A808B; --line: #2B2F37;
+    --accent: #93B2EE; --accent-soft: rgba(147,178,238,.10); --weak: #EF8C74; --fav: #E2B54A;
+    --mark: #5B4C14; --mark-fg: #FFF4C7; --scrim: rgba(0,0,0,.55); --shadow: 0 8px 28px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14161A; --surface: #1A1D22; --fg: #E3E5E9; --muted: #A0A7B2; --faint: #7A808B; --line: #2B2F37;
+  --accent: #93B2EE; --accent-soft: rgba(147,178,238,.10); --weak: #EF8C74; --fav: #E2B54A;
+  --mark: #5B4C14; --mark-fg: #FFF4C7; --scrim: rgba(0,0,0,.55); --shadow: 0 8px 28px rgba(0,0,0,.5);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 120px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.75; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+[hidden] { display: none !important; }
+svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+
+/* 顶栏 */
+.top { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.top-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); }
+.brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.brand h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.brand span { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.tocbtn { display: none; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; }
+.modes { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.modes button { padding: 6px 14px; font-size: 14px; color: var(--muted); }
+.modes button + button { border-left: 1px solid var(--line); }
+.modes button[aria-pressed="true"] { background: var(--accent); color: var(--surface); font-weight: 600; }
+.search { position: relative; flex: 1 1 220px; max-width: 360px; margin-left: auto; }
+.search input { width: 100%; padding: 6px 30px 6px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); font-size: 14px; }
+.search input::placeholder { color: var(--faint); }
+.search .clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); color: var(--faint); font-size: 16px; line-height: 1; padding: 2px 4px; }
+.theme-mini { display: none; }
+.theme { font-size: 13px; color: var(--muted); padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; white-space: nowrap; }
+
+/* 工具行 */
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 9px max(16px, env(safe-area-inset-left, 0px)); font-size: 13.5px; }
+.tools .grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
+.tools .lbl { color: var(--faint); margin-right: 2px; }
+.tools button { padding: 3px 8px; border-radius: 5px; color: var(--muted); }
+.tools button:hover { color: var(--fg); background: var(--accent-soft); }
+.tools button[aria-pressed="true"] { color: var(--accent); font-weight: 600; background: var(--accent-soft); }
+.tools .n { font-variant-numeric: tabular-nums; margin-left: 2px; }
+
+/* 主体布局 */
+.layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); }
+.toc { position: sticky; top: var(--top-h, 96px); align-self: start; height: calc(100vh - var(--top-h, 96px)); overflow: auto; padding: 18px 10px 24px max(12px, env(safe-area-inset-left, 0px)); border-right: 1px solid var(--line); }
+.toc h2 { margin: 0 0 8px 8px; font-size: 12.5px; font-weight: 600; letter-spacing: .12em; color: var(--faint); }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; gap: 4px; align-items: baseline; padding: 6px 8px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 14.5px; line-height: 1.45; }
+.toc a:hover { background: var(--accent-soft); color: var(--fg); }
+.toc a.on { color: var(--accent); font-weight: 600; }
+.toc .wk { font-size: 11.5px; color: var(--weak); font-variant-numeric: tabular-nums; }
+.main { min-width: 0; padding: 22px max(16px, env(safe-area-inset-right, 0px)) 80px 40px; }
+.col { max-width: 47em; }
+.hint { margin: 0 0 22px; font-size: 13.5px; color: var(--muted); }
+
+/* 模块 */
+.mod { padding: 6px 0 34px; border-bottom: 1px solid var(--line); margin-bottom: 30px; }
+.mod:last-child { border-bottom: 0; }
+.mod-head { display: flex; align-items: baseline; gap: 10px; }
+.mod-h, .asp-h { margin: 0; font-size: inherit; font-weight: inherit; }
+.mod-toggle { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.mod-no { font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--faint); white-space: nowrap; }
+.mod-name { margin: 0; font-size: 23px; line-height: 1.35; font-weight: 700; color: var(--fg); }
+.caret { display: inline-flex; width: 1.1em; flex: none; color: var(--muted); align-self: center; }
+.caret svg.i { width: 13px; height: 13px; stroke-width: 2.2; vertical-align: 0; }
+[aria-expanded="true"] > .caret svg { transform: rotate(90deg); }
+.thesis-wrap { margin: 12px 0 4px; }
+.k { font-size: 12.5px; font-weight: 600; letter-spacing: .1em; color: var(--faint); }
+.thesis { margin: 2px 0 0; font-size: 20.5px; line-height: 1.6; font-weight: 700; color: var(--accent); }
+.question { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
+.mod-body { margin-top: 18px; }
+
+/* 方面 */
+.asp { margin: 0 0 22px; }
+.asp-toggle { display: flex; align-items: baseline; gap: 6px; width: 100%; }
+.asp-name { margin: 0; font-size: 17.5px; font-weight: 700; line-height: 1.5; }
+.asp-count { font-size: 12.5px; color: var(--faint); font-weight: 400; }
+.asp-body { margin-top: 8px; }
+
+/* 论点 */
+.pt { margin: 0 0 12px; }
+.pt-line { display: flex; align-items: flex-start; gap: 6px; }
+.pt-toggle, .pt-reveal { flex: 1; min-width: 0; display: grid; grid-template-columns: 2.1em minmax(0, 1fr); align-items: baseline; }
+.num { color: var(--faint); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pt-text { font-size: 17px; line-height: 1.72; font-weight: 600; }
+@media (hover: hover) { .pt-toggle:hover .pt-text { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; } }
+.pt.is-weak > .pt-line .num { color: var(--weak); }
+.cue { font-size: 15.5px; color: var(--muted); }
+.cue-small { display: block; font-size: 13px; color: var(--faint); font-weight: 400; margin-bottom: 1px; }
+.reveal-hint { display: inline-block; margin-left: 8px; font-size: 12.5px; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 6px; line-height: 1.6; }
+.hidden-thesis { display: inline-flex; gap: 8px; align-items: baseline; font-size: 16px; color: var(--muted); }
+.acts { display: inline-flex; gap: 2px; flex: none; padding-top: 3px; }
+.act { width: 28px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 5px; color: var(--faint); }
+.act:hover { background: var(--accent-soft); color: var(--fg); }
+.act.fav-on { color: var(--fav); }
+.act.fav-on svg { fill: currentColor; }
+.act.weak-on { color: var(--weak); }
+.act.weak-on svg { fill: currentColor; }
+.pt-body { margin: 6px 0 4px 2.1em; padding-left: 14px; border-left: 1px solid var(--line); }
+.sub .pt-body { margin-left: 2.4em; }
+.sub .num { font-weight: 500; }
+.sub .pt-text { font-size: 16px; }
+.subs { margin: 12px 0 4px; }
+.src-line { font-size: 12.5px; color: var(--faint); margin: 2px 0 8px; }
+.layer { margin: 4px 0 12px; }
+.layer > h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 600; letter-spacing: .1em; color: var(--faint); }
+.sent { position: relative; display: flex; gap: 6px; align-items: flex-start; margin: 0 0 6px; }
+.sent > p { margin: 0; flex: 1; min-width: 0; font-size: 15.5px; line-height: 1.85; }
+.sent .acts { visibility: hidden; padding-top: 0; }
+.sent:hover .acts, .sent:focus-within .acts, .sent.on .acts { visibility: visible; }
+.from { font-size: 12px; color: var(--faint); margin-left: 4px; white-space: nowrap; }
+dl.terms { margin: 0; }
+dl.terms > div { margin: 0 0 4px; font-size: 15px; line-height: 1.75; }
+dl.terms dt { display: inline; font-weight: 600; }
+dl.terms dt::after { content: "　"; }
+dl.terms dd { display: inline; margin: 0; color: var(--muted); }
+.gap { font-size: 14px; color: var(--muted); margin: 2px 0 8px; }
+.see { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; margin: 0 0 8px; }
+.see a { color: var(--accent); text-decoration: none; }
+.see a:hover { text-decoration: underline; }
+.l4 { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 4px; font-size: 13.5px; }
+.l4 button { color: var(--accent); }
+.l4 button[aria-expanded="true"] { font-weight: 600; }
+.l4-body { margin: 6px 0 12px; padding-left: 12px; font-size: 15px; }
+.case { margin: 0 0 12px; }
+.case h5 { margin: 0 0 2px; font-size: 15px; font-weight: 600; }
+.case p { margin: 0 0 4px; line-height: 1.8; color: var(--fg); }
+.meta { font-size: 12.5px; color: var(--faint); }
+.off { margin: 0 0 14px; }
+.quote { font-family: var(--serif); font-size: 16px; line-height: 1.8; }
+.quote.para { font-family: var(--sans); font-size: 15px; }
+.tag { display: inline-block; font-size: 11.5px; line-height: 1.5; padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); margin-right: 6px; vertical-align: 1px; white-space: nowrap; }
+.tag.official { color: var(--accent); border-color: var(--accent); }
+.off .note, .off .use { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); line-height: 1.75; }
+.off .use::before { content: "用法　"; color: var(--faint); font-size: 12.5px; }
+.use-list { margin: 0; padding-left: 1.2em; }
+.use-list li { margin: 0 0 4px; line-height: 1.8; }
+
+/* 模块末尾的写作调用等 */
+.blocks { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.blk-toggle { font-size: 14.5px; font-weight: 600; color: var(--muted); display: flex; gap: 6px; align-items: baseline; }
+.blk-toggle:hover { color: var(--fg); }
+.blk-body { margin: 6px 0 10px 1.6em; }
+.wr { display: flex; gap: 6px; align-items: flex-start; margin: 0 0 8px; }
+.wr .wtype { flex: none; width: 4.6em; font-size: 12.5px; color: var(--faint); padding-top: 4px; }
+.wr p { margin: 0; flex: 1; min-width: 0; font-size: 15.5px; line-height: 1.8; }
+.wr .acts { visibility: hidden; padding-top: 0; }
+.wr:hover .acts, .wr:focus-within .acts, .wr.on .acts { visibility: visible; }
+
+/* 总览 */
+.ov { padding: 4px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.ov:last-of-type { border-bottom: 0; }
+.ov .mod-name { font-size: 21px; }
+.ov .thesis { font-size: 18.5px; margin-top: 6px; }
+.ov-index { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.ov-index li { font-size: 14px; }
+.ov-index button { color: var(--muted); padding: 1px 0; }
+.ov-index button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.ov-meta { margin-top: 6px; font-size: 13px; color: var(--faint); }
+.boundary { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
+.closing { margin-top: 10px; }
+.closing h2 { font-size: 18px; margin: 0 0 8px; }
+.closing p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.85; }
+.close-grid { margin: 0 0 12px; }
+.close-grid > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.close-grid dt { font-weight: 600; }
+.close-grid dd { margin: 0; color: var(--fg); }
+
+/* 收藏、不熟悉、搜索结果 */
+.list-head { margin: 0 0 6px; font-size: 20px; }
+.empty { color: var(--muted); font-size: 15px; }
+.fav-item { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: flex-start; }
+.fav-item p { margin: 0; font-size: 16px; line-height: 1.8; }
+.fav-item .meta { display: block; margin-top: 2px; }
+.fav-item .acts { padding-top: 2px; }
+.grp-title { margin: 22px 0 4px; font-size: 14px; color: var(--faint); font-weight: 600; letter-spacing: .08em; }
+.results { position: fixed; z-index: 40; left: 0; right: 0; top: var(--top-h, 96px); bottom: 0; overflow: auto; background: var(--bg); padding: 16px max(16px, env(safe-area-inset-right, 0px)) 60px max(16px, env(safe-area-inset-left, 0px)); }
+.results .col { margin: 0 auto; }
+.res { display: block; width: 100%; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.res:hover { background: var(--accent-soft); }
+.res .meta { display: block; }
+.res .snip { font-size: 15px; line-height: 1.75; }
+mark { background: var(--mark); color: var(--mark-fg); border-radius: 2px; padding: 0 1px; }
+.flash { background: var(--mark); color: var(--mark-fg); border-radius: 3px; }
+
+/* 抽屉目录、提示 */
+.scrim { position: fixed; inset: 0; z-index: 50; background: var(--scrim); }
+.toast { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 14px; box-shadow: var(--shadow); max-width: calc(100% - 32px); }
+
+@media (max-width: 1023px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .toc { position: fixed; z-index: 51; top: 0; bottom: 0; left: 0; width: min(300px, 86vw); height: auto; background: var(--surface); box-shadow: var(--shadow); border-right: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 18px); display: none; }
+  .toc.open { display: block; }
+  .tocbtn { display: inline-block; }
+  .main { padding-left: max(16px, env(safe-area-inset-left, 0px)); }
+}
+@media (max-width: 640px) {
+  .brand span { display: none; }
+  .brand h1 { font-size: 16px; }
+  .top-in { gap: 8px 10px; }
+  .top-in > .theme { display: none; }
+  .tools { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; gap: 4px 10px; }
+  .tools::-webkit-scrollbar { display: none; }
+  .tools .grp { flex-wrap: nowrap; }
+  .tools .lbl { display: none; }
+  .tools .theme-mini { display: inline-block; padding: 3px 8px; }
+  .modes button { padding: 6px 11px; }
+  .search { order: 5; flex-basis: 100%; max-width: none; margin-left: 0; }
+  .mod-name { font-size: 21px; }
+  .thesis { font-size: 18.5px; }
+  .pt-text { font-size: 16.5px; }
+  .pt-body { margin-left: 1.2em; padding-left: 10px; }
+  .sub .pt-body { margin-left: 1.2em; }
+  .main { padding-top: 16px; }
+  .act { width: 30px; height: 30px; }
+}
+@media (hover: none) {
+  .sent .acts, .wr .acts { visibility: visible; opacity: .55; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <button class="tocbtn" id="tocBtn" aria-controls="toc" aria-expanded="false">目录</button>
+    <div class="brand"><h1>广东产业专题</h1><span>论点与说理复习 · 八模块</span></div>
+    <div class="modes" role="group" aria-label="浏览模式">
+      <button data-mode="overview" aria-pressed="false">总览</button>
+      <button data-mode="study" aria-pressed="true">学习</button>
+      <button data-mode="recall" aria-pressed="false">回忆</button>
+    </div>
+    <div class="search">
+      <input id="q" type="search" placeholder="搜索全文，含折叠内容（按 / 聚焦）" aria-label="搜索全文" autocomplete="off">
+      <button class="clear" id="qClear" aria-label="清空搜索" hidden>×</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换浅色深色">跟随系统</button>
+  </div>
+  <div class="tools" id="tools">
+    <div class="grp" role="group" aria-label="筛选">
+      <span class="lbl">看</span>
+      <button data-filter="all" aria-pressed="true">全部</button>
+      <button data-filter="fav" aria-pressed="false">收藏<span class="n" id="favN"></span></button>
+      <button data-filter="weak" aria-pressed="false">不熟悉<span class="n" id="weakN"></span></button>
+    </div>
+    <div class="grp" id="expandGrp" role="group" aria-label="展开与折叠">
+      <span class="lbl">层级</span>
+      <button data-act="level2">只看论点</button>
+      <button data-act="expandAll">全部展开</button>
+      <button data-act="collapseAll">全部折叠</button>
+      <button data-act="expandCur">展开当前模块</button>
+    </div>
+    <button class="theme theme-mini" aria-label="切换浅色深色">跟随系统</button>
+    <div class="grp" id="recallGrp" role="group" aria-label="回忆" hidden>
+      <span class="lbl">回忆</span>
+      <button data-act="revealAll">全部显示</button>
+      <button data-act="hideAll">全部遮住</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="八模块目录">
+    <h2>八个模块</h2>
+    <ol id="tocList"></ol>
+  </nav>
+  <main class="main" id="main"><div class="col" id="content"></div></main>
+</div>
+
+<div class="results" id="results" hidden><div class="col" id="resultsCol"></div></div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script id="course-data" type="application/json">[{"no":1,"name":"两业相融与价值提升","thesis":"制造与服务相融相长，拓展产业价值创造空间。","thesisSrc":"模块一最新讲解；08命题组合中心判断","question":"产业价值可以在哪些环节产生，企业怎样提高解决客户问题的能力？","boundary":"本模块解释价值增加在哪里；不同主体如何组织，放在模块二；新技术跨过验证和量产障碍，放在模块三。","aspects":[{"name":"制造基础与服务支撑","points":[{"text":"制造业是广东的发展根基，现代服务业是制造业向价值链高端攀升的重要支撑。","src":"最新讲解","cue":"制造业、现代服务业在广东各是什么地位？","reasoning":["做强制造业就不只是让一家工厂生产得更快，也需要让研发、设计、供应链、市场和服务等方面的能力共同发挥作用。制造能力与服务能力的结合，能够增强整个产业体系的竞争力。"],"terms":[{"term":"价值链","explain":"延伸产业价值链、向价值链高端攀升"}],"official":[{"quote":"实体经济为本、制造业当家","kind":"原话","source":"孟凡利2026年1月26日广东省政府工作报告，2026年工作安排第二项","note":"当家突出制造业在广东产业发展中的骨干作用。同一项工作还部署服务业发展及其与制造业的融合，因此理解这一定位时，要把制造能力与服务支撑放回同一个产业体系。","use":"适合在开头交代广东的产业定位，也可在结尾回扣产业基础。"},{"quote":"以先进制造业为骨干的现代化产业体系","kind":"原话","source":"习近平2023年7月5日至7日在江苏考察，新华社7月7日报道","note":"骨干讲的是结构中的支撑地位，体系讲的是不同部分如何共同发挥作用。","use":"适合统领制造与服务、传统与新兴、科技与产业等多个方面。"}]},{"text":"产业竞争力不仅取决于制造能力，也取决于价值链各环节的协同水平。","src":"纸面表达","cue":"产业竞争力取决于什么？","reasoning":["讲话还从产业演进、科技革命、经济循环和民生需求等方面论述两业协同，并提出产业竞争正在从单一产品或服务的竞争向更综合的产业生态竞争演变。"],"terms":[{"term":"产业生态","explain":"完善产业生态、塑造整体竞争优势"}]}]},{"name":"服务业赋能制造业","points":[{"text":"生产性服务业向专业化、高端化发展，为制造业提质增效、转型升级提供有力支撑。","src":"最新讲解","cue":"生产性服务业怎样支撑制造业？","reasoning":[{"t":"设计影响功能与体验，软件和专业服务进入制造过程，维护运营延伸产品使用价值，服务企业又可以依据渠道、客户和数据组织产品开发。价值提升包括品质、效用、服务和经营能力，不能只用涨价或增加服务收入衡量。","from":"08命题组合"}],"terms":[{"term":"专业化分工","explain":"深化专业化分工、发展社会化专业服务"}],"official":[{"quote":"以制造业之强牵引服务业之优，以服务业之优增进制造业之强","kind":"原话","source":"黄坤明2026年2月24日在广东省高质量发展大会上的讲话","note":"这里的“牵引”与“增进”非常值得体会。前者强调制造业的需求和产业积累能够带动服务业成长，后者强调专业服务又能提升制造业的发展质量。"}],"use":["如果问“服务业怎样促进制造业发展”，则可以从需求对接、生产组织、技术支撑等方面取点，具体以材料为准。"],"subs":[{"text":"工业设计将技术、审美与市场需求融入产品开发，推动制造业由加工生产向自主创造迈进。","src":"最新讲解","cue":"工业设计让制造业发生什么转变？","gap":"这句来自模块一最新讲解，相应说理尚未归档。","see":[{"module":4,"label":"模块四 · 消费升级与文化赋能（东莞潮玩：从代工到原创设计）","aspect":"消费升级与文化赋能"},{"module":5,"label":"模块五 · 内外贸一体化（工业设计帮助企业适应新的消费需求）","aspect":"内外贸一体化"}]},{"text":"专业知识与数字技术深度融入制造过程，推动生产方式变革，提升产业发展质效。","src":"最新讲解","cue":"专业知识和数字技术进入制造过程带来什么？","reasoning":["销售部门掌握客户需求，设计部门决定产品形态，工艺人员要把设计变成可生产的要求，采购、生产和物流还需要共同安排交付。只要这些环节各自运行，就可能出现局部效率很高、整体效率却不高的情况。","数字化在这里的意义，是促进信息流通、统一业务标准、优化生产流程，使原本分散的环节能够协同起来。","但软件不等于组织能力。假如一线员工不会使用新工具，部门仍按照各自的目标办事，数据虽然进入系统，却没有进入实际决策，那么技术效果就会受到限制。","技术进步需要与管理变革、人才能力提升相配套，才能更充分地转化为现实生产力。"],"terms":[{"term":"生产方式","explain":"推动生产方式变革、促进全流程协同"}],"cases":[{"name":"番禺服装：从图纸到交付","text":["番禺的同一篇报道还提供了一个很有意思的细节：一件衬衫实际缝制的时间，十年间并没有明显缩短，但从图纸到生产交付的过程可以通过数字化大幅减少反复打样、沟通和确认的时间。"],"source":"《南方日报》2026年4月28日"}]},{"text":"质量筑牢产业发展根基，品牌拓展产业价值空间。","src":"最新讲解","cue":"质量和品牌各起什么作用？","gap":"这句来自模块一最新讲解，相应说理尚未归档。","see":[{"module":2,"label":"模块二 · 产业联盟与公共服务（行业协会：共同品牌与质量信誉）","aspect":"产业联盟与公共服务"},{"module":5,"label":"模块五 · 内外贸一体化（同线同标同质、检验检测认证、“广货行天下”）","aspect":"内外贸一体化"}]}]}]},{"name":"制造业服务化","points":[{"text":"制造业服务化推动产品供给向整体解决方案拓展，打开产业增值的新空间。","src":"最新讲解","cue":"制造业服务化把产品供给推向哪里？","reasoning":["工厂真正需要的，其实是生产经营成本的降低和能源利用效率的提升，购买设备只是实现目标的一种手段。","客户购买设备，最终希望获得的是稳定的生产能力。制造企业如果能够进一步解决客户在使用过程中遇到的问题，就有机会形成新的经营收入，也能够通过实际运行反馈改进自身产品。","制造业服务化不只是简单地增加售后服务，还意味着价值创造由单纯的产品生产向更广泛的环节延伸。"],"terms":[{"term":"价值链延伸、拓展产业增值空间","explain":"这两个词比“提高企业收益”更进一步，强调企业能够创造和获取价值的环节发生了变化。"},{"term":"系统集成","explain":"将不同设备、软件和生产环节组织成完整系统"},{"term":"服务型制造","explain":"围绕客户的实际生产需求，提供产品及持续性的专业服务"}],"cases":[{"name":"明珞装备：从生产线装备到整体解决方案","text":["2026年3月，《经济日报》报道了广州明珞装备的转型。明珞原本主要从事汽车生产线装备及系统集成业务，如今进一步向智能制造整体解决方案、设备评测、生产诊断、运行优化等服务拓展。"],"source":"《经济日报》2026年3月"},{"name":"工厂节能：自己改造还是引入专业服务","text":["一家工厂想降低能耗，它可以自行采购节能设备、组织技术改造、安排人员管理能源，也可以引入专业的能源服务企业，由后者提供相应的技术、设备整合与运营服务。"],"source":"第一讲，以南网能源为认识入口","note":"节能情境是通用示例，不补造具体合同。"}],"use":["若材料问“制造业服务化的做法”，可以归纳为延伸产品服务链条、提供整体解决方案、将制造经验转化为专业服务"],"subs":[{"text":"制造实践沉淀专业能力，推动产业经验转化为新的服务供给。","src":"最新讲解","cue":"制造经验怎样变成新的服务？","reasoning":["制造企业长期积累的生产经验，本身也可以成为一种服务产品。","广东有大量制造企业，它们在生产过程中不断提出新的技术需求，同时也提供了丰富的应用场景。服务企业能够在解决这些真实问题的过程中积累行业知识、完善技术能力，再把成熟经验推广到更多企业。","制造业发展（需求、场景、产业经验）→ 牵引服务业发展（技术、知识、专业能力）→ 反哺制造业发展。互促双强。","产业既是先进能力的使用者，也是新能力产生的源泉。"],"terms":[{"term":"能力输出","explain":"沉淀产业经验、推动制造能力与专业知识共享"}],"cases":[{"name":"美的 · 美云智数：制造经验转化为工业软件和咨询服务","text":["美的在长期制造实践中，积累了生产管理、供应链协作、质量控制、数字化转型等方面的经验。美云智数将其中能够复用的经验转化为工业软件、咨询服务和数字化解决方案，向其他企业提供服务。2026年的报道还提到，它与佛山市共建产业链转型服务平台，为装备及配件企业提供轻量化数字服务。"],"source":"清华大学互联网产业研究院2022年案例；2026年7月报道"}]}]}]},{"name":"服务业制造化","points":[{"text":"服务业制造化推动数据、设计和渠道优势向生产环节延伸，催生新的产业发展模式。","src":"最新讲解","cue":"服务业制造化把哪些优势延伸到生产？","reasoning":["传统的销售服务主要是帮助工厂把生产出来的衣服卖出去。但服务企业掌握了大量消费者需求和市场信息以后，也可以参与决定产品怎样设计、生产多少、什么时候补货。","原来主要发生在销售环节的能力，现在可以前移到生产环节，成为组织制造的能力。","市场信息能够影响生产决策，制造企业则依靠柔性生产能力回应变化的需求。两者结合，就有可能降低库存积压和供需错配的风险。"],"terms":[{"term":"供需适配","explain":"以需求牵引供给、提高供需匹配效率"}],"cases":[{"name":"希音：小批量试单与按销售返单","text":["2026年4月28日《南方日报》关于番禺服装产业的报道中，希音通过小批量试单检验市场需求，根据销售表现安排返单，并向供应商提供数字化管理工具。"],"source":"《南方日报》2026年4月28日","note":"这里对希音的讨论是对其组织生产方式的分析，不是对其统计行业归属的认定。"}],"official":[{"quote":"广东2026年两业协同行动方案提出，鼓励设计、电商等服务主体运用数据、技术和渠道优势，通过委托制造、品牌授权等方式向制造环节拓展。这就是服务业制造化的重要方向之一，并不意味着每一家服务企业都必须自己建设工厂。","kind":"转述","source":"广东2026年两业协同行动方案"}]}]},{"name":"相融相长的整体关系","points":[{"text":"制造业为服务创新提供需求与场景，专业服务又为制造升级注入知识与技术。","src":"纸面表达","cue":"制造与服务怎样双向促进？","reasoning":["制造业的发展催生专业化服务需求，服务业的成长又促进制造能力的提升。这才是“相融相长”比较完整的含义。","制造和服务不是两条各自发展的产业线。制造实践可以孕育服务能力，服务能力又可以进入制造过程，改变价值创造和产业组织方式。"],"official":[{"quote":"相融相长、耦合共生","kind":"原话","source":"黄坤明2026年2月24日在广东省高质量发展大会上的讲话，南方网2月25日刊发讲话实录","note":"相融，指进入彼此的价值创造过程；相长，指相互促进能力提升；耦合共生，强调持续关联、共同发展。制造提供需求与应用场景，服务带来专业能力，双方在互动中发展。","use":"适合两业协同的标题或中心判断。使用时要能从材料中指出双方怎样相互作用。"}]},{"text":"两业协同是产业分工深化与生产方式变革的重要体现，为产业转型升级拓展了新的空间。","src":"纸面表达","cue":"两业协同是什么变化的体现？","reasoning":["如果仅仅理解为服务业能够帮助制造业降低成本、提高效率，那么对两业协同的认识仍然有些单薄。我们还需要看到，随着产业分工不断深化，企业创造价值的方式、产业的组织方式，以及产业竞争的形态，都可能发生变化。"]}]}],"writing":[{"type":"标题","text":"以两业协同增创产业新优势","src":"教师改写"},{"type":"标题","text":"在相融相长中提升产业竞争力","src":"教师改写"},{"type":"开头","text":"制造业是广东产业发展的重要根基，既有优势需要在持续升级中巩固。推进制造业与服务业协同发展，有助于把制造能力与专业服务转化为整体竞争优势。","src":"教师改写"},{"type":"结尾","text":"推动制造与服务相融相长，将产业基础优势转化为更强的整体竞争优势。","src":"教师自拟"},{"type":"结尾","text":"以制造筑基，以服务增效，在两业相融相长中厚植产业优势，为广东高质量发展提供更有力的支撑。","src":"教师改写"}],"official":[{"quote":"增创新优势、实现新突破","kind":"原话","source":"习近平2025年11月7日至8日在广东考察，新华社11月8日报道","note":"增创尤其值得理解：既有优势要巩固，新的竞争优势也要继续培育。","use":"它适合把开头从已有成绩推进到今后任务，也适合在结尾收束发展方向。标题采用这一表达时，正文要能说明新优势究竟来自哪里。"}]},{"no":2,"name":"专业分工与产业协同","thesis":"专业分工与协同配套，共同塑造产业整体优势。","thesisSrc":"模块二讲稿；08命题组合中心判断","question":"广东不仅要有一批实力强大的企业，还要怎样建设一个具有整体竞争力的现代化产业体系？","boundary":"本模块解释组织关系。跨地区的成本收益、规则衔接等新增条件，放到模块七；中试技术过程本身，放到模块三。","aspects":[{"name":"产业集群与生态竞争","points":[{"text":"完备的产业配套和专业化分工，使单个企业能够依托整个产业体系实现发展。","src":"讲稿","cue":"企业为何不必拥有全部能力？","reasoning":["一个地方的产业体系越完备，企业能够调用的外部能力就越丰富，创新创业的门槛也有机会进一步降低。",{"t":"一家规模很小的企业，也可以借助成熟的产业体系开发复杂的产品。这并不是因为它自身突然具备了所有能力，而是因为社会化分工扩大了它能够调用的资源范围。","from":"旧讲稿05"},"反过来，越来越多的企业深耕细分领域，又会进一步丰富当地的产业配套能力。这就是产业集群能够形成自我强化效应的原因。"],"terms":[{"term":"产业配套","explain":"完善产业配套、深化专业化分工、发挥集聚效应、厚植产业生态优势"}],"cases":[{"name":"机器人创业：在集聚地区专注所长","text":["假如你现在要创业，制造一款机器人。你可能拥有很强的算法研发能力，却没有机械加工、电子元器件制造、精密检测等能力。","如果当地产业配套比较薄弱，你就需要花费大量资源寻找供应商，甚至自行建设生产设施。但如果身处深圳、东莞这样的制造业集聚地区，很多专业能力可以直接从市场上获得。","你就能够集中资源，专注于自己最擅长的环节。"],"source":"教学设例"}],"official":[{"quote":"全球竞争正由单一产品或服务的竞争，向依托产业生态的综合竞争转变。","kind":"转述","source":"黄坤明2026年2月24日在广东省高质量发展大会上的讲话","note":"这句话实际上是在解释广东的产业优势。","use":"开头可以用今年大会关于产业生态综合竞争的判断"}],"use":["如果材料写到许多企业在一个地方形成紧密联系，我们就可以用本节开头的判断来理解，而不只是说这个地方产业规模大。"]},{"text":"广东强调群链一体化发展：通过产业链协作进一步发挥产业集聚的优势。","src":"讲稿","cue":"一个园区企业多就够了吗？","reasoning":["一个园区有很多企业，只能说明具备了一定的集聚基础。如果企业之间缺少配套关系，生产服务不完善，技术、人才和信息不能充分流动，那么集聚优势就还没有充分发挥。"],"terms":[{"term":"产业集群","explain":"相关企业及机构在一定区域内集聚"},{"term":"产业链","explain":"不同生产环节之间的上下游联系"},{"term":"产业生态","explain":"企业、科研机构、专业服务、人才、资本和制度等共同构成的发展环境"}],"use":["这三个词经常出现在广东申论材料中，但各自强调的内容不同。"],"see":[{"module":7,"label":"模块七 · 产业协作与区域共同发展（产业承接：从引进单个项目走向培育完整的产业生态）","aspect":"产业承接与生态培育"},{"module":3,"label":"模块三 · 科技创新与产业应用（新兴产业规模化：产业集群培育、关键环节补链）","aspect":"产业创新：更新与开辟并重"}]}]},{"name":"龙头引领与中小企业深耕","points":[{"text":"龙头企业的引领带动与中小企业的专业化发展相互促进，推动个体优势向产业链整体优势转化。","src":"讲稿","cue":"龙头企业与中小企业是什么关系？","reasoning":["三个主体都是企业，却分别承担着不同的产业功能。","培育中小企业与培育龙头企业并不矛盾。前者增强各个细分环节的能力，后者能够将众多能力组织起来。"],"terms":[{"term":"大中小企业融通发展","explain":"强化链主带动、促进大中小企业融通发展","from":"旧讲稿05"}],"official":[{"quote":"生态主导型“头雁”企业","kind":"原话","source":"黄坤明2026年2月24日在广东省高质量发展大会上的讲话，重点培育的三类企业之一","note":"引领产业发展，组织上下游协作"},{"quote":"深耕主业的“尖兵”企业","kind":"原话","source":"黄坤明2026年2月24日在广东省高质量发展大会上的讲话，重点培育的三类企业之一","note":"深耕细分领域，形成专业能力和技术优势"},{"quote":"枢纽型“平台”企业","kind":"原话","source":"黄坤明2026年2月24日在广东省高质量发展大会上的讲话，重点培育的三类企业之一","note":"统筹生产资源，连接制造与服务主体"}],"use":["我认为这个分类本身就很适合出题。","结尾回到个体优势向整体优势转化"],"subs":[{"text":"链主企业通过开放资源、输出能力、贯通上下游，带动产业由单点突破走向全链提升。","src":"讲稿","cue":"链主企业怎样带动整条产业链？","reasoning":["假如整车企业不断提高产品质量和技术水平，但供应商仍然停留在原来的水平，那么整车企业的产品升级就会受到限制。",{"t":"链主企业之所以愿意帮助供应商提升能力，是因为供应商的能力本身就是链主竞争力的组成部分。","from":"旧讲稿05"},"链主企业不仅有动力增加采购，还会通过联合研发、技术指导、统一标准、开放数据和数字化工具等方式，帮助上下游企业提升能力。",{"t":"链主带动中小企业，既能够帮助中小企业降低转型门槛，也符合龙头企业自身的发展需要。","from":"旧讲稿05"},"链主企业的价值并不只体现为它自身的经营规模，还体现在它的产业组织能力、资源整合能力和辐射带动作用。"],"terms":[{"term":"订单牵引","explain":"这些需求能够给配套企业创造市场机会，带动相关产业发展。"},{"term":"能力带动","explain":"帮助上下游企业提升能力"},{"term":"链式改造","explain":"过去是帮助一家企业提高生产效率，现在是让一家企业的改造经验、数字工具和管理能力，通过产业链传递到更多企业，使整个产业链共同提升。这也是“由点及面、全链提升”的具体含义。"}],"cases":[{"name":"订单牵引：比亚迪扩产带来配套需求（假设）","text":["假设比亚迪扩大新能源汽车生产，就会产生对电池材料、汽车零部件、电子元器件、检测和物流服务等一系列需求。"],"source":"教学设例"},{"name":"美的：贯通上下游的协同平台","text":["2024年的公开报道显示，美的建设了贯通研发、生产、供应链、物流和用户等环节的协同平台，推动上下游企业共同开展数字化改造。"],"source":"2024年公开报道"}],"official":[{"quote":"广东2026年两业协同行动方案明确提出推广链式改造，并支持链主企业通过联合设计、标准引领、专利布局、开放场景等方式带动产业链升级。","kind":"转述","source":"广东2026年两业协同行动方案"}],"see":[{"module":6,"label":"模块六 · 绿色转型与产业竞争力（龙头企业将绿色要求向上游传递、带动供应商改造）","aspect":"整体提升：绿色产业生态"},{"module":8,"label":"模块八 · 产业升级与人的发展（链主提供人才培养与技能评价能力）","aspect":"产教评技能生态链"}]},{"text":"中小企业深耕细分领域，是增强产业配套能力、夯实产业发展基础的重要力量。","src":"讲稿","cue":"专精特新为什么值得专门培育？","reasoning":["我们不要仅仅把中小企业理解为龙头企业的附属企业。","很多大型制造企业虽然能够完成整体产品设计和生产组织，但未必擅长每一个关键零部件、每一种材料或者每一项专业技术。这些看似很小的领域，恰恰可能决定最终产品的性能。","企业规模不一定很大，但可以凭借某一领域的专业优势，成为产业链上不可忽视的一环。"],"terms":[{"term":"专精特新","explain":"专精特新中的“专”，强调企业集中资源深耕细分市场；“精”强调精细化生产和管理；“特”强调特色化、差异化；“新”则强调创新能力。"}],"cases":[{"name":"机器人整机企业仍需专业配套","text":["一家机器人企业可能具备很强的整机研发能力，却仍然需要专门从事精密减速器、传感器、控制系统等领域的企业提供配套。"],"source":"教学设例"}]},{"text":"现代化产业体系既需要能够引领产业发展的龙头企业，也需要深耕细分领域的中小企业，还需要连接各方能力的专业化服务。","src":"旧讲稿05","cue":"现代化产业体系需要哪几类主体？","reasoning":[{"t":"如果所有企业都追求大而全，会造成大量重复建设；如果所有企业都只顾自身的专业领域，又可能缺少组织和衔接能力。","from":"旧讲稿05"},{"t":"产业发展既要深化分工，也要强化协同。这两件事情需要同时推进。","from":"旧讲稿05"}]}]}]},{"name":"平台与专业服务","points":[{"text":"平台化、专业化服务降低了企业获取生产要素的门槛，为产业发展释放更大的整体效能。","src":"讲稿","cue":"平台化、专业化服务起什么作用？","reasoning":[{"t":"同样是一家平台，如果它在汇集订单，那么主要解决的是生产组织问题；如果它提供工业软件，那么主要解决的是专业能力供给问题；如果它由行业成员共同建设，用来解决行业共性技术难题，那么还体现了共同组织的作用。小题概括时，不能因为它们都叫平台，就全部写成“搭建平台，促进产业发展”。","from":"旧讲稿05"}],"use":["这一部分，我认为是今年特别值得准备的小题方向。"],"subs":[{"text":"共享制造通过聚合分散需求、盘活生产资源，使规模化生产与个性化需求有效衔接。","src":"讲稿","cue":"共享制造化解了什么矛盾？","reasoning":["需求可以是个性化、小批量的，生产组织却可以是规模化的。","每个客户的订单数量没有增加，但是平台将原本分散的需求组织起来，使多个客户共同分摊生产准备成本。","过去一个创业者想把自己的设计变成产品，可能需要投入大量资金建立生产能力。现在他可以依托成熟的制造服务体系，低成本地开展试制和迭代。","共享制造降低的不只是生产成本，也包括创新创业的门槛。",{"t":"这种模式甚至能够让整个制造体系成为创新创业的基础设施。","from":"旧讲稿05"}],"terms":[{"term":"规模效应","explain":"聚合分散需求、释放规模效应"}],"cases":[{"name":"嘉立创：智能拼板","text":["过去电子工程师想制作少量电路板样品，需要承担整块大板的加工成本，而生产企业也往往不愿为几块样板单独开机。","嘉立创通过智能拼板，将工艺条件相容的不同客户订单汇集到同一块大板上生产。2026年6月24日《南方日报》的报道显示，这种方式降低了打样费用，缩短了交付周期。"],"source":"《南方日报》2026年6月24日"}]},{"text":"专业能力的社会化供给，使中小企业能够集中资源深耕主业。","src":"讲稿","cue":"小企业怎样获得自己没有的能力？","reasoning":["共享制造解决的是生产资源与订单的组织问题，而专业化服务更多解决企业获取专业能力的问题。","通过专业服务机构，企业就能够根据自身需求购买相应的服务，将有限资源更多投入核心业务。"],"cases":[{"name":"几十人的小家电企业需要多种专业服务","text":["假设一家小型家电企业只有几十名员工，却需要工业设计、质量检测、财务管理和数字化转型等服务。","如果要求它为每一项工作建立独立的专业团队，不仅成本很高，人才也未必能够招到。"],"source":"教学设例"}],"see":[{"module":5,"label":"模块五 · 开放合作与市场拓展（企业出海：专业服务帮助企业跨越国别和制度边界）","aspect":"企业出海全链条服务"}]}]},{"text":"专业服务有了，不代表中小企业就用得上。","src":"讲稿","cue":"有了专业服务，问题就解决了吗？","reasoning":["一家大企业能够承担几百万元的数字化系统建设费用，小企业却可能只需要一个简单的库存管理工具。","服务的供给方式也需要与企业的需求和承受能力相匹配。","推动中小企业数字化转型，不仅需要制造企业主动改造，也需要数字化服务商改善自身的供给方式。","这就是为什么两业协同必须同时考虑制造业和服务业自身的发展质量。"],"terms":[{"term":"小型化","explain":"企业不需要过于庞杂的系统"},{"term":"快速化","explain":"企业不能长时间等待改造见效"},{"term":"轻量化","explain":"企业难以承担过高的投入和使用成本"},{"term":"精准化","explain":"服务必须切中具体的业务痛点"}],"official":[{"quote":"小快轻准","kind":"原话","source":"广东韶关2026年中小企业数字化转型试点申报通知","note":"广东韶关2026年的中小企业数字化转型试点申报工作，就明确支持企业采用“小快轻准”的数字化产品和服务。","use":"这四个字特别适合小题积累"}]}]},{"name":"产业联盟与公共服务","points":[{"text":"产业协同能够汇聚分散力量，补齐共性短板，增强产业发展的整体能力。","src":"讲稿","cue":"单个企业办不成的事靠什么解决？","reasoning":["有些事情虽然对整个产业都有价值，却缺乏由某一家企业独立承担的动力。"],"subs":[{"text":"行业组织通过整合共性需求、完善共同规则，推动企业由各自发展走向协同提升。","src":"讲稿","cue":"行业协会为什么有必要存在？","reasoning":["一方面，企业通过共同品牌形成更强的市场影响力，降低各自进行市场推广的成本。另一方面，一家企业如果出现质量问题，也可能损害共同品牌的信誉。因此，品牌共建还需要质量标准、使用规则和责任约束。","这就是资源共建共享与行业自律之间的关系。",{"t":"共同创造的产业优势，需要通过共同规则加以维护。","from":"旧讲稿05"},"行业协会的作用，与龙头企业存在区别。龙头企业通常围绕产业链经营需要开展协作；行业协会更多通过组织行业成员，处理共同面临的问题。",{"t":"行业协会不只是帮助企业找客户、组织活动，也能够组织行业自律、维护行业信誉、推动共性问题解决。当然，它不等同于政府监管部门，也不能以行业协作为名限制正常竞争。","from":"旧讲稿05"}],"terms":[{"term":"产业共性需求","explain":"共性技术研发、行业标准建设、产业人才培训和公共品牌培育"}],"cases":[{"name":"100家陶瓷企业与区域宣传","text":["假如某地有100家陶瓷企业，每家企业都拥有自己的品牌，但当地陶瓷产业缺少整体市场影响力。","如果其中一家企业投入大量资金宣传当地陶瓷，那么其他企业也可能从中受益。宣传成本却主要由它承担，因此它未必愿意长期做这件事情。"],"source":"教学设例"},{"name":"众陶联：联合制定标准、共建佛山陶瓷区域品牌","text":["材料中佛山陶瓷企业联合成立众陶联，制定产业链技术、管理和服务标准，共同打造佛山陶瓷区域品牌，就属于这一类关系。"],"source":"2023年广东省考县级卷申论材料"},{"name":"粤林茶油集体商标","text":["2026年6月，广东省林业产业协会申请的“粤林茶油”集体商标获准注册。协会此前参与制定团体标准，随后又开展品牌授权、产品检测、专家评审和后续抽检等工作。"],"source":"广东省林业产业协会注册报道及授权申报通知（2026年）","note":"其中后续抽检为授权通知规定的管理安排，并非证明抽检已经实施。"}],"see":[{"module":1,"label":"模块一 · 两业相融与价值提升（质量筑牢产业发展根基，品牌拓展产业价值空间）","aspect":"服务业赋能制造业","point":"质量筑牢产业发展根基，品牌拓展产业价值空间。"}]},{"text":"公共服务平台的价值在于持续提供产业共性服务，而不只在于设施和资源的集聚。","src":"讲稿","cue":"平台建成就万事大吉了吗？","reasoning":["平台建成以后可能出现各种问题：有的企业不知道平台能够提供哪些服务；有的企业觉得收费过高；有的企业担心自己的技术资料被竞争对手获取；平台本身还需要承担设备维护、人才薪酬等运营成本。","平台建设需要处理四个层次的问题。","公共服务属性并不意味着所有服务必须免费，市场化服务也不意味着可以忽视服务对象的权益。","平台既要发挥服务作用，也要具备持续运行的条件。"],"terms":[{"term":"供给能力","explain":"有没有真正符合产业需求的设备和专业人员 | 完善功能配置、提升专业服务能力"},{"term":"供需衔接","explain":"企业是否知道平台、能否方便地获得服务 | 发布服务清单、开展精准对接"},{"term":"运行机制","explain":"收费是否合理，责任和权益是否明确，运营经费从哪里来 | 完善运营机制、健全收费标准、强化权益保障"},{"term":"监督评价","explain":"平台是否真正服务企业，是否取得预期效果 | 加强绩效评价、实施动态管理"}],"cases":[{"name":"公共检测中心建成之后","text":["假如一个地方建设了公共检测中心，为中小企业提供检测设备和专业人员。","从理论上看，它降低了企业获取检测能力的门槛。"],"source":"教学设例"}],"official":[{"quote":"广东省发展改革委2025年印发的中试平台建设运行管理暂行办法，就同时涉及硬件条件、公共服务职责、收费与质量保障、经费安排和年度评价，并规定平台不以盈利为主要目的、保持行业中立性。","kind":"转述","source":"广东省发展改革委2025年印发的中试平台建设运行管理暂行办法"},{"quote":"“硬投资”和“软建设”、“锻长板、补短板、惠中小”、“有进有出”","kind":"原话","source":"广东省发展改革委2025年印发的中试平台建设运行管理暂行办法","note":"硬投资是建设必要的设施与设备，软建设则包括专业人才、服务流程和运营机制。有进有出，是指平台需要接受持续评价，不符合要求的要整改或退出相应管理序列。"}],"use":["尤其值得准备的是公共服务平台的问题对策题。","设备闲置，企业不知道平台能提供什么 | 摸排企业需求，发布服务清单，开展供需对接","服务产品复杂、收费过高 | 提供“小快轻准”服务，完善收费机制","龙头企业不愿开放设备和数据 | 健全开放共享机制，明确数据权责与利益安排","平台专业人员不足，重建设轻运营 | 加强人才和运营保障，完善服务体系","建成后只看设备数量，不看服务成效 | 强化绩效评价，实施动态管理","以上是教学设例和概括示意，实际答案取决于给定材料。"],"see":[{"module":3,"label":"模块三 · 科技创新与产业应用（概念验证与中试：技术过程本身）","aspect":"科技服务：打通转化通道"},{"module":5,"label":"模块五 · 开放合作与市场拓展（出海服务平台：建设平台只是第一步）","aspect":"企业出海全链条服务","point":"建设平台只是第一步，关键还在于资源整合、精准对接、协同服务、诉求反馈。"}]}]}]},{"name":"产业链协同的共同条件","points":[{"text":"产业协同不仅需要资源集聚，更需要信息互通、标准衔接和机制协同。","src":"讲稿","cue":"各方都有能力，为何合作不顺？","subs":[{"text":"企业内部的信息化需要进一步延伸到企业之间。","src":"讲稿","cue":"企业自己完成数字化就够了吗？","reasoning":["供应链物流的价值已经不仅仅是降低运输费用，还包括改善整个产业链的运行效率。"],"terms":[{"term":"准时制配送","explain":"过去工厂可能需要提前储存大量原材料，以防供应不及时。如果生产计划、供应商库存和物流安排能够有效衔接，物料就可以更加准确地按照生产需要配送，减少库存积压和生产等待。"}],"cases":[{"name":"供应商仍用电话和纸质表格接单","text":["假设一家家电企业已经完成数字化转型，但它的供应商仍然通过电话、纸质表格接收订单，库存数据无法及时更新。","那么，即使家电企业能够准确制定生产计划，也可能因为供应商不能及时响应而出现生产延误。"],"source":"教学设例"}],"official":[{"quote":"广东今年专门部署工业互联网平台和供应链协同建设，同时鼓励物流企业深入库存管理、准时制配送和生产线物流等环节。","kind":"转述","source":"广东省邮政管理局发布内容；广东2026年两业协同行动方案"}]},{"text":"技术上需要统一接口、完善数据标准、提升系统兼容性；制度上则需要明确共享范围、使用权限、安全责任和利益安排。","src":"讲稿","cue":"数据连不通、不愿共享怎么办？","reasoning":["各家企业即使都使用数字系统，如果数据格式、接口和业务标准不一致，系统之间仍然可能无法沟通。","即使技术上能够共享信息，企业也可能因为商业秘密、竞争关系和利益分配问题而不愿共享。","技术障碍与制度障碍要分别理解。"],"terms":[{"term":"信息壁垒","explain":"打通信息壁垒、完善协作机制、畅通要素流动"}],"cases":[{"name":"2024年一卷：数据孤岛","text":["部分平台供应商不愿共享数据接口，不同层级提出重复的数据对接需求，数据价值因而难以充分发挥。"],"source":"2024年广东省考申论一卷座谈会材料"}]}]},{"text":"产业链建设除了提高效率，还要通过补齐关键环节、培育配套企业、合理安排供应来源等方式，提高产业链应对外部冲击的能力。","src":"讲稿","cue":"产业链建设除了效率还要什么？","reasoning":["如果一个产业链高度依赖某个关键零部件供应商，那么一旦供应中断，整个生产体系都可能受到影响。"],"terms":[{"term":"补链","explain":"填补缺失的产业环节"},{"term":"延链","explain":"拓展上下游产业环节"},{"term":"强链","explain":"提升现有关键环节及协作能力"},{"term":"固链","explain":"巩固产业联系，增强供应稳定性"}],"official":[{"quote":"现代化产业体系不仅追求先进性，还追求完整性和安全性。这也是广东“十五五”规划明确提出的产业体系建设要求。","kind":"转述","source":"广东“十五五”规划纲要"}],"use":["这些术语在具体政策中可能存在交叉，不需要刻意追求绝对的边界。"],"see":[{"module":5,"label":"模块五 · 开放合作与市场拓展（统筹开放与安全，增强产业链供应链韧性）","aspect":"统筹开放与安全","point":"统筹开放与安全，能够在扩大国际合作空间的同时，增强产业链供应链应对外部冲击的能力。"},{"module":1,"label":"模块一 · 两业相融与价值提升（以先进制造业为骨干的现代化产业体系）","aspect":"制造基础与服务支撑","point":"制造业是广东的发展根基，现代服务业是制造业向价值链高端攀升的重要支撑。"}]}]}],"use":["第一模块讲的是两业融合怎样拓展价值创造空间，着重理解增创优势；这一模块讲的是分散在不同企业、不同产业环节中的能力，怎样得到充分发挥，着重理解整体优势。","第一模块研究价值怎样增加，第二模块研究能力怎样组织。第三模块进入科技创新与产业应用，重点是新的产业能力怎样形成。","我会把经营主体培育、共享制造、专业服务和平台运营放进同一组材料。前面说明分工怎样创造整体优势，后面通过具体困难检验这种优势能否充分发挥。"],"writing":[{"type":"标题","text":"以产业协同塑造发展新优势","src":"教师自拟"},{"type":"题目大词","text":"融通发展、群链协同、产业生态、协同创新、整体竞争优势","src":"教师自拟","from":"旧讲稿05"},{"type":"开头","text":"广东制造业的深厚家底，不仅体现在产业规模上，更体现在完备的产业体系和丰富的产业配套能力上。","src":"教师自拟","from":"旧讲稿05"},{"type":"结尾","text":"推动龙头引领、中小企业深耕、专业服务协同发力，将产业集聚优势转化为产业体系的整体竞争优势。","src":"教师自拟","from":"旧讲稿05"},{"type":"总结判断","text":"产业体系的整体竞争力，既来自专业化分工的深度，也来自产业协作的广度。","src":"教师自拟","from":"旧讲稿05"},{"type":"纸面表达","text":"产业发展的活力蕴藏于千千万万经营主体之中，完善的产业生态为企业成长提供了广阔空间。","src":"教师自拟","from":"旧讲稿05"}]},{"no":3,"name":"科技创新与产业应用","thesis":"以科产融合促进创新优势转化为发展优势。","thesisSrc":"模块三讲稿；08命题组合中心判断","question":["科技创新怎样改变产业发展的能力与方向？","产业发展怎样反过来为科技创新提供动力？","怎样打通科技成果向现实生产力转化的通道？"],"boundary":"本模块讲技术进入实际生产使用的过程。模块四讲产品服务如何持续识别和回应人的需要，二者虽相接但不互相替代。","aspects":[{"name":"产业创新：更新与开辟并重","points":[{"text":"科技创新是产业转型升级的重要驱动力，既能重塑既有产业优势，也能培育未来发展新动能。","src":"讲稿","cue":"科技创新对产业转型起什么作用？","reasoning":["这不是三个互相割裂的产业类别。传统产业能够提供制造基础和应用场景，新兴产业能够引领相关技术进步，未来产业则为长期发展储备新的增长潜力。"],"official":[{"quote":"2025年3月5日，习近平在参加江苏代表团审议时指出，科技创新和产业创新是发展新质生产力的基本路径，并强调传统产业改造升级与开辟新兴产业、未来产业赛道并重。","kind":"转述","source":"习近平2025年3月5日参加江苏代表团审议，江苏省科技厅所载报道","note":"这句话其实已经把产业创新的两个重要方向讲清楚了：更新既有能力，创造新的能力。"},{"quote":"广东“十五五”规划进一步把产业发展分为传统产业优化升级、新兴产业发展壮大、未来产业成形成势等任务。","kind":"转述","source":"广东“十五五”规划"}],"subs":[{"text":"传统产业并非落后产业，技术创新能够赋予传统产业新的发展优势。","src":"讲稿","cue":"传统产业应当怎样看待？","reasoning":["广东的家电、服装、家具、陶瓷等产业，经过长期发展，已经积累了相当丰富的生产经验、产业配套、客户资源和市场渠道。这些东西并不会因为新兴技术出现就失去价值。","新技术与既有产业能力相结合，能够使原有产业基础产生新的竞争优势。","发展新质生产力并不意味着所有企业都必须转向人工智能、机器人或者新能源汽车产业。传统产业本身就是新技术的重要应用对象。"],"terms":[{"term":"优化升级","explain":"激活存量、提质增效"}],"cases":[{"name":"家具企业：新技术叠加原有工艺与渠道","text":["假如一家家具企业引入数字化设计、智能生产设备和柔性制造系统，它原来积累的木材加工工艺、供应商网络和品牌信誉仍然可以发挥作用。"],"source":"教学设例"}],"use":["这里可以唤回2025年省市卷中一个非常成熟的表达：传统产业向“新”而行，让“老树发新芽”。"]},{"text":"新兴产业的发展壮大，需要将技术先发优势进一步转化为产业竞争优势。","src":"讲稿","cue":"新兴产业壮大要完成什么转化？","reasoning":["技术领先只是一个起点。企业还需要具备稳定生产、成本控制、市场推广和持续创新的能力，才能在竞争中形成长期优势。","这一部分自然连接第二模块的知识：产业集群培育、关键环节补链、规模化发展、产业生态完善。"],"terms":[{"term":"发展壮大","explain":"完善生态、做大做强"}],"cases":[{"name":"新能源汽车：从技术探索走向成熟产业体系","text":["新能源汽车已经不是单纯处于技术探索阶段的产品。它需要继续完善电池、电机、电控、充电设施、维修服务等产业配套，扩大市场应用，形成更加成熟的产业体系。"],"source":"讲稿举例"}],"see":[{"module":2,"label":"模块二 · 专业分工与产业协同（产业集群培育、关键环节补链、产业生态完善）","aspect":"产业集群与生态竞争"}]},{"text":"前瞻布局未来产业，是抢占科技和产业发展制高点、赢得未来发展主动的重要途径。","src":"讲稿","cue":"未来产业为何现在就要谋划？","reasoning":["未来产业与新兴产业最大的区别，在于技术路线、产品形态和商业模式可能还没有完全成熟。","具身智能、量子科技、脑机接口等方向，可能具有很大的发展潜力，但具体哪些技术能够实现突破、哪些产品能够形成规模化市场，仍然存在不确定性。","未来产业的培育特别需要原始创新、概念验证、场景开放和长期资本，而不能完全以当前产值、短期盈利作为评价依据。","这就是前瞻布局、产业孵化、战略储备、抢占发展先机的具体含义。"],"terms":[{"term":"培育孵化","explain":"前瞻布局、抢占先机"}],"official":[{"quote":"广东2026年的未来产业行动方案，围绕未来网络、通用智能、生命与健康、先进材料等七个领域展开部署，并提出根据前沿技术发展情况动态调整相关方向。","kind":"转述","source":"广东省未来产业行动方案（粤府〔2024〕67号，文件落款2024年9月14日；讲稿所附为2026年7月15日转载页）","note":"校勘提示：模块三曾将未来产业行动方案误称2026年出台；检索页面实际为2026-07-15转载，文件落款2024-09-14，粤府〔2024〕67号。"}]}]}]},{"name":"科产融合：双向奔赴","points":[{"text":"产业需求牵引科技创新，科技创新引领产业升级，二者相互促进、互为支撑。","src":"讲稿","cue":"科技创新与产业需求怎样互动？","reasoning":["过去，我们容易将科技创新理解为科研人员研发出新技术，然后企业拿去使用。但广东作为制造业大省，存在另外一个非常重要的优势：大量的产业实践能够为科研人员提供真实的问题、研发方向和验证条件。","这个“无缝对接”，不是要求科研活动全部由企业决定，而是让科技供给与产业需求之间形成有效联系，使科研与产业能够相互促进。","科技创新（知识、技术、成果）通过科技供给引领产业创新（产品、模式、能力）；产业创新通过需求反过来牵引科技创新。"],"official":[{"quote":"让创新链和产业链无缝对接","kind":"原话","source":"习近平2025年3月5日参加十四届全国人大三次会议江苏代表团审议时的讲话报道，江苏省科技厅所载报道","note":"这句话的上下文包括平台建设、体制机制和企业创新主体地位。它提醒我们把成果形成与产业应用连起来考虑：技术要有应用出口，产业需求也能为研究提供方向。","use":"适合科技创新、成果转化、产学研协作相关段落。无缝对接表达的是努力方向，不能据此断言现实中的转化障碍已经消失。","src":"03正式表述"},{"quote":"2026年10月21日公布的中办、国办《关于推动科技创新和产业创新深度融合的意见》，就明确提出要统筹科技供给和需求牵引。","kind":"转述","source":"中办、国办《关于推动科技创新和产业创新深度融合的意见》，2026年10月21日公布（旧讲稿06所引）","note":"这句话值得理解：既要让科技创新回应现实发展需求，也要让科技突破开辟新的产业发展空间。","from":"旧讲稿06"}],"subs":[{"text":"企业不是科研成果的被动接受者，也可以成为创新方向的提出者、创新资源的组织者和创新成果的应用者。","src":"讲稿","cue":"企业在创新中能扮演哪些角色？","reasoning":["科研机构能够从这些具体的生产问题中，提炼出值得研究的科学问题。这就是2025年省市卷中“向实聚焦”的内涵：从产业需求出发，凝练科学问题。","企业可以通过提出技术需求、参与科研投入、组织联合攻关、验证创新成果等方式，更加深入地参与创新过程。这就是强化企业科技创新主体地位。"],"terms":[{"term":"需求牵引型创新","explain":"产业需求→技术攻关→产业升级","from":"旧讲稿06"},{"term":"需求牵引","explain":"凝练科学问题、明确技术攻关方向","from":"旧讲稿06"}],"cases":[{"name":"陶瓷企业：从降耗难题中提炼科学问题","text":["假设广东一家陶瓷企业需要降低生产过程中的能源消耗。它知道自己在哪个工艺环节消耗大量能源，也知道现有设备存在什么问题，但可能不知道如何从材料科学、热力学或者控制技术角度解决。"],"source":"教学设例"}],"use":["高校研究与企业生产需求脱节 | 强化需求导向，深化产学研合作"]},{"text":"产业需求牵引不能代替基础研究。","src":"讲稿","cue":"需求牵引和基础研究是什么关系？","reasoning":["科技创新也并不总是从已有的市场需求出发。有些原创性突破会带来过去不存在的产品、生产方式和产业形态。原有市场无法预先完整描述这种需求，因为人们甚至还不知道这种技术可以实现什么。","基础研究为长期创新提供源头知识，技术攻关解决关键瓶颈，产业应用则使科技成果形成实际生产能力。","这也是为什么广东要建设原始创新策源地和产业科技创新中心。"],"terms":[{"term":"科技供给推动型创新","explain":"原创突破→成果应用→新兴产业","from":"旧讲稿06"},{"term":"创新策源","explain":"强化原始创新、提升创新策源能力","from":"旧讲稿06"}]}]}]},{"name":"科技服务：打通转化通道","points":[{"text":"专业化科技服务贯通创新链与产业链，是推动科技成果转化为现实生产力的重要支撑。","src":"讲稿","cue":"科技服务业对成果转化有何作用？","reasoning":["科研人员擅长的是研究，制造企业擅长的是生产和经营，但从一项科研成果到成熟产品，中间还有很多专业工作。这些工作逐渐形成了相对独立的服务需求。","不要把这几个主体都理解成简单的中介。专业化科技服务贯通创新链与产业链，这里的“贯通”就是指通过不同专业主体，补齐科研成果进入产业过程中缺失的能力。"],"terms":[{"term":"成果展示平台","explain":"让供需双方找得到彼此"},{"term":"技术经理人","explain":"让双方能够理解需求、评估价值、推进合作"},{"term":"中试平台","explain":"为成果进入生产提供工程化验证条件"},{"term":"创新生态","explain":"集聚创新要素、贯通创新链条","from":"旧讲稿06"}],"official":[{"quote":"广东2026年两业协同行动方案提出建设概念验证中心、中试平台，完善成果转化对接服务，并提出新增技术经理人的年度目标。","kind":"转述","source":"广东2026年两业协同行动方案"}],"see":[{"module":1,"label":"模块一 · 两业相融与价值提升（科技服务业被列为两业协同的重点工作）","aspect":"服务业赋能制造业"}],"subs":[{"text":"公共中试平台能够提供共享的工程化服务，降低企业开展技术验证的门槛。","src":"讲稿","cue":"公共中试平台解决什么难题？","reasoning":["概念验证解决的是这种科研成果是否具有进一步开发和商业应用的潜力。它可以通过原型制作、性能测试和市场分析等方式，为后续投入提供判断依据。",{"t":"先用相对有限的资源检验发展潜力，再决定是否进行更大规模的投入。这能够减少科研资源、产业资源盲目投入的风险。","from":"旧讲稿06"},"中试熟化则进一步解决实验室成果走向规模化生产时面临的工艺、成本、质量稳定性等问题。两者都在降低产业化的不确定性，但各自验证的内容不同。","如果所有创新企业都要自行建设完整的中试设施，那么许多有潜力的技术可能在进入生产之前，就因为缺少资金、设备和工程人员而搁置。","中试既是科技成果转化问题，也是专业化分工与社会化服务供给的问题。"],"terms":[{"term":"概念验证","explain":"有没有进一步开发价值"},{"term":"中试熟化","explain":"能不能稳定、经济地生产"},{"term":"产业化","explain":"能不能形成可持续的市场供给"},{"term":"工程化","explain":"开展概念验证、推进中试熟化","from":"旧讲稿06"}],"cases":[{"name":"新材料：走出实验室后的两类问题","text":["假设一家科研机构研发出一种新材料，在实验室中已经表现出优异性能。接下来需要解决两类不同的问题。"],"source":"教学设例"},{"name":"广州海洋实验室：深海智能装备概念验证项目征集","text":["2026年5月，广州海洋实验室发布深海智能装备概念验证项目征集指南，重点支持处于价值验证、技术验证和转化准备阶段的早期科技成果，提供性能评估、工程支撑、资源对接等服务。"],"source":"广州海洋实验室项目征集指南，2026年5月（旧讲稿06所引）","from":"旧讲稿06"}],"official":[{"quote":"2024年6月，广东就已经出台了构建现代化中试平台体系的实施意见，重点推动新技术、新材料、新装备的验证熟化与产业化，并探索中试公共服务、专业人才培养、场景验证等配套机制。","kind":"转述","source":"广东构建现代化中试平台体系的实施意见，2024年6月（旧讲稿06所引）","from":"旧讲稿06"}],"use":["实验室成果难以实现稳定量产 | 完善概念验证、中试熟化服务"],"see":[{"module":2,"label":"模块二 · 专业分工与产业协同（共享服务降低企业门槛）","aspect":"平台与专业服务"}]},{"text":"有些科研成果难以转化，并不是因为技术不成熟，而是因为科研人员不了解市场，企业也不了解科研成果。","src":"讲稿","cue":"技术成熟了为何仍难转化？","reasoning":["即使双方找到了彼此，还可能不知道怎样评估技术价值、确定合作模式、处理知识产权。技术经理人正是为了弥补这些专业能力上的不足。",{"t":"技术经理人不是简单地帮双方介绍一下，而是帮助科研人员与企业跨越专业知识、市场信息和交易规则上的障碍。","from":"旧讲稿06"}],"terms":[{"term":"技术转移","explain":"挖掘产业需求、盘活存量专利、开展成果价值评估、促进技术供需精准对接、培育专业化技术转移人才","from":"旧讲稿06"},{"term":"转移转化","explain":"打通转化堵点、畅通成果转化渠道","from":"旧讲稿06"}],"cases":[{"name":"深圳先进院“成果超市”","text":["深圳先进院将科技成果通过卡片、技术介绍、应用场景等形式集中展示，使企业更容易找到适合自己的科研成果。","2025年7月，成果超市进一步进入江门。各地专区根据当地产业特点选择适配的成果，而非简单复制深圳的全部技术展品。"],"source":"深圳先进院2025年7月报道；江门市政府报道；人民日报2026年11月10日报道（旧讲稿06所引）","note":"这个例子里，平台首先解决的是科技供给与产业需求的信息不对称问题。","from":"旧讲稿06"},{"name":"广东海洋大学：技术经理人培训","text":["2026年11月，广东海洋大学承办的技术经理人培训，就涉及专利价值发现、技术需求挖掘、商务谈判和成果转化等专业能力。"],"source":"南方+报道；广东海洋大学报道（旧讲稿06所引）","from":"旧讲稿06"}],"use":["企业与科研人员缺少专业对接 | 培育技术经理人，健全技术转移体系"]}]}]},{"name":"应用场景：转化产业优势","points":[{"text":"丰富的产业应用场景为科技创新提供实践沃土，推动新技术在应用中验证、迭代和推广。","src":"讲稿","cue":"应用场景对科技创新有何作用？","reasoning":["广东为什么要专门部署应用场景创新？因为一个地方除了拥有科研资源，还可以拥有另一种创新资源：丰富的真实需求和使用环境。",{"t":"广东的产业优势，本身可以转化为科技创新优势。这个判断比单纯说科技创新促进产业发展，多了一个非常重要的反向关系。","from":"旧讲稿06"}],"official":[{"quote":"连接技术和产业、打通研发和市场的桥梁","kind":"原话","source":"国务院办公厅关于场景培育和开放的实施意见（国办发〔2025〕37号），2025年11月（旧讲稿06所引）","from":"旧讲稿06"}],"subs":[{"text":"场景把笼统的产业需求转化为具体的创新方向。","src":"讲稿","cue":"场景在研发之前起什么作用？","reasoning":["以机器人产业为例，研发企业如果不了解工厂的实际生产过程，就可能设计出功能很多、却没有解决企业核心问题的机器人。而生产企业开放实际工况，能够让研发人员直接认识不同工序中的技术需求。"],"official":[{"quote":"广东省工信厅2026年组织征集具身智能机器人典型应用场景案例，就将制造业中的精密装配、质量检测、设备巡检、物料转运等具体任务列为重点方向。","kind":"转述","source":"广东省工信厅2026年具身智能机器人典型应用场景案例征集通知"}]},{"text":"真实场景能够暴露实验环境中难以发现的问题。","src":"讲稿","cue":"实验室表现好为何还要进工厂？","reasoning":["实验室中的机器人可能运行得很好，但是进入实际工厂之后，还要面对复杂环境、设备兼容性和连续运行等问题。","研发企业根据使用反馈持续改进产品，这就是以用促研、迭代升级。"],"terms":[{"term":"场景创新","explain":"开放应用场景、推动技术迭代升级","from":"旧讲稿06"}],"cases":[{"name":"明珞装备：智能测试岛","text":["第一讲讲过的明珞装备，其智能测试岛便是一个相关实例：它通过接近真实生产工况的环境，对装备的性能、稳定性和兼容性进行检测，为设备制造商改进产品和采购方作出判断提供依据。"],"source":"经济日报2026年3月21日报道（旧讲稿06所引）","from":"旧讲稿06"}],"see":[{"module":1,"label":"模块一 · 两业相融与价值提升（明珞装备：从生产线装备到整体解决方案）","aspect":"制造业服务化","point":"制造业服务化推动产品供给向整体解决方案拓展，打开产业增值的新空间。"}]},{"text":"通过开放场景、首试首用、示范应用，能够在安全和质量要求得到保障的前提下，为新产品创造验证与推广的机会。","src":"讲稿","cue":"新产品没人敢用怎样破解？","reasoning":["新产品进入市场时，还存在一个非常典型的矛盾：企业没有成功应用案例，客户就不敢购买；客户不敢购买，企业就无法形成应用案例。"],"use":["新技术缺少真实使用环境 | 开放应用场景，推动首试首用"]},{"text":"应用场景不只是科技创新的落点，也可以成为吸引创新资源的抓手。","src":"讲稿","cue":"场景除了承接技术还能做什么？","reasoning":["广东拥有大量工厂、医院、港口、物流设施和丰富的城市生活场景，这些都是创新企业可能需要的应用条件。"],"terms":[{"term":"场景招商","explain":"传统招商主要依靠土地、区位、政策和产业配套吸引企业。场景招商则进一步发挥真实应用需求的吸引力，让创新企业看到技术可以在哪里验证、产品可以在哪里应用。"}],"official":[{"quote":"2026年3月，广东省发展改革委印发应用场景创新工作方案，提出挖掘场景资源、创新场景招商机制，推动新技术、新产品在广东率先应用、推广和迭代。","kind":"转述","source":"广东省发展改革委应用场景创新工作方案，2026年3月"}]}]}]},{"name":"制度创新：动力与风险","points":[{"text":"科技创新与制度创新相互促进，完善的激励保障机制能够充分激发创新主体的内生动力。","src":"讲稿","cue":"制度创新与科技创新是什么关系？","reasoning":["前面我们研究了成果转化需要什么能力，现在则要进一步理解：各方明明具备合作条件，为什么仍然不愿意合作？这就涉及利益、风险和制度安排。"],"subs":[{"text":"完善科研评价与收益分配机制，让创新主体在创造社会价值的过程中实现自身价值。","src":"讲稿","cue":"科研人员的转化动力从哪里来？","reasoning":["如果高校的职称评定、绩效考核主要看论文和科研项目，那么成果转化即使具有很大的产业价值，也未必能给科研人员带来相应回报。这时，科研人员缺少的并不是科研能力，而是参与成果转化的动力。","改革科研评价体系、提高成果转化的评价权重、完善收益分配机制，其实是在调整科研人员的利益与产业发展之间的关系。"],"terms":[{"term":"科研评价与收益分配","explain":"成果赋权、分类评价、收益共享、激励相容"},{"term":"激励相容","explain":"所谓激励相容，就是通过合理的制度设计，使科研人员追求自身合理利益的过程，也能够促进成果转化和产业发展。"}],"cases":[{"name":"高校教师：继续发论文还是推进转化","text":["假设一名高校教师有一项很好的科研成果。他可以选择继续研究、发表论文，也可以花大量时间与企业沟通、改进技术、推进成果转化。"],"source":"教学设例"}],"official":[{"quote":"广东于2026年2月1日起实施的职务科技成果“先用后转”政策，就明确了成果完成人的激励安排。符合规定的转化模式下，相关净收入、股权奖励或所有权的分配比例原则上按文件规定不低于70%。","kind":"转述","source":"广东职务科技成果“先用后转”政策，2026年2月1日起实施；具体模式及比例以政策原文第三条为准"}],"use":["科研人员缺乏转化积极性 | 优化评价体系，完善收益分配机制"]},{"text":"创新成果转化机制，能够降低合作门槛，释放潜在的技术交易需求。","src":"讲稿","cue":"转化机制创新能带来什么？","reasoning":["双方都有合作意愿，却因为不确定性而无法达成交易。","制度创新不一定要创造新的技术，也不一定需要增加大量财政投入。有时候，改变交易顺序和利益安排，就能够让原本难以发生的合作成为可能。"],"terms":[{"term":"分期支付","explain":"减轻企业一次性支付压力"},{"term":"延期支付","explain":"为企业留下验证及经营周转时间"},{"term":"收益提成支付","explain":"使部分技术费用与实际经营收益挂钩"},{"term":"里程碑支付","explain":"根据约定的阶段性成果支付费用"}],"cases":[{"name":"100万元技术许可：双方都有顾虑","text":["假设高校研发出一项技术，希望以100万元的价格许可给企业使用。企业认为这项技术可能具有很高的价值，但是在真正投入生产之前，它无法确定技术效果，因此不愿立即支付100万元。","高校也有自己的顾虑：如果让企业免费使用，会不会损害知识产权？能不能获得应有的收益？"],"source":"教学设例"}],"official":[{"quote":"广东的“先用后转”改革，就是尝试改变这种合作方式。成果单位可以先许可企业在一定期限内免费使用，随后再根据约定和转化情况确定付费或进一步合作安排。","kind":"转述","source":"广东“先用后转”改革政策解读","note":"先用后转并不是无条件、无限期地免费使用技术。知识产权、使用期限、保密义务、后续收益和各方责任仍然需要明确。"}],"use":["企业担忧技术效果，不愿提前付费 | 探索先用后转，降低转化门槛"]},{"text":"激励机制解决的是愿不愿创新，容错机制解决的是敢不敢创新。","src":"讲稿","cue":"激励与容错各管什么问题？","reasoning":["创新天然存在不确定性。尤其是未来产业，一项技术即使经过认真论证，最终也可能因为技术路线变化、市场需求变化等原因而失败。","如果评价创新活动只看最后是否成功，那么相关人员可能倾向于选择风险较低、容易取得短期成绩的项目，不愿承担原创性、探索性任务。","尽职免责的作用，就是在符合法律规定、履行必要职责和程序的前提下，对符合条件的创新失败实行合理免责。它强调的不是放松管理，而是区分正常创新风险与违规失职行为。"],"official":[{"quote":"广东的“先用后转”改革也将尽职免责、风险保障及监督评估纳入制度安排。","kind":"转述","source":"广东职务科技成果“先用后转”政策原文"}]}]}]},{"name":"科技金融：顺应创新规律","points":[{"text":"金融资源与创新周期精准适配，为科技创新和产业成长提供持续动力。","src":"讲稿","cue":"科技金融要与什么相适配？","reasoning":["这些工具不是互相替代的，而是针对不同发展阶段和资金需求形成配合。","这就是广东申论中已经出现过的一个成熟表达：全生命周期、接力式金融服务。","从种子期的技术探索，到成长期的扩大生产，再到成熟期的市场拓展，企业面对的融资问题会不断变化，金融服务也需要随之调整。"],"terms":[{"term":"股权投资","explain":"提供资本投入，共担经营风险、共享成长收益"},{"term":"银行贷款","explain":"提供需要按约偿还的资金"},{"term":"知识产权质押融资","explain":"拓宽科技企业获得信贷的渠道"},{"term":"科技保险","explain":"对约定范围内的风险损失提供保障"},{"term":"融资担保","explain":"为融资活动提供信用增进和风险分担"}],"official":[{"quote":"2026年广东科技金融周相关发布会，将硬科技企业的融资困难概括为长周期、轻资产、高风险三个方面。","kind":"转述","source":"2026年广东科技金融周相关发布会报道"}],"use":["研发周期长、融资难、风险高 | 发展耐心资本，完善科技金融和风险分担机制"],"subs":[{"text":"耐心资本强调的是资本能够适应创新活动的长期性，容纳合理的短期不确定性。","src":"讲稿","cue":"长周期创新需要怎样的资本？","reasoning":["一家企业研发新药，可能需要经过多年研究和试验，在很长一段时间里都没有稳定的经营收入。如果获得的资金必须在一年内偿还，那么即使项目具有长期发展潜力，也可能因为资金期限不匹配而难以持续。","它不意味着投资不考虑回报，而是不单纯以短期回报来判断长期创新价值。这也就是广东强调投早、投小、投长期、投硬科技的原因。"]},{"text":"金融评价需要适应企业的资产结构与发展特点，不能仅用同一种尺度衡量不同企业。","src":"讲稿","cue":"怎样评价轻资产的科技企业？","reasoning":["传统制造企业可能拥有大量厂房、土地和设备，可以作为融资抵押物。但一些科技型企业最有价值的资源，可能是研发人员、专利、算法和技术积累。","如果金融机构仍然主要依据传统抵押物和短期盈利情况评价企业，那么科技企业的创新潜力就难以充分体现。","这就是我们在历年申论中看到的技术流评价、创新积分制、知识产权质押融资背后的逻辑。"],"official":[{"quote":"广东推动金融服务科技强省建设的工作方案，提出将专利、研发投入、科研人员等科技创新指标纳入信贷评审，并探索知识产权质押融资等方式。","kind":"转述","source":"广东推动金融服务科技强省建设的工作方案"}]},{"text":"金融供给与风险分担相互配合，才能更好地支持具有不确定性的创新活动。","src":"讲稿","cue":"高风险创新光有资金够吗？","reasoning":["企业获得资金，不意味着它就有能力承担所有失败风险。银行愿意提供贷款，也不意味着银行能够承担任何规模的损失。","科技保险、融资担保、信贷风险补偿等机制，可以对特定风险进行合理分担，为各方参与创新创造条件。"],"cases":[{"name":"首台（套）重大技术装备：保险减轻首次采用顾虑","text":["首台（套）重大技术装备在首次推广时，使用方可能担心设备可靠性以及潜在损失。在相应保险的保障范围内，部分风险可以获得补偿，从而减轻企业首次采用新装备的顾虑。"],"source":"讲稿举例"}]}]}]}],"use":["我比较关注今年新增的两类材料：应用场景创新与科技成果转化机制创新。","前几年的广东申论，已经多次涉及科技创新、企业主体地位和产业升级。如果要继续考察产业科技关系，场景开放、先用后转、首试首用等内容能够提供新的具体切口。","假如由我组织一道问题对策题，我会安排几个不同主体反映成果产业化过程中遇到的困难。","这些是拟题设例，而非今年真题预测答案。","有技术却无法量产、有产品却无人采用、有合作意愿却不敢签约，这三种情况的本质不同。理解这种区别，比记住一整套科技创新对策更有价值。","小题切口示意：分析中试、先用后转或首用场景分别解决什么问题；按材料区分技术、需求、激励与风险方面的堵点。"],"writing":[{"type":"标题","text":"以科产融合塑造发展新动能","src":"教师自拟","from":"旧讲稿06"},{"type":"题目大词","text":"题目大词：向新图强、创新策源、科产融合、动力更新、产业科技互促双强、发展新质生产力。","src":"教师自拟"},{"type":"开头","text":"科技实力是产业竞争力的重要基础，产业发展又为科技创新提供广阔空间。","src":"教师自拟","from":"旧讲稿06"},{"type":"结尾","text":"畅通科技成果向现实生产力转化的通道，在产业科技互促双强中增创广东发展新优势。","src":"教师自拟","from":"旧讲稿06"},{"type":"总结判断","text":"科技创新与产业创新深度融合，是发展动力更新、产业优势重塑的重要途径。","src":"教师自拟","from":"旧讲稿06"},{"type":"总结判断","text":"建设全过程创新链，不只是让科研活动的各个阶段都有机构负责，更重要的是让不同主体的能力贯通起来。","src":"教师自拟","from":"旧讲稿06"}],"official":[{"quote":"打通从科技强到产业强、经济强、国家强的通道","kind":"原话","source":"中办、国办《关于推动科技创新和产业创新深度融合的意见》，2026年10月公布（旧讲稿06所引）","note":"这里的“通道”就很有分量。它强调科技实力并不会自动成为产业实力，需要创新主体协作、专业服务和制度条件共同支撑。","from":"旧讲稿06"}]},{"no":4,"name":"供需互动与生活改善","thesis":"以需求牵引供给，以优质供给拓展需求，在供需良性互动中激发经济发展活力。","thesisSrc":"模块四讲稿（开篇及第十一节）；08命题组合中心判断为其前半句","question":"怎样把群众的需要转化为可获得、可使用的产品和服务，产品与服务改进又怎样形成新的需求？","boundary":"本模块看需求识别、满足和反馈。跨地区、跨国市场准入及规则衔接，放在模块五和七。人作为劳动者的能力与机会，放在模块八。","aspects":[{"name":"供需良性互动与经济循环","points":[{"text":"供给与需求相互依存、互为条件，供需两端协同发力是畅通经济循环、推动高质量发展的重要基础。","src":"讲稿","cue":"供给与需求是什么关系？","reasoning":["产业发展还有一个非常重要的问题：生产能力形成之后，怎样实现其价值？一家企业即使拥有先进的技术、成熟的工艺和很高的生产效率，如果生产出来的东西没有市场需求，仍然难以实现持续发展。","与此同时，人民群众不断增长的美好生活需要，又蕴藏着巨大的产业发展空间。","生产、分配、流通、消费相互联系。","产业发展创造产品、就业和收入；居民收入形成消费能力；消费使产品价值获得市场实现，并进一步为企业提供再生产和创新的条件。","消费不是经济活动结束后的一个孤立环节，而是持续经济循环的重要组成部分。"],"terms":[{"term":"经济循环","explain":"价值实现、有效需求、供需适配、畅通经济循环"}],"subs":[{"text":"生产能力不等于价值实现能力。","src":"讲稿","cue":"产能提高为何未必带来收益？","reasoning":["技术能够改变供给能力，但这种能力能否转化为实际的经济效益，还需要通过市场需求来检验。","这也是为什么宏观经济政策不能只关注生产端。"],"cases":[{"name":"工厂扩产：多出来的1万件衣服","text":["假设过去一家工厂每个月生产1万件衣服，通过技术改造，现在可以生产2万件。从生产端看，技术进步提高了企业的生产能力。","但是，如果市场每个月只需要1万件，那么多出来的1万件衣服就可能形成库存积压。企业为了销售产品，甚至需要进一步降价，经营收益未必能够同步增长。"],"source":"教学设例"}],"see":[{"module":3,"label":"模块三 · 科技创新与产业应用（技术改变供给能力，效益仍需市场需求检验）"}]},{"text":"问题不仅在于生产了多少，还在于生产了什么，能不能满足真实需求。","src":"讲稿","cue":"供需矛盾的症结在哪里？","reasoning":["这里的问题就不是没有需求，而是供给体系对需求的适配性不足。","一个社会完全可能同时存在产能过剩和有效供给不足。","这就是理解供给侧结构性改革的一个重要入口。"],"terms":[{"term":"供给与市场需求不匹配，或有效需求不足","explain":"产品生产出来却卖不出去"},{"term":"有效供给不足","explain":"群众有需求却找不到合适的产品"},{"term":"供给适配性不足","explain":"产品功能很好但价格、使用条件不合适"},{"term":"供给结构失衡","explain":"某类产品大量生产，其他产品却供给不足"}],"cases":[{"name":"居家养老：有需求却难以转化为消费","text":["假设很多老年人有居家养老的需求。","但是，市场上出售的智能家居产品操作复杂，养老设备价格偏高，安装维护服务又不完善。","那么，即使社会上存在大量养老需求，也未必能够转化为实际消费。"],"source":"教学设例"}]}]}]},{"name":"扩大内需：消费生产投资","points":[{"text":"扩大内需既要释放居民消费潜力，也要以有效投资优化供给结构，为经济持续发展培育内生动力。","src":"讲稿","cue":"扩大内需要从哪两端发力？","reasoning":["今年广东提出的三个方面就能够连接起来了：有潜能的消费（释放需求空间）、有需求的生产（实现供需适配）、有效益的投资（改善发展能力）。三者相互促进，而非单向的实施顺序。"],"official":[{"quote":"扩大有潜能的消费、有需求的生产、有效益的投资","kind":"原话","source":"2026年广东省政府工作报告","use":"如果出题人要把产业发展和扩大内需放在同一张试卷中，这句话就是一个很好的材料组织依据。"}],"see":[{"module":5,"label":"模块五 · 开放合作与市场拓展（区分扩大内需、全国统一大市场、对内开放与对外开放）","aspect":"对内开放与全国统一大市场"}],"subs":[{"text":"扩大消费不是简单地让群众多花钱，而是创造能够满足消费需要的条件。","src":"讲稿","cue":"扩大消费的实质是什么？","reasoning":["消费潜力，不是指消费者现在已经花出去的钱，而是指在收入水平、供给条件、消费环境得到改善后，有可能进一步释放的消费需求。"],"terms":[{"term":"有潜能的消费","explain":"把尚未充分满足的需要转化为实际需求"}],"cases":[{"name":"家庭尚未释放的消费需要","text":["假设一个家庭有养老、托育、旅游、家居改造等需要，但是由于收入有限、价格过高、产品不适合，或者担心未来医疗和养老支出，暂时没有产生相应消费。","这些尚未得到充分满足的需要，就构成了潜在的消费空间。"],"source":"教学设例"}]},{"text":"以市场需求引导生产资源配置，推动供给体系由规模扩张向质量和效益提升转变。","src":"讲稿","cue":"“有需求的生产”要求什么转变？","reasoning":["过去，当社会上的许多商品还比较短缺时，扩大生产规模就能够满足大量未被满足的需求。但是，当普通商品的生产能力已经比较充足，消费者又开始追求个性化、高品质、便利化的产品时，企业继续大量生产原来的商品，就未必能够取得相应收益。","这时，产业发展的重点就需要从单纯扩大产量，进一步转向提高供给质量、改善产品结构、增强市场适应能力。","当然，以需求引导生产并不是只生产已有畅销产品。企业仍然需要开展前瞻性创新，探索尚未充分显现的需求。"],"terms":[{"term":"有需求的生产","explain":"以需定产、精准供给、供给结构优化"}],"cases":[{"name":"广东家具产业：制造基础不变，资源配置转向","text":["广东拥有成熟的家具产业。","过去，企业主要通过规模化生产满足消费者的基本家具需求；随着消费需求变化，企业可以进一步发展全屋定制、智能家居、适老家居、绿色家居等产品和服务。","原来的制造基础没有改变，但生产资源有了新的配置方向。"],"source":"讲稿举例，未注明来源"}]},{"text":"有效投资既能够形成现实需求，又能够改善长期供给能力。","src":"讲稿","cue":"有效投资同时有哪两种作用？","reasoning":["今年强调的有效益投资，关注的不只是投入了多少钱，还关注是否能够形成真正有用的资产、服务和发展能力。","这也是为什么投资既可以投向交通、能源、算力等基础设施，也可以投向教育、医疗、养老托育等民生领域。","消费为投资提供市场方向，投资为消费创造新的供给条件。"],"terms":[{"term":"有效益的投资","explain":"不能把扩大投资简单等同于扩大产能"},{"term":"建设过程中","explain":"形成现实需求，带动生产和就业"},{"term":"投入使用以后","explain":"改善发展条件，增强长期供给能力"}],"cases":[{"name":"物流基础设施：建设期与使用期","text":["假设政府或者企业投资建设一条物流基础设施。","在建设过程中，会产生对设备、建材、工程服务和劳动者的需求；建设完成以后，如果设施得到有效使用，又能够改善当地的物流条件，降低企业经营成本。","但是，如果当地并没有足够的物流需求，建成的设施长期闲置，那么虽然短期内形成了一定投资规模，长期效益却可能比较有限。"],"source":"教学设例"}]}]}]},{"name":"提振消费：能、敢、愿消费","points":[{"text":"提振消费既要增强居民消费能力，也要改善消费预期、优化消费供给，使民生改善与经济增长相互促进。","src":"讲稿","cue":"提振消费要从哪几方面用力？","reasoning":["惠民生与促消费紧密结合。惠民生改善的是群众的生活条件和发展能力，促消费释放的是建立在这些条件之上的经济活力。两者具有相互促进的关系。"],"terms":[{"term":"收入偏低、就业不稳定","explain":"促进就业增收，增强消费能力"},{"term":"对未来支出存在顾虑","explain":"健全社会保障，稳定消费预期"},{"term":"产品与服务缺乏吸引力","explain":"丰富优质供给，激发消费意愿"},{"term":"消费不便利、权益难以保障","explain":"优化消费环境，提振消费信心"}],"official":[{"quote":"有稳定收入能消费、没有后顾之忧敢消费、消费环境优获得感强愿消费","kind":"原话","source":"习近平2023年1月31日在中央政治局第二次集体学习时的讲话，后收入《扩大内需是战略之举》一文","note":"官方已经将消费问题区分为三个不同方面。我们完全可以沿着这个分类理解。"},{"quote":"惠民生和促消费、投资于物和投资于人紧密结合","kind":"原话","source":"讲稿第十一节列为“官方原有表述”；第八节称广东2026年政府工作报告将惠民生与促消费、投资于物与投资于人放在一起部署"},{"quote":"广东“十五五”规划中的提振消费安排，就同时涉及消费能力、消费潜力和消费环境，并强调丰富优质服务供给、推进商品消费升级。","kind":"转述","source":"广东“十五五”规划纲要"}],"use":["居民消费能力不足、预期不稳 | 促进就业增收，完善民生保障"],"subs":[{"text":"产业发展不仅提供消费产品，还能够创造就业机会和收入；居民收入增长又能够为产业发展提供更加稳定的市场需求。","src":"讲稿","cue":"产业发展与居民收入怎样互动？","reasoning":["消费能力的基础是收入。","促进就业、提高劳动者技能、完善收入分配制度、拓宽居民增收渠道，都会对消费能力产生影响。"],"terms":[{"term":"能消费","explain":"增强居民消费能力"},{"term":"富民与强产","explain":"富民与强产相互促进、夯实消费的收入基础"}],"cases":[{"name":"收入没有增加的家庭","text":["假设一个家庭收入没有明显增加，那么即使商品非常丰富，它能够承担的消费支出仍然有限。"],"source":"教学设例"}]},{"text":"公共服务不仅改善当下的生活质量，还能够增强群众对未来生活的信心。","src":"讲稿","cue":"公共服务为何关系“敢消费”？","reasoning":["完善社会保障、改善公共服务、稳定就业预期，能够减少居民的后顾之忧，为释放消费潜力创造条件。","这就是为什么民生保障也具有经济发展意义。","当然，教育、医疗、养老等公共服务首先承担着保障民生、促进公平的责任，不能只把它们理解为刺激消费的工具。"],"terms":[{"term":"敢消费","explain":"改善居民消费预期"}],"cases":[{"name":"收入相同、保障不同的两个家庭","text":["假设两个家庭每个月的收入相同。一个家庭工作稳定，医疗、养老、教育方面的保障比较完善；另一个家庭则担心失业、生病和未来的大额支出。","这两个家庭即使具有相同的当前收入，也可能拥有完全不同的消费意愿。后者可能更倾向于储蓄，为未来不确定的支出作准备。"],"source":"教学设例"}]},{"text":"增加优质商品和服务供给、培育新的消费场景、提高消费便利性、完善消费者权益保护，都是促进消费的重要工作。","src":"讲稿","cue":"怎样让群众“愿消费”？","reasoning":["当居民具有消费能力、对未来也有一定信心时，还有一个问题：市场上有没有值得购买的产品和服务？","如果产品同质化严重、服务质量不稳定、消费者权益缺少保障，那么消费意愿仍然可能受到影响。"],"terms":[{"term":"愿消费","explain":"改善消费品质与消费环境"}]}]}]},{"name":"优质供给创造需求","points":[{"text":"高质量供给既能满足人民群众不断升级的消费需求，也能引领消费方式变革、培育新的经济增长点。","src":"讲稿","cue":"高质量供给对需求有哪两重作用？","reasoning":["需求牵引供给比较好理解：消费者需要什么，企业就去研究和生产什么。","当然，供给创造需求并不意味着社会总消费必然增加。消费者购买新产品，也可能减少对旧产品的支出。","我们说优质供给拓展需求，强调的是它能够开辟新的市场空间、改善消费结构和创造新的价值，而不是可以无限创造购买力。"],"subs":[{"text":"改善供给条件，释放原本受到抑制的需求","src":"讲稿","cue":"怎样把潜在需要变为实际消费？","reasoning":["老年人需要通信、娱乐和获取信息，这些需要原来就存在。改变的是产品的可使用性。","这里的供给创新，主要发挥的是释放潜在需求的作用。"],"terms":[{"term":"释放潜在需求","explain":"原来有需要却难以消费，现在具备消费条件"}],"cases":[{"name":"适老化智能手机","text":["假设有些老年人希望使用智能手机，但因为字体太小、操作复杂、缺乏使用指导，所以一直没有购买。","企业通过适老化设计，简化操作、增加语音交互，再配套线下指导服务，就可能使原来的潜在需求转化为实际消费。"],"source":"教学设例"}],"use":["产品功能复杂，不适合老年人 | 加强适老化设计，提升供需适配性"]},{"text":"消费升级引领产业升级，产业升级又促进消费升级。","src":"讲稿","cue":"消费升级与产业升级怎样互动？","reasoning":["企业不再仅仅围绕原有功能展开价格竞争，而是通过功能创新、设计创新和服务创新，满足消费者更高层次的需求。"],"terms":[{"term":"引领需求升级","explain":"原来只能满足基本功能，现在能够满足更高品质的需要"}],"cases":[{"name":"空调：从调节温度到室内环境品质","text":["假设消费者过去购买普通空调，主要是为了调节室内温度。","随着产品创新，空调可以进一步提供空气净化、湿度调节、智能控制、节能管理等功能。","消费者对产品的需求，也就可能从单一的温度调节，升级为对整体室内环境品质的追求。"],"source":"教学设例"}]},{"text":"技术创新不仅能够降低生产成本，还能够改变消费内容和消费方式。","src":"讲稿","cue":"技术创新对消费端有何影响？","reasoning":["新产品不仅改善了已有需求的满足方式，还拓展了消费活动的范围。"],"terms":[{"term":"创造新的需求","explain":"新产品、新服务带来新的使用方式与消费机会"}],"cases":[{"name":"智能手机带来的新消费方式","text":["智能手机出现之前，人们已经有通信、购物、娱乐和社交需求。但智能手机及其软件生态的发展，使移动支付、即时零售、移动影音等消费方式大规模普及。"],"source":"讲稿举例，未注明来源"}],"official":[{"quote":"广东2026年政府工作报告专门提出发展智能眼镜等人工智能原生产品，利用人工智能改进消费平台、拓展新的消费场景。","kind":"转述","source":"广东2026年政府工作报告"}]}]}]},{"name":"生活性服务业与制造业联动","points":[{"text":"制造业与生活性服务业联动升级，能够将产品功能转化为实际生活效用，在改善民生中拓展产业发展空间。","src":"讲稿","cue":"面向生活的两业联动有何作用？","reasoning":["第一模块我们讲了很多生产性服务业，例如工业设计、工业软件、检验检测、供应链管理。这些服务主要面向企业生产经营活动。这一讲则需要转换观察对象：面向人的生活，制造与服务又应该怎样融合？"],"official":[{"quote":"广东2026年两业协同行动方案第十二项，专门部署生活性服务业与制造业联动升级，其中涉及教育智能硬件、医疗装备、健康管理和智能养老等领域。","kind":"转述","source":"广东2026年两业协同行动方案第十二项"}],"use":["这一部分，是本模块与今年两业协同主题连接得最紧密的地方。"],"see":[{"module":1,"label":"模块一 · 两业相融与价值提升（面向企业的生产性服务业：工业设计、工业软件、检验检测、供应链管理）","aspect":"服务业赋能制造业"}]},{"text":"银发经济的发展，既需要适老产品供给，也需要专业服务配套，才能把老年人的现实需要转化为高质量的养老供给。","src":"讲稿","cue":"银发经济为何不能只卖老年用品？","reasoning":["老人真正需要的并不是购买一堆设备，而是能够更加安全、方便、有尊严地生活。","养老机构、社区服务中心、康复机构、设备租赁和安装维护企业，就有了各自的作用。","制造企业负责研发、生产、改进适老产品；养老服务机构评估需求、提供专业照护、反馈使用问题；商业服务机构提供体验、租赁、安装、维护；政府与社区提供公共服务、政策支持、权益保障。共同服务老年人的实际生活需要，使产品可获得、可使用，服务可持续。"],"cases":[{"name":"智能护理床：仅靠制造环节解决不了的问题","text":["一位老人因为行动不便，需要在家里使用护理床、智能监测设备和康复辅助器具。","假设企业已经生产出一种智能护理床，它还面临几个实际问题：老人是否需要这种设备？设备能否安装在现有住宅中？家庭成员是否掌握使用方法？发生故障以后由谁维护？如果老人只需要使用几个月，是否有必要花费大量资金购买？","这些问题，仅靠制造环节难以全部解决。"],"source":"教学设例"},{"name":"广州街镇颐康中心、深圳智慧养老用品体验中心","text":["广州街镇颐康中心、深圳智慧养老用品体验中心都是相关实践载体。"],"source":"广东省民政厅2026年初有关发布会"}],"official":[{"quote":"设备＋护理＋运营","kind":"原话","source":"广东官方提出的一体化解决方案（讲稿未注明具体文件）","note":"广东官方所提出的“设备＋护理＋运营”一体化解决方案，就是为了连接这些环节。这就是两业协同在银发经济领域的实际含义。"},{"quote":"广东省民政厅2026年初在有关发布会上介绍了三个方向：推动老年用品企业与养老机构对接，组织产品进入社区体验，以及通过家庭适老化改造促进产品实际应用。","kind":"转述","source":"广东省民政厅2026年初有关发布会"}],"use":["这一组材料已经能够非常自然地串起：产业基础、科技创新、生活服务、消费潜力、民生福祉。而这些内容并没有脱离银发经济这一个共同的现实问题。","尤其是银发经济，它能够在一个相对具体的经济形态中，容纳我们前面学过的大量认识。","产品与护理、维护服务脱节 | 完善配套服务，推进产品服务一体化"],"subs":[{"text":"企业进机构，解决需求识别问题。","src":"讲稿","cue":"企业进机构解决什么问题？","reasoning":["养老机构长期接触老年人，了解老年人的身体状况、生活习惯和护理需求。这些信息能够反馈给制造企业，帮助企业开展产品研发和改进。"],"use":["企业不了解实际使用需求 | 深入开展需求调研，促进产需对接"]},{"text":"产品进社区，解决需求认知问题。","src":"讲稿","cue":"产品进社区解决什么问题？","reasoning":["许多老人并不知道市场上有哪些产品能够改善自己的生活，也无法仅凭广告判断产品是否适合自己。","通过社区体验中心，让老人实际试用产品、获得专业指导，可以降低购买决策的不确定性。"],"use":["群众不了解产品功能 | 建设体验场景，开展产品宣传与使用指导"]},{"text":"产品进家庭，解决需求实现问题。","src":"讲稿","cue":"产品进家庭解决什么问题？","reasoning":["有些设备买回家之后还需要安装、调试、环境改造和人员指导。只有这些条件相互配合，产品功能才能真正转化为生活效用。"]},{"text":"服务创新能够改变产品的价值实现方式。","src":"讲稿","cue":"设备租赁说明了什么道理？","reasoning":["老年人可能只在康复期间需要使用某种设备。如果一次性购买，成本较高；租赁则可以降低使用门槛，也能够提高设备的周转利用率。"],"official":[{"quote":"惠州2026年6月16日印发的银发经济政策指引，进一步提出建设兼具体验、销售、租赁、上门改造等功能的适老产品门店。","kind":"转述","source":"惠州2026年6月16日印发的银发经济政策指引"}],"use":["产品价格较高，购买门槛大 | 探索共享租赁模式，降低使用门槛"]}]},{"text":"专业服务帮助制造企业理解人的需要，制造创新又为专业服务提供新的工具和能力。","src":"讲稿","cue":"健康设备与健康服务怎样互促？","reasoning":["设备能够采集心率、血压等数据，但单纯获得数据，并不等于能够改善使用者的健康状况。","在符合医疗规范和个人信息保护要求的前提下，设备可以与健康管理服务相结合，为使用者提供监测反馈、健康指导和必要的就医转介。","健康管理机构在提供服务的过程中，又能够发现设备的功能不足和新的使用需求，为制造企业提供产品改进方向。","这就是产品与服务相互赋能。"]}]},{"name":"消费升级与文化赋能","points":[{"text":"文化与产业深度融合，能够丰富产品的价值内涵，以新的消费需求激发产业创新活力。","src":"讲稿","cue":"文化与产业融合有何作用？","reasoning":["文化与产业是两个看起来比较独立的领域，但它们可以通过消费升级产生非常紧密的联系。","文化赋能不是简单地给商品贴上传统文化符号。文化内容的创新性、产品品质、消费者认可、知识产权保护等条件仍然非常重要。"],"use":["如果今年材料出现非遗、传统文化、文创设计、国潮消费，并不意味着整卷主题一定是文化建设。它们完全可以服务于产业升级、两业协同、扩大内需的主题。"],"subs":[{"text":"文化与产业融合，不只是文化元素被应用到产品上，更重要的是文化资源通过创意设计进入价值创造过程。","src":"讲稿","cue":"文化与产业融合的关键在哪？","reasoning":["原因并不是它使用了更多面料，而是它同时满足了审美、情感、文化认同和个性表达等需要。","这就是产品价值从物质功能向精神文化内涵延伸。"],"terms":[{"term":"文化赋能","explain":"文化内涵、情感价值、文化认同、创意赋能、差异化竞争"}],"cases":[{"name":"两件衣服：面料相近，价格不同","text":["假设两件衣服使用的面料相近，制作工艺也差不多。其中一件只是普通衣服，另一件则融入了消费者喜欢的文化元素，具有独特的设计风格。","消费者可能愿意为后者支付更高的价格。"],"source":"教学设例"}]},{"text":"文化创意赋予制造产品更丰富的价值内涵，完备的制造体系又为文化创意提供产业化支撑。","src":"讲稿","cue":"东莞潮玩中文化与制造怎样互促？","reasoning":["代工企业更多依靠生产能力参与市场竞争，产品的设计、文化内容和品牌权益往往由其他主体掌握。","文化创意能够赋予产品独特的价值，但创意要变成商品，需要成熟的设计、打样、模具、材料和生产能力。","制造业能够生产出产品，但通过原创文化内容和设计创新，又能够拓展自己的价值空间。","文化创意（内容、审美、情感认同）与制造能力（工艺、材料、产业配套）相互促进，形成具有文化内涵的产品，满足多样化消费需求。"],"terms":[{"term":"IP","explain":"通常指具有一定市场认知度和开发价值的原创形象、故事或角色等相关知识产权资源"}],"cases":[{"name":"东莞石排潮玩：从代工到原创IP产业生态","text":["东莞过去拥有很强的玩具制造能力，能够为国内外品牌生产大量产品。","当东莞进一步发展原创设计、IP孵化、自主品牌和衍生产品开发时，价值创造就不再仅仅局限于玩具的生产。","2026年3月，人民网记者采访东莞石排潮玩产业时，报道了当地通过设计打样平台和产业配套，逐步形成涵盖原创IP孵化、设计研发、生产销售和海外对接的产业生态。"],"source":"人民网2026年3月报道","note":"这就是文化与制造相互赋能的一个真实例子。"}],"official":[{"quote":"广东今年的两业协同行动方案，也明确支持纺织服装、家具、玩具等轻工产业与文化创意深度融合。","kind":"转述","source":"广东2026年两业协同行动方案"}],"see":[{"module":1,"label":"模块一 · 两业相融与价值提升（工业设计推动制造业由加工生产向自主创造迈进）","aspect":"服务业赋能制造业","point":"工业设计将技术、审美与市场需求融入产品开发，推动制造业由加工生产向自主创造迈进。"}]}]},{"text":"人文经济强调经济发展与人的精神文化需要相互促进，使文化繁荣与经济发展相得益彰。","src":"讲稿","cue":"人文经济强调什么关系？","reasoning":["人文经济的内涵比文创产业更广，我们这里主要理解它与产业、消费之间的联系。","一方面，文化可以进入经济活动。通过创意设计、文化旅游、品牌塑造等方式，文化资源能够丰富经济活动的内容。另一方面，经济发展也能够为文化建设提供物质条件，为文化创作、文化传承和公共文化服务拓展空间。","我们不能把人文经济理解为将所有文化资源商品化。文化本身具有教育、审美、传承和精神滋养等价值，其中许多内容并不需要通过市场交易实现。但在适宜的领域，文化与产业之间可以形成相互促进的关系。"]}]},{"name":"服务消费与消费场景","points":[{"text":"服务消费扩容提质，能够满足人民群众多样化、品质化的生活需要，并带动相关制造业和服务业协同发展。","src":"讲稿","cue":"服务消费扩容提质有何作用？","reasoning":["发展生活性服务业不是与实体制造相争夺资源的简单过程。服务消费本身也能够为制造业创造新的需求和应用场景。"],"terms":[{"term":"高品质","explain":"服务不仅要有，还要安全、专业、可靠"},{"term":"多样化","explain":"不同年龄、收入和生活方式的人，需要不同服务"},{"term":"便利化","explain":"服务需要容易获得，使用成本和时间成本合理"}],"official":[{"quote":"2026年6月13日，广东省政府印发服务业扩能提质实施方案，其中对生活性服务业的发展提出了三个方向：高品质、多样化、便利化。","kind":"转述","source":"广东省政府2026年6月13日印发的服务业扩能提质实施方案"}],"subs":[{"text":"服务需求带动产品创新，产品创新促进服务消费。","src":"讲稿","cue":"服务消费怎样带动制造业？","reasoning":["随着人们对健康生活的重视，体育培训、健身指导、赛事活动等服务需求可能增加。这些服务又会产生对运动器材、运动服装、智能穿戴设备、场馆设施等制造产品的需求。反过来，更好的体育装备、更便利的数字服务，也能够改善体育活动体验，吸引更多人参与。","教育服务可以带动智能教具的发展，旅游服务可以带动交通装备和文创产品的发展，养老服务可以带动适老家居和康复辅助器具的发展。"]}]},{"text":"消费场景创新通过整合产品、服务与消费体验，能够延伸消费链条、拓展消费空间。","src":"讲稿","cue":"消费场景为何能激发新需求？","reasoning":["赛事所形成的，不只是一次体育消费，而是多个领域的消费需求。","如果这些相关服务能够有效衔接，例如交通便利、住宿充足、旅游线路合理、特色商品具有吸引力，那么赛事就可能成为连接多个消费领域的载体。","这就是文商旅体融合、延伸消费链条、放大综合效益背后的逻辑。","“广货行天下”除了通过展会、电商和商业渠道销售广东产品，也可以把广东制造嵌入文化旅游和生活体验之中。","商品不再只是孤立地摆在货架上，而是进入特定生活情境，消费者能够更充分地认识产品的功能和价值。"],"cases":[{"name":"马拉松赛事：一次参赛带出多领域消费","text":["假设一个地方举办马拉松赛事。","参赛者最初来到这里，只是为了参加比赛。但是，他可能还需要住宿、餐饮、交通、运动装备，也可能安排旅游、购买当地特色产品。"],"source":"教学设例"},{"name":"广州：广货推广与美食节、旅游展、音乐汇结合","text":["广州今年将广货推广与国际美食节、国际旅游展览会、湾区音乐汇等活动相结合，通过文旅路线、产品展示和音乐活动等方式拓展消费场景，就是一个相关实践。"],"source":"广州文广旅局答复（2026年）"}],"see":[{"module":5,"label":"模块五 · 开放合作与市场拓展（“广货行天下”与市场拓展）","aspect":"内外贸一体化"}],"subs":[{"text":"同一个场景可以兼具两种功能。","src":"讲稿","cue":"应用场景与消费场景是什么关系？","reasoning":["养老机器人进入社区试用，一方面可以帮助制造商发现问题、改进技术；另一方面可以帮助老人了解产品，形成实际消费需求。"],"terms":[{"term":"应用场景的主要作用","explain":"验证技术、促进迭代"},{"term":"消费场景的主要作用","explain":"改善体验、激发需求"},{"term":"应用场景的核心落点","explain":"创新能力形成"},{"term":"消费场景的核心落点","explain":"产业价值实现"}],"use":["如果作文主题是创新，就重点论述前者；如果主题是扩大内需、两业协同或者民生改善，则可以重点论述后者。","同样的材料，因为题干关注的关系不同，可以承担不同的论证任务。"],"see":[{"module":3,"label":"模块三 · 科技创新与产业应用（应用场景：验证技术、促进迭代）","aspect":"应用场景：转化产业优势"}]}]}]},{"name":"投资于人与投资于物","points":[{"text":"投资于人与投资于物紧密结合，能够在增进民生福祉的同时，夯实产业发展的能力基础和需求基础。","src":"讲稿","cue":"投资于人与物结合有何作用？","reasoning":["这两组关系背后的共同认识，是不能只把经济发展理解为物质生产能力的增长，还要重视人的发展。"],"official":[{"quote":"广东2026年政府工作报告将惠民生与促消费、投资于物与投资于人放在一起部署。","kind":"转述","source":"广东2026年政府工作报告"}],"see":[{"module":8,"label":"模块八 · 产业升级与人的发展（从产业工人、人才培养、职业发展和精神文化角度深入讲这一关系）","aspect":"精神文化与产业发展"}],"subs":[{"text":"物质资本积累与人力资本积累需要相互适应。","src":"讲稿","cue":"设备升级后为何人也要跟上？","reasoning":["传统的产业发展思路往往更加重视厂房、设备和基础设施。但是，当产业向高端化、智能化、绿色化发展时，人的能力也需要同步提升。","否则，可能出现设备已经升级，劳动者却缺少相应技能的情况。","当然，“投资于人”是发展政策中的广义概念，不意味着所有教育、医疗和民生支出在经济统计中都会被归类为固定资产投资。"],"terms":[{"term":"投资于物","explain":"主要增加物质资本、生产设施和基础设施"},{"term":"投资于人","explain":"更多改善人的健康水平、知识技能、就业能力和生活发展条件"}]},{"text":"人既是生产者，也是消费者，更是发展的受益者。","src":"讲稿","cue":"投资于人为何能扩大内需？","reasoning":["从生产者的角度看，教育培训、健康保障能够提高劳动者的能力，为产业升级提供支撑。","从消费者的角度看，稳定就业、收入增长和社会保障改善，又能够增强消费能力和消费信心。","从发展目的看，人的健康、教育和生活质量得到改善，本身就是高质量发展的重要成果。","这也是投资于人区别于一般产业政策的地方：它从人的现实需要和长远发展出发，进一步形成经济发展的支撑条件。"],"cases":[{"name":"托育服务：一个家庭的连锁影响","text":["一个家庭因为缺少托育服务，其中一位家庭成员不得不暂时退出劳动市场。","如果当地能够提供可负担的托育服务，那么这个家庭既可能减少照护压力，也可能增加就业和收入机会。","这件事情同时涉及民生、就业、劳动供给、居民收入和消费需求。"],"source":"教学设例"}]}]}]},{"name":"畅通流通与优化消费环境","points":[{"text":"完善现代流通体系、优化消费环境，能够降低供需对接成本，促进消费潜力充分释放。","src":"讲稿","cue":"有供给有需求为何仍对接不上？","reasoning":["前面我们已经讲了消费能力、消费意愿和供给质量。但是，现实中的消费还需要通过渠道、设施和交易规则实现。"],"see":[{"module":5,"label":"模块五 · 开放合作与市场拓展（全国统一大市场、破除地方保护、跨区域规则衔接）","aspect":"对内开放与全国统一大市场"}],"subs":[{"text":"流通体系既涉及商品运输，也涉及服务能力、交易信息和市场渠道。","src":"讲稿","cue":"流通体系包括哪些方面？","reasoning":["这时需要完善的不只是制造能力，还有县乡村商业网络、物流配送、售后维修和服务网点。"],"terms":[{"term":"流通体系","explain":"健全商贸流通网络、推动优质供给下沉、畅通供需对接渠道"}],"cases":[{"name":"县域适老产品：供需之间的流通阻碍","text":["假设一家广东家电企业生产出了质量很好的适老产品，而部分县域居民也确实需要这些产品。","但是，当地商业网点不足，运输成本较高，安装和维修人员也缺乏。","那么，生产企业与潜在消费者之间仍然存在阻碍。"],"source":"教学设例"}]},{"text":"生活圈建设并不是简单增加商业面积，而是要让生活服务真正与居民需求相适应。","src":"讲稿","cue":"便民生活圈建设的要义是什么？","reasoning":["通过科学布局社区商业设施，完善便民服务，引入专业运营主体，就能够降低居民获得商品和服务的成本。","设施建好了，不等于服务就能持续提供。","社区商业中心已经建成，但没有调查居民需求，商户布局不合理，租金偏高，那么设施可能既不方便居民，也难以维持经营。"],"cases":[{"name":"社区居民的日常服务需要","text":["假设一个社区的居民需要购买日用品、维修家电、就餐、健身、养老服务。","如果这些服务分散在很远的地方，居民获得服务所花费的时间和交通成本就会比较高。"],"source":"教学设例"}],"official":[{"quote":"广东今年提出打造一刻钟、半小时生活圈，就是为了提高居民消费和获得生活服务的便利程度。","kind":"转述","source":"2026年广东省政府工作报告"},{"quote":"商务部等部门关于便民生活圈建设的政策，除了设施布局，也安排专业化运营、数字化管理、多方参与和差异化供给等工作。","kind":"转述","source":"商务部等部门关于便民生活圈建设的通知"}],"use":["社区商业设施与居民需求不匹配 | 优化服务网点布局，引入专业运营"],"see":[{"module":2,"label":"模块二 · 专业分工与产业协同（平台建成以后能否持续提供服务）","aspect":"平台与专业服务"}]},{"text":"完善服务标准、规范市场秩序、加强质量监管、畅通消费维权渠道，也是扩大消费的重要条件。","src":"讲稿","cue":"消费环境为何涉及市场监管？","reasoning":["如果消费者担心产品存在质量问题、服务收费不透明、售后维权困难，那么即使具有消费能力，也可能不愿意消费。","这就可以理解为什么促进消费既是商务部门的工作，也涉及市场监管、民政、文旅、交通等部门。","商务部门促进市场供给和流通，行业主管部门改善相应服务能力，市场监管部门则维护公平、安全、可信的消费环境。","上述是按工作功能作的理解，不是对每项具体任务牵头部门的划定。"],"use":["服务质量参差不齐 | 完善服务标准，强化质量监管与权益保障"]}]}]}],"use":["模块一价值创造方式（价值怎样增加）；模块二产业组织方式（能力怎样组织）；模块三产业发展动力（新能力怎样形成）；模块四供需互动（价值怎样实现，需求怎样反向牵引产业）。","最有价值的命题组合，是制造与服务融合、消费需求升级、民生福祉改善。","假如组织一套以供需互动为中心的试卷，我会这样安排材料：","人口老龄化与消费需求变化 | 说明产业发展的新需求、新空间","制造企业研发适老家居、智能养老设备 | 说明产业如何回应需求、改善供给","养老机构与制造企业开展合作 | 说明两业融合如何提高生活服务质量","社区开展体验、租赁与居家改造 | 说明潜在需求如何转化为实际消费","产业发展中存在的困难 | 考查供需错配、服务不足、消费门槛及保障问题","就业增收、社会保障、公共服务 | 说明惠民生与促消费的深层联系","文化经济也可以采用类似的材料结构，只是把养老需求换成文化消费需求，把护理、安装等服务换成设计、展销、文旅体验等服务。","这里的命题组合属于我的教学推演，并非实际命题信息。","没有购买能力、不知道产品、产品不适合、购买以后无法使用、对服务缺少信任，是五种不同的消费障碍。不要将它们全部概括成“消费需求不足”。前者是收入问题，中间几项分别涉及信息、供给适配和服务条件，最后一项则涉及消费环境。"],"writing":[{"type":"总结判断","text":"宏观经济：供给与需求相互依存、互为条件，供需两端协同发力是畅通经济循环、推动高质量发展的重要基础。","src":"教师自拟"},{"type":"总结判断","text":"民生与内需：提振消费既要增强居民消费能力，也要改善消费预期、优化消费供给，使民生改善与经济增长相互促进。","src":"教师自拟"},{"type":"总结判断","text":"产业与生活：制造业与生活性服务业联动升级，能够将产品功能转化为实际生活效用，在改善民生中拓展产业发展空间。","src":"教师自拟"}],"official":[{"quote":"需求牵引供给、供给创造需求的更高水平动态平衡","kind":"原话","source":"习近平总书记重要文章《扩大内需是战略之举》，《求是》2025年12月15日刊发（收录过去十年有关扩大内需的重要论述）","note":"这句话其实可以作为整个模块的总纲。"}]},{"no":5,"name":"开放合作与市场拓展","thesis":"以开放汇聚优质资源、拓展发展空间，在更大范围的分工协作中增创产业竞争优势。","thesisSrc":"模块五讲稿开篇及“回到中心论点”；08命题组合中心判断作“以开放汇聚资源、拓展市场，增强产业竞争力。”","question":"当产业突破原有的地域和市场边界之后，能够获得什么样的发展优势？","boundary":"模块四侧重供需适配，本模块增加跨市场资源配置与规则适应。国内市场开放与扩大内需相互联系，但不能直接等同。","aspects":[{"name":"开放的意义与本质","points":[{"text":"开放不仅发生在产品销售阶段，也贯穿产业发展的全过程。","src":"讲稿","cue":"开放只发生在产品销售环节吗？","reasoning":["开放对于广东而言，具有两层重要意义。一方面，广东可以依托全国乃至全球市场拓展产业发展的空间；另一方面，广东能够在更大范围内集聚技术、人才、资本和专业服务，进一步提升自身的发展能力。"]},{"text":"开放能够扩大产业资源配置的范围，使不同地区、不同市场的比较优势得到充分发挥。","src":"讲稿","cue":"开放首先扩大了什么范围？","reasoning":["资源要素进入产业体系，改善生产条件、提升产业能力；产品与服务进入更大市场，扩大有效需求、实现产业价值。","第二模块主要研究不同企业怎样形成协作；这一模块进一步研究，怎样将专业化分工拓展到更大的空间范围。","不同地区的资源禀赋、产业基础、人才结构和市场条件存在差异。如果每个地方都要独立建设所有产业环节，可能造成资源重复投入。通过开放合作，各地能够根据自身条件发展具有优势的环节，再通过市场与产业协作获得其他地区的能力。","开放不仅能够带来新的订单，还能够改变产业资源配置方式。"],"cases":[{"name":"新能源汽车企业：困在省内与面向全国全球","text":["假设一家广东新能源汽车企业只能够在广东省内采购零部件、招募人才、销售产品。那么，即使广东拥有很强的制造能力，这家企业的发展空间仍然受到限制。如果它可以在全国乃至全球范围内采购适合的零部件、引进研发人才、获取专业服务，并向更广阔的市场销售产品，那么原本受到地域限制的生产能力，就能够获得更加丰富的发展条件。"],"source":"教学设例"}],"see":[{"module":2,"label":"模块二 · 专业分工与产业协同（不同企业怎样形成协作）"}]}]},{"name":"对内开放与全国统一大市场","points":[{"text":"建设全国统一大市场，能够破除制约商品和要素流动的制度性壁垒，将市场规模优势转化为产业发展优势。","src":"讲稿","cue":"统一大市场破除什么、转化什么？","reasoning":["需求已经存在，却因为市场分割而无法与供给形成有效连接。这就是全国统一大市场建设需要重点解决的问题。"],"cases":[{"name":"佛山家电开拓西南市场：两种情况","text":["假设一家佛山家电企业希望开拓西南地区的市场。","第一种情况，当地居民收入有限，购买家电的意愿不强。这属于消费能力和有效需求的问题，需要通过就业增收、消费升级、改善产品供给等方式解决。","第二种情况，当地居民有足够的购买能力，也喜欢广东的家电产品，但企业面临重复认证、地方保护、不合理的市场准入条件等障碍。"],"source":"教学设例"}],"subs":[{"text":"扩大内需强调释放需求，对内开放强调贯通市场。","src":"讲稿","cue":"扩大内需与对内开放各强调什么？","reasoning":["两者相互促进，共同为产业发展拓展空间。"],"terms":[{"term":"扩大内需","explain":"国内消费与投资需求怎样扩大"},{"term":"供需适配","explain":"生产出来的产品是否符合实际需求"},{"term":"对内开放","explain":"不同地区的商品、服务和要素能否顺畅流动"},{"term":"全国统一大市场","explain":"怎样建立公平、统一、高效的市场运行条件"}],"see":[{"module":4,"label":"模块四 · 供需互动与生活改善（扩大内需、供需适配）","aspect":"扩大内需：消费生产投资"}]},{"text":"统一大市场不是统一产品、统一价格、统一产业布局，而是统一市场运行的基本条件。","src":"讲稿","cue":"统一大市场究竟统一的是什么？","reasoning":["各地仍然可以依据资源禀赋和产业基础发展特色产业，企业仍然可以开展差异化竞争。","恰恰是因为市场规则更加统一、商品和要素更加自由地流动，不同地区才更有条件发挥自己的比较优势。"],"terms":[{"term":"统一市场基础制度","explain":"各地遵循基本一致的产权保护、市场准入和公平竞争规则"},{"term":"统一市场基础设施","explain":"交通、物流、交易平台等能够相互衔接"},{"term":"统一政府行为尺度","explain":"地方政府不能任意设置市场壁垒或不当干预竞争"},{"term":"统一市场监管执法","explain":"减少不合理的监管差异、重复检查和执法障碍"},{"term":"统一要素资源市场","explain":"促进资金、技术、人才、数据等要素高效配置"},{"term":"持续扩大对内对外开放","explain":"推动国内各区域及国内国际市场有效连接"}],"official":[{"quote":"广东“十五五”规划明确提出深度参与构建全国统一大市场，落实“五统一、一开放”。","kind":"转述","source":"广东“十五五”规划纲要（讲稿附纲要全文链接）"}]}]},{"text":"公平竞争能够引导资源向更具效率和创新能力的经营主体集聚，推动产业发展由政策依赖走向内生能力提升。","src":"讲稿","cue":"公平竞争把资源引向哪里？","reasoning":["第二种做法短期内可能保护了本地企业的市场份额，但长期来看，可能产生几个问题：消费者缺少选择，企业缺乏改进产品的动力，不同地方重复建设相似产能，先进生产能力难以进入更大的市场。这就涉及地方保护、市场分割、低水平重复建设等概念。"],"cases":[{"name":"两地发展新能源汽车：完善配套还是限制外地品牌","text":["假设两个地方都希望发展新能源汽车产业。一种做法是改善基础设施、培育专业人才、完善产业配套，吸引真正具有竞争力的企业。另一种做法则是限制外地汽车品牌参与本地市场竞争，或者设置歧视性的政府采购条件，保护本地企业。"],"source":"教学设例"}],"official":[{"quote":"广东“十五五”规划专门提出清除要素获取、资质认定、招标投标、政府采购等方面的壁垒，并规范招商引资行为。","kind":"转述","source":"广东“十五五”规划纲要"}],"use":["地方存在不合理准入壁垒 | 强化公平竞争审查，破除市场分割"],"subs":[{"text":"有为政府并不是替代市场竞争，而是为有效市场创造更好的运行条件。","src":"讲稿","cue":"有为政府与市场竞争是什么关系？","reasoning":["政府既需要积极促进产业发展，也需要规范自身的经济促进行为。"],"terms":[{"term":"公平竞争审查","explain":"公平竞争审查主要是在相关政策措施制定和实施过程中，识别并防止妨碍公平竞争的内容。"}],"cases":[{"name":"广州公平竞争审查机制","text":["广州市探索由政策起草单位自查、市场监管部门组织会审和专家评估相结合的机制，同时开展存量政策清理和事后评估。"],"source":"国家发展改革委2025年12月公开介绍的实践（讲稿附案例链接）"}]}]}]},{"name":"超大规模市场的产业优势","points":[{"text":"超大规模市场为产业创新提供广阔的应用空间，使企业能够通过规模化应用、持续迭代和专业化分工形成竞争优势。","src":"讲稿","cue":"大市场为什么是一种产业优势？","reasoning":["市场规模扩大，可以为企业分摊研发成本、形成规模经济创造条件。","更大的市场还包含更多样的需求。同一种机器人可能用于汽车制造、电子装配、仓储物流等不同场景。企业在这些场景中发现问题、改进产品，又能够进一步提升技术能力。","更大的市场还能够支撑更加细致的专业化分工。某些非常小众的专业服务，在一个城市可能没有足够客户，但放到全国范围内，就可能形成可持续的经营模式。","市场优势不仅表现为消费者数量多，还表现为：规模经济、需求多样性、应用场景丰富、专业化分工深化。","广东的制造优势，需要依托更大范围的市场，才能得到更加充分的发挥。"],"cases":[{"name":"新型工业机器人：销量与研发成本分摊","text":["假设一家企业开发一种新型工业机器人，研发投入是1000万元。如果它最终只能销售100台，那么每台产品所分摊的研发成本就是10万元。如果能够销售1万台，每台产品所分摊的研发成本就只有1000元。"],"source":"教学设例","note":"此处仅比较固定研发投入的分摊，不代表产品全部成本。"},{"name":"2024年广东省考一卷材料二：市场与创新","text":["2024年广东省考一卷材料二已经阐述市场提供试验空间、容纳不同技术路线、帮助创新价值实现的关系。"],"source":"2024年广东省考一卷材料二（讲稿附真题材料链接）"}]}]},{"name":"内外贸一体化","points":[{"text":"内外贸一体化能够打通国内国际市场的衔接堵点，拓宽企业市场空间，增强产业应对外部变化的能力。","src":"讲稿","cue":"内外贸一体化有哪三方面作用？","reasoning":["出口转内销不只是调整商品的运输方向，还涉及生产标准、产品设计、品牌建设和经营模式的变化。","当某个市场发生变化时，企业如果具备跨市场经营能力，就有更大的调整空间。"],"cases":[{"name":"空气炸锅代工企业转内销的四道关","text":["假设一家广东小家电企业长期为欧洲品牌生产空气炸锅。它已经拥有成熟的生产设备、技术工人和质量管理体系。但如果想将产品转向国内市场，仍然可能面临四个方面的问题：需要熟悉国内标准、认证及准入要求；了解国内消费者的需求与使用习惯；培育自主品牌，建立消费者认知；建立国内销售、配送及售后服务渠道。"],"source":"教学设例"}],"official":[{"quote":"广东2024年出台的内外贸一体化发展措施，就对规则衔接、双向流通渠道、融合平台、经营主体、金融物流支持及发展环境作出了系统部署。","kind":"转述","source":"广东2024年内外贸一体化发展措施（讲稿附政策原文链接）"}],"use":["出口企业缺乏国内销售渠道 | 加强产销对接，畅通出口转内销渠道"],"subs":[{"text":"如果企业能够在符合国内外适用要求的前提下，实现同线同标同质，就有机会通过同一套生产和质量管理体系，服务国内国际两个市场。","src":"讲稿","cue":"“三同”让企业怎样服务两个市场？","reasoning":["这样既有利于减少重复建设、降低生产转换成本，也有利于将优质产品引入国内消费市场。","但“三同”并不意味着国内外所有法律、技术标准和强制认证要求都已经相同。企业仍然需要符合目标市场的具体规定。"],"terms":[{"term":"同线同标同质","explain":"同线：在同一生产线上组织生产；同标：按照相同的质量标准生产；同质：供应国内外市场的产品达到同等质量水平。"}],"cases":[{"name":"一家企业的两条生产线","text":["假设一家企业原来拥有两条生产线，一条生产高品质出口产品，一条生产普通内销产品。"],"source":"教学设例"}],"see":[{"module":1,"label":"模块一 · 两业相融与价值提升（质量筑牢产业发展根基）","aspect":"服务业赋能制造业","point":"质量筑牢产业发展根基，品牌拓展产业价值空间。"}]}]},{"text":"专业服务能够把企业原有的生产能力转化为跨市场经营能力。","src":"讲稿","cue":"专业服务把生产能力转化成什么？","reasoning":["工业设计帮助企业适应新的消费需求，检验检测认证帮助企业适应新的市场规则，品牌营销和商贸服务帮助企业建立市场认知与销售渠道。","这就是内外贸一体化与两业协同之间最直接的联系。"],"use":["企业长期依赖代工 | 加强自主品牌培育，完善营销服务"],"see":[{"module":1,"label":"模块一 · 两业相融与价值提升（工业设计；质量与品牌）","aspect":"服务业赋能制造业"}],"subs":[{"text":"标准与认证衔接能够降低跨市场交易的制度成本，促进优质产品在更大范围内流通。","src":"讲稿","cue":"标准认证衔接降低了什么成本？","reasoning":["一家企业的产品实际质量很好，但是外国采购商可能不了解企业，也无法亲自检查每件产品。专业检测机构可以提供可靠的检测结果，认证机构能够按照规定程序证明产品符合相应要求。","检验检测认证不仅能够帮助企业改善生产质量，还能够帮助不同市场的交易主体建立信任。如果不同市场能够在适用规则下互认相关检测结果或认证资格，企业也就不必为同样的质量事项反复进行验证。","企业不了解标准，就提供标准信息；企业缺少专业能力，就提供技术帮扶；企业需要转换市场，就优化认证衔接；企业不了解政策，就开展宣传培训。"],"terms":[{"term":"检验检测认证","explain":"标准衔接、资质互认、结果通用、降低合规成本、破除技术性贸易壁垒。注意合法的安全质量要求并非都属于应破除的壁垒。"}],"cases":[{"name":"广东检测认证服务：从海外标准到CCC绿色通道","text":["广东在2026年6月公布的一项实践中，通过检测认证平台、专业服务联盟、专题培训和企业帮扶，帮助企业了解海外技术标准、处理认证问题，并开设出口转内销的CCC认证绿色通道。"],"source":"2026年6月公布的实践报道（讲稿附报道链接）"}],"use":["国内外标准存在差异 | 推进标准认证衔接，开展合规指导"],"see":[{"module":1,"label":"模块一 · 两业相融与价值提升（质量筑牢产业发展根基）","aspect":"服务业赋能制造业","point":"质量筑牢产业发展根基，品牌拓展产业价值空间。"}]}]},{"text":"市场拓展能够牵引产业供给优化，推动广东制造优势更好地转化为市场优势。","src":"讲稿","cue":"市场拓展对产业供给有何作用？","reasoning":["第一层是拓展市场渠道，通过展会、电商平台、采购商对接，让更多消费者和商业机构能够接触广东产品。","第二层是塑造品牌形象，通过集中展示广东制造的品质、设计和技术优势，增强市场对广东产品的认知。","第三层是促进市场反馈，企业在与采购商、消费者直接接触的过程中，能够获得市场需求信息，进一步调整产品结构和生产方向。","市场开拓不仅帮助企业销售已经生产出来的产品，也可能反过来牵引企业开展产品创新。"],"cases":[{"name":"“粤贸全国”：323场境内展会","text":["广州市商务局公布的年度安排也显示，全省确定了323场境内展会作为当年“粤贸全国”活动目录。"],"source":"广州市商务局公布的年度安排（讲稿附链接）"}],"official":[{"quote":"2026年，广东在政府工作报告中将“广货行天下”与市场开拓、品牌塑造、产销对接和生产保障共同部署。","kind":"转述","source":"2026年广东省政府工作报告（讲稿附链接）"}],"see":[{"module":4,"label":"模块四 · 供需互动与生活改善（市场反馈牵引产品创新）"},{"module":1,"label":"模块一 · 两业相融与价值提升（品牌拓展产业价值空间）","aspect":"服务业赋能制造业","point":"质量筑牢产业发展根基，品牌拓展产业价值空间。"}]}]},{"name":"高水平对外开放","points":[{"text":"高水平开放不仅能够拓展国际市场，还能够集聚全球优质生产要素，推动产业向全球价值链高端攀升。","src":"讲稿","cue":"高水平开放还能带来什么？","reasoning":["广东需要在全球范围内实现制造资源与服务资源的有效配置，而不仅仅是扩大商品出口。"],"official":[{"quote":"要以扩大开放走在两业协同发展最前沿。","kind":"原话","source":"黄坤明2026年2月24日在广东高质量发展大会上的讲话（讲稿附讲话实录链接）"}],"subs":[{"text":"引进高质量外资的意义，不只是获得资金，还包括引入先进生产要素、促进产业配套升级、拓展国际合作网络。","src":"讲稿","cue":"引进外资除了资金还意味着什么？","reasoning":["从最直接的角度看，它增加了当地投资、生产能力和就业岗位。但如果进一步观察，它还可能带来技术知识、管理经验、质量标准、研发资源以及全球供应链网络。本地企业在与其开展配套合作的过程中，也可能获得新的市场机会和能力提升。","这些作用并不会自动发生。外资项目能否真正带动本地产业发展，还取决于技术联系、人才交流、本地企业配套能力等条件。"],"cases":[{"name":"国际先进制造企业来粤建厂","text":["假设一家国际先进制造企业来到广东投资建厂。"],"source":"教学设例"}],"official":[{"quote":"广东2024年“五外联动”意见提出加强制造业招商、链主招商，并引导高质量外资进入先进制造、高端服务等领域。","kind":"转述","source":"广东2024年“五外联动”推进高水平对外开放的意见（讲稿附意见链接）"}],"see":[{"module":7,"label":"模块七 · 产业协作与区域共同发展（产业承接：从引进项目到培育产业生态）","aspect":"产业承接与生态培育"}]},{"text":"从产业发展的角度看，开放的质量越来越取决于企业能否在国际市场中形成持续创造价值的能力，而不只是完成一次出口交易。","src":"讲稿","cue":"开放的质量越来越取决于什么？","reasoning":["产品出海：企业在广东生产产品，通过贸易渠道销售到海外，主要依靠制造能力、产品质量和成本优势参与国际竞争。","品牌与服务出海：企业开始拥有自己的海外品牌、营销渠道、售后服务及市场经营能力。这样，企业不仅能够生产产品，还能够更加直接地接触消费者、获取市场反馈，并建立长期的市场影响力。","产业链与经营能力出海：企业根据经营需要，在不同国家和地区配置生产、研发、仓储、销售和服务等环节，形成跨国经营能力。例如，一家装备企业除了出口设备，还可以提供安装、人员培训、维修维护和运营优化服务。这就是装备＋服务走出去。","三个层次不是所有企业都必须依次经历的固定发展道路。不同企业可以根据自身能力和市场条件，选择适合的经营方式。"]}]}]},{"name":"“五外联动”与服务贸易","points":[{"text":"开放型经济的发展，需要贸易、投资、专业服务与创新资源相互促进，形成国际合作与竞争的整体优势。","src":"讲稿","cue":"“五外”为什么要一起发展？","reasoning":["它可能带动本地制造企业进入全球供应链，促进本地设计、检测、物流等专业服务发展。这些服务能力进一步成熟之后，也可以面向其他国家和地区提供服务。","广东企业在参与国际合作的过程中积累技术、管理和经营经验，又可能形成自身的跨国经营能力。这样，外资进入、外贸发展、服务外包、人才引进和对外投资，就具有了相互促进的关系。"],"terms":[{"term":"外贸","explain":"货物和服务进出口 | 拓展市场、获取优质产品和资源"},{"term":"外资","explain":"吸引境外投资 | 引进资本、技术、管理与产业资源"},{"term":"外包","explain":"承接或组织服务外包业务 | 深化国际专业分工，发展专业服务能力"},{"term":"外经","explain":"对外投资、国际经济合作 | 推动企业开展跨国经营、参与全球产业布局"},{"term":"外智","explain":"引进境外人才和智力资源 | 集聚创新资源，提高自主创新能力"}],"cases":[{"name":"引进一家国际高端装备企业","text":["假设广东引进一家国际高端装备企业，这家企业需要采购零部件、聘请专业人才、开展研发设计、建立全球营销和服务体系。"],"source":"教学设例"}],"official":[{"quote":"广东在2024年专门出台“五外联动”推进高水平对外开放的意见，“十五五”规划继续将其作为开放型经济的重要工作。","kind":"转述","source":"广东2024年“五外联动”意见；广东“十五五”规划"}]},{"text":"服务贸易能够将专业知识、技术能力和经营经验转化为国际竞争优势，拓展开放型经济的价值创造空间。","src":"讲稿","cue":"服务贸易把什么转化为竞争优势？","reasoning":["广东的软件公司可以为海外企业提供软件开发服务，工业设计机构可以为国外制造企业提供产品设计，工程企业可以为境外客户提供技术咨询、安装和运维服务。服务本身也可以成为出口对象。"],"terms":[{"term":"服务贸易、服务外包、数字贸易","explain":"服务贸易关注跨境提供和消费的是服务；服务外包关注企业将服务业务交给外部主体，可发生在国内或跨境；数字贸易关注借助数字化订购或交付开展贸易，可能涉及货物或服务。广东企业通过互联网为海外客户提供软件开发服务，可以同时涉及三者。通过跨境电商销售家电，主要交易对象仍是货物。"}],"official":[{"quote":"广东“五外联动”意见明确部署软件研发、信息技术服务、工业设计、医药研发、供应链管理等高端服务外包。","kind":"转述","source":"广东2024年“五外联动”意见（讲稿附意见链接）"}],"subs":[{"text":"制造业服务化为服务贸易发展提供产业基础，服务贸易又能够增强制造业的国际竞争能力。","src":"讲稿","cue":"制造业服务化与服务贸易怎样互促？","reasoning":["如果广东企业只向海外销售一台设备，那么双方的经济联系主要发生在设备交易环节。如果广东企业同时为海外客户提供工厂设计、设备安装、生产管理、人员培训和持续运维，那么它的专业能力就进一步进入海外客户的生产过程。这既能够扩大制造产品的竞争优势，也能够带动相关服务出口。"],"see":[{"module":1,"label":"模块一 · 两业相融与价值提升（制造业服务化）","aspect":"制造业服务化","point":"制造业服务化推动产品供给向整体解决方案拓展，打开产业增值的新空间。"}]}]}]},{"name":"企业出海全链条服务","points":[{"text":"完善专业化、全链条的出海服务体系，能够降低企业参与国际竞争的门槛，推动企业由产品出海走向品牌与服务出海。","src":"讲稿","cue":"出海服务体系为什么要全链条？","reasoning":["单个中小企业如果完全依靠自己的力量建立这些能力，成本可能非常高。通过专业机构和公共服务平台，企业能够根据实际需求获得相应能力。","这就回到了第二模块的认识：专业能力的社会化供给，使企业能够集中资源深耕主业。只不过，这次专业服务帮助企业跨越的是国别、语言、文化和制度边界。"],"terms":[{"term":"市场选择","explain":"不知道当地有哪些需求 | 市场调查、国别研究"},{"term":"产品准入","explain":"不熟悉当地标准和监管要求 | 检验检测、认证与合规指导"},{"term":"市场销售","explain":"缺少品牌知名度和销售渠道 | 品牌营销、展会、电商服务"},{"term":"物流交付","explain":"跨境运输时间长、成本高 | 国际物流、海外仓储"},{"term":"经营管理","explain":"不熟悉当地法律、税务和用工制度 | 法律、财税、人力资源服务"},{"term":"风险防范","explain":"担心交易违约、汇率波动和知识产权纠纷 | 信用保险、金融服务、海外维权"},{"term":"长期运营","explain":"缺乏当地服务人员和经营网络 | 本地化运营、售后服务"}],"cases":[{"name":"粤企出海服务资源库","text":["2026年2月24日，广东省商务厅推出粤企出海服务资源库，整合政府部门、商协会、境内外服务网点、经贸合作区以及法律、金融等专业服务资源。"],"source":"广东省商务厅，2026年2月24日（讲稿附来源链接）"}],"official":[{"quote":"广东省商务厅等五部门又于2026年10月23日印发进一步完善粤企出海综合服务体系的措施，继续部署线上服务平台与各类出海服务资源的整合。","kind":"转述","source":"广东省商务厅等五部门2026年10月23日印发的措施（讲稿附公开通知检索结果链接）","note":"此页本轮搜索结果可见通知及开头条款，直接打开全文失败，因此未据此推断其余详细措施。"}],"use":["企业不了解海外需求 | 开展国别市场研究，提供精准市场信息","出海服务资源分散 | 整合专业服务资源，搭建一站式服务平台"],"see":[{"module":2,"label":"模块二 · 专业分工与产业协同（专业能力的社会化供给）","aspect":"平台与专业服务","point":"专业能力的社会化供给，使中小企业能够集中资源深耕主业。"}],"subs":[{"text":"建设平台只是第一步，关键还在于资源整合、精准对接、协同服务、诉求反馈。","src":"讲稿","cue":"出海服务平台建成后关键在哪？","reasoning":["线上服务能够帮助企业查询政策、寻找专业机构、了解市场信息，但企业真正进入海外市场之后，还可能需要当地人员处理合同纠纷、仓储物流、产品维修等具体问题。因此，线上信息平台需要与线下专业服务连接；国内出海服务机构也需要与境外服务网络连接。","如果平台只罗列了大量机构联系方式，却没有根据企业需求进行匹配，也缺少境外问题的跟踪处理机制，那么服务效果仍然可能有限。"],"see":[{"module":2,"label":"模块二 · 专业分工与产业协同（公共服务平台建设与运营并重）","aspect":"产业联盟与公共服务"}]}]},{"text":"贸易新业态通过重构商品流通和服务网络，提高企业连接国际市场的能力。","src":"讲稿","cue":"跨境电商和海外仓提升了什么能力？","reasoning":["海外仓的作用，就是将部分商品提前运输到目标市场附近储存。当消费者下单后，可以从当地仓库发货，并在具备相应能力时提供退换货等服务。","跨境电商主要解决企业怎样获得海外订单，海外仓则进一步改善商品交付和售后服务条件。","海外仓也会增加库存、仓储和经营管理成本，需要企业具备相应的需求预测能力。所以，我们不应只把海外仓理解为在国外建设仓库，而应理解为跨境供应链服务网络的延伸。"],"cases":[{"name":"跨境电商卖家具：每单从广东发货","text":["假设一家广东企业通过跨境电商销售家具。如果每次收到国外消费者的订单，再从广东发货，那么国际运输时间、退换货成本和售后服务都会影响消费者的购买体验。"],"source":"教学设例"},{"name":"广州跨境电商海外仓促进活动","text":["2026年9月，广州举办跨境电商海外仓高质量发展促进活动，通过资源展示、国际交流和供需对接，推动仓储资源与出海企业建立联系。"],"source":"2026年9月广州活动报道（讲稿附活动链接）"}],"use":["跨境交付周期长、退换货难 | 完善海外仓及跨境物流服务体系"]}]},{"name":"制度型开放与规则衔接","points":[{"text":"制度型开放通过推进规则、规制、管理和标准等方面的衔接，为商品和生产要素跨境流动创造稳定、透明、可预期的制度环境。","src":"讲稿","cue":"制度型开放衔接什么、营造什么？","reasoning":["从技术角度看，数据可以通过网络快速传输。但从制度角度看，还涉及数据能否出境、需要履行什么手续、哪些信息受到保护、发生安全问题由谁承担责任。如果这些规则不清晰，即使企业具备先进的技术和通信能力，也可能无法顺畅开展跨国合作。","要素能够流动，不仅需要物理和技术条件，也需要相应的制度条件。","商品和要素流动侧重贸易便利化、扩大投资准入、促进人员与资源往来；制度型开放侧重对接高标准规则、完善管理制度、推进标准衔接、提高监管便利性。两者并不是相互替代的。制度型开放可以为商品和要素流动提供更稳定、更便利的条件。"],"cases":[{"name":"智能装备企业向境外研发中心传数据","text":["假设一家广东智能装备企业在境外设有研发中心。广东工厂在生产中遇到设备故障，需要将相关运行数据传给境外研发人员，由其提供技术分析和改进方案。"],"source":"教学设例"}],"subs":[{"text":"制度创新能够通过明确规则边界，降低企业开展跨境经营的不确定性。","src":"讲稿","cue":"制度创新对跨境经营有何作用？","reasoning":["如果制度没有清楚地说明哪些数据需要履行特殊管理程序，企业可能因为不了解风险而不敢传输，也可能需要花费大量成本进行合规判断。","通过分类分级、细化具体数据和业务场景，企业能够更加明确哪些数据需要履行相应程序，哪些数据符合便利化条件。","这个案例最值得积累的不是负面清单的具体数据字段，而是它体现的治理逻辑：明确制度边界、实施分类管理、降低合规成本、统筹发展与安全。"],"cases":[{"name":"广东自贸试验区数据出境负面清单","text":["2026年5月15日，广东省网信办、省商务厅和省政务服务和数据管理局联合发布广东自贸试验区数据出境负面清单及配套管理办法。这份清单涉及智能装备制造和个人征信服务两个领域。其中，智能装备制造领域具体涉及研发制造、供应商管理、人员招聘等场景。","这一制度还配套动态评估、安全监管和服务指导。"],"source":"广东省网信办、省商务厅、省政务服务和数据管理局，2026年5月15日（讲稿附发布通知、政策解读链接）","note":"在适用主体、行业和数据范围内，负面清单外的数据可以按照规定免于相关出境安全评估、标准合同或个人信息保护认证程序。同时，企业仍然需要履行适用的数据安全与个人信息保护义务。未纳入清单的行业领域，也不能自行套用清单外的便利措施。"}]}]}]},{"name":"湾区硬联通与软联通","points":[{"text":"基础设施互联互通与制度规则衔接相互促进，能够推动区域优势互补、要素高效流动和市场深度融合。","src":"讲稿","cue":"湾区为何既要硬联通又要软联通？","reasoning":["粤港澳三地即使地理距离很近，相关法律制度、行业标准、职业资格和监管方式仍然存在差异。","即使两个地区的交通非常便利，如果职业资格不能在适用范围内认可、检测结果需要反复验证、企业办理业务面临不必要的制度障碍，那么专业服务仍然可能难以实现跨区域供给。","硬联通降低空间流动成本，软联通降低制度性交易成本，共同促进市场相通、资源共享、产业相融。"],"terms":[{"term":"硬联通","explain":"交通设施、跨海通道、物流网络、口岸设施等，可以缩短人员与商品流动的时间，降低跨区域协作成本，这就是硬联通。"},{"term":"软联通","explain":"软联通着重解决规则衔接、机制对接和服务便利化问题。"}],"cases":[{"name":"香港专业服务与广东制造业","text":["假设香港拥有较为成熟的国际金融、法律、专业咨询和设计服务，广东拥有较为完备的制造业体系。如果这些能力能够有效连接，就有机会形成具有国际竞争力的产业组合。"],"source":"教学设例"}]},{"text":"制度衔接不是简单宣布大家互相认可，而是需要提前建立共同的技术依据、专业机构、协作机制和质量保障条件。","src":"讲稿","cue":"规则互认需要事先建立什么？","cases":[{"name":"湾区认证：一次认证、三地通行","text":["2023年12月，粤港澳三地共同发布首批湾区认证项目。截至2025年底，相关认证已经覆盖部分工业消费品、农食产品、绿色建材及服务领域。三地通过共同建立认证联盟、共同制定相关技术规则、共同推进认证工作，在适用项目中实现“一次认证、三地通行”的效果。"],"source":"讲稿附案例报道链接","note":"湾区认证属于特定范围内的认证合作，不能理解为获得某一认证后，就能够免除三地全部法定准入要求。"}],"official":[{"quote":"广东2026年3月出台的标准引领高质量发展意见，也继续部署湾区标准、湾区认证以及国际标准合作。","kind":"转述","source":"广东2026年3月标准引领高质量发展意见（讲稿附意见链接）"}]}]},{"name":"统筹开放与安全","points":[{"text":"统筹开放与安全，能够在扩大国际合作空间的同时，增强产业链供应链应对外部冲击的能力。","src":"讲稿","cue":"统筹开放与安全能增强什么能力？","reasoning":["开放能够让企业获得更加丰富的技术、资源和市场，但同时也会使企业与外部环境形成更加紧密的联系。","市场多元化：开拓多个国内外市场，可以为企业提供更加多样的经营选择。","供应链多元化：企业可以通过拓宽供应渠道、加强关键技术攻关、完善本地配套和建立必要的替代能力，降低关键环节中断对生产的影响。","合规经营与风险服务：企业开展海外经营，还需要提高知识产权保护、贸易摩擦应对、合同管理、国别风险识别等能力。政府及专业服务机构可以通过风险预警、法律援助、信用保险等方式，为企业提供支持。"],"terms":[{"term":"统筹开放与安全","explain":"市场多元化、供应链韧性、风险预警、合规经营、自主可控。"}],"cases":[{"name":"九成产品出口同一国家的企业","text":["假设一家广东企业90%的产品都出口到同一个国家，而且其关键零部件也主要来自某一家境外供应商。那么，海外市场需求变化、供应中断或者贸易规则调整，都可能对它造成较大的影响。"],"source":"教学设例"}],"official":[{"quote":"广东“五外联动”意见已经将风险监测、贸易摩擦协同应对与法律服务纳入工作部署。","kind":"转述","source":"广东2024年“五外联动”意见"}],"use":["境外经营风险较高 | 完善风险预警、信用保险和海外维权机制"],"see":[{"module":2,"label":"模块二 · 专业分工与产业协同（从提高效率走向增强产业韧性）","aspect":"产业链协同的共同条件"}]},{"text":"开放与安全并不是两个完全相反的方向。","src":"讲稿","cue":"开放与安全是此消彼长的吗？","reasoning":["更加完善的产业能力、规则体系与风险保障机制，能够为更高水平的开放提供支撑。"],"subs":[{"text":"自主可控并不等于所有环节都要自己生产，也不意味着减少一切国际合作。","src":"讲稿","cue":"自主可控是否意味着样样自己做？","reasoning":["完全放弃专业化分工可能产生很大的成本。产业安全需要考虑的是关键能力、风险程度与替代条件。"]}]}]}],"use":["重点准备“广东怎样把制造优势转化为开放型经济优势”","广货行天下、全国统一大市场 | 拓展国内市场，释放规模优势","出口转内销、同线同标同质 | 贯通国内国际市场","工业设计、认证、法律、物流服务 | 提升企业跨市场经营能力","跨境电商、海外仓、品牌出海 | 创新贸易业态，延伸价值链","国际研发合作、高质量外资 | 集聚优质要素，增强产业能力","湾区认证、跨境数据流动 | 通过制度创新降低交易成本","题目大词：开放型经济新优势、超大规模市场优势、发展纵深、资源优化配置、国内国际双循环、高水平对外开放门户枢纽。"],"writing":[{"type":"总结判断","text":"有生产能力不等于有经营能力，有市场需求不等于市场能够进入，物理空间连通不等于制度规则已经衔接。","src":"教师自拟"}]},{"no":6,"name":"绿色转型与产业竞争力","thesis":"以绿色转型重塑生产方式，在资源高效利用与产业提质升级中增创发展优势。","thesisSrc":"模块六讲稿开头及“回到中心论点”；08命题组合中心判断作“以绿色转型重塑生产方式，增创产业发展优势。”，以讲稿为准","question":"绿色怎样从产业发展的约束条件进一步转化为产业发展的竞争优势","boundary":"同一陶瓷、家居或纺织产业中，绿色工艺改变生产方式，文化设计改变功能审美和认同，维修回收改变使用方式。它们因共同作用于同一产业的更新而组合，不能无根据地写成文化天然导致环保。","aspects":[{"name":"产业更新：两个转型方向","points":[{"text":"绿色发展既能推动传统产业转型升级，也能培育新的产业增长点，实现生态效益与经济效益相统一。","src":"讲稿","cue":"绿色发展对新旧产业有何作用？","reasoning":["传统产业的绿色改造，为绿色技术创新提供需求和场景；绿色技术与专业服务的发展，又为传统产业转型创造新的条件。这实际上就是科产融合与供需互动在绿色发展领域的具体表现。"],"official":[{"quote":"广东2026年两业协同行动方案第九项部署制造业绿色化改造，第十四项部署绿色转型特色场景，将产业改造与绿色技术、专业服务的应用联系起来。","kind":"转述","source":"广东2026年两业协同行动方案（第九项、第十四项）"},{"quote":"新质生产力本身就是绿色生产力","kind":"原话","source":"习近平2024年1月31日在二十届中央政治局第十一次集体学习时的讲话，2024年5月31日刊载于求是网","note":"本身这个词值得体会：绿色被纳入发展质量的内在要求。理解产业升级时，应同时看到技术进步、资源利用和生态代价，绿色要求也要进入生产与服务过程。","use":"这组表述适合连接产业升级与绿色转型。判断具体项目仍需看实际改变，不能只凭新产业、新技术的名称认定其绿色程度。","src":"03正式表述"}],"use":["2026年省市卷材料四，实际上就是按照这两个方向编排的。"],"see":[{"module":3,"label":"模块三 · 科技创新与产业创新双向奔赴（科产融合）","aspect":"科产融合：双向奔赴"},{"module":4,"label":"模块四 · 供需良性互动","aspect":"供需良性互动与经济循环"}],"subs":[{"text":"产业绿色化的核心不是让原有产业退出，而是使原有产业以更加节约资源、保护环境的方式创造价值。","src":"讲稿","cue":"产业绿色化的核心是什么？","cases":[{"name":"佛山陶瓷企业：仍做陶瓷，生产方式已变","text":["假设佛山一家陶瓷企业过去主要依靠扩大生产规模来实现增长。随着能源成本、环境承载力和市场要求发生变化，企业开始更新生产设备、优化烧制工艺、提高原料利用率、减少污染排放。这家企业仍然从事陶瓷生产，但它的生产方式已经发生变化。"],"source":"教学设例"},{"name":"2026省市卷：陶瓷企业减少而产值提高","text":["真题中陶瓷企业数量减少、产业产值反而提高的案例，体现通过绿色要求推动产业结构优化与生产方式变革的逻辑。"],"source":"2026年省市卷材料四（真题）"}]},{"text":"绿色转型并不只是原有产业的改造过程，也是新产业、新业态、新模式的形成过程。","src":"讲稿","cue":"绿色转型只是改造原有产业吗？","reasoning":["原有产业要进行绿色转型，就会产生对节能设备、清洁能源、环保技术、碳排放管理等方面的需求。这些需求又能够带动一批新的产业和专业服务发展。","例如，工厂需要降低能耗，就产生了高效电机、热泵、储能系统和能源管理软件的需求；企业需要了解自身碳排放，就产生了碳核算、碳计量、碳认证等专业服务需求。"],"terms":[{"term":"绿色产业化","explain":"绿色产业化在其他语境中还可以涉及生态资源价值实现，不局限于绿色技术产业。"}]}]}]},{"name":"专业服务：从意愿到能力","points":[{"text":"绿色低碳专业服务能够补齐企业转型所需的技术、资金和运营能力，降低绿色转型门槛。","src":"讲稿","cue":"绿色专业服务起什么作用？","reasoning":["假设一家中小制造企业知道自己的能源消耗过高，也希望开展节能改造，但是它面临三个不同的问题：不知道哪里浪费能源；知道问题却不知道如何改造；知道如何改造却缺乏资金和后续运营能力。这三个问题，需要不同的专业服务来解决。"],"see":[{"module":2,"label":"模块二 · 专业化服务：企业怎样获得自己没有的能力","aspect":"平台与专业服务"}],"subs":[{"text":"企业缺乏的不是改造意愿，而是识别问题、分析问题和制定专业方案的能力。","src":"讲稿","cue":"节能诊断弥补企业什么欠缺？","reasoning":["企业知道自己每个月电费很高，但仅凭电费账单，很难判断到底是生产设备效率低、空调系统运行不合理，还是生产调度存在问题。","专业节能服务机构可以通过现场调查、设备检测、能耗数据分析等方式，找出节能潜力，并提出改造建议。","诊断主要解决问题在哪里、应该怎样解决；改造则涉及设备更新、技术应用和具体工程实施。"],"terms":[{"term":"节能诊断","explain":"开展节能诊断、挖掘节能潜力、制定个性化改造方案、实施节能技术改造"}],"official":[{"quote":"2026年4月，工信部部署工业节能降碳诊断服务，进一步推广“诊断＋咨询”的服务体系。","kind":"转述","source":"工信部2026年4月通知（工业节能降碳诊断服务）"}],"use":["企业不清楚自身节能潜力 | 开展节能诊断，精准识别改造需求"]},{"text":"市场化节能服务通过创新投入方式和收益分配机制，使绿色转型由外部要求转化为企业的内在发展动力。","src":"讲稿","cue":"合同能源管理为何能调动企业？","reasoning":["节能服务公司可以与工厂约定，由服务公司先行投入改造资金，并从实际节约的能源费用中取得相应回报。","工厂希望降低能源费用，服务公司希望通过节能服务获得收益。项目的实际节能效果，能够同时影响双方的利益。这样一来，原来需要企业独立承担的资金压力、技术难题和部分实施风险，就有机会通过专业分工和合同安排得到缓解。","重点是三种不同的合作安排：怎样分配收益、怎样承担风险、怎样组织运营。合同能源管理把第三模块中的资金投入、风险分担和激励相容，具体落实到了绿色产业之中。"],"terms":[{"term":"节能效益分享型","explain":"双方分享实际产生的节能收益"},{"term":"节能量保证型","explain":"服务机构承诺节能效果，并按约承担未达标责任"},{"term":"能源费用托管型","explain":"由专业机构承担约定范围内的能源系统管理与运营"}],"cases":[{"name":"工厂节能改造：服务商先投入、按节约分成","text":["假设一家工厂每年需要支付100万元能源费用。经过专业评估，如果投入60万元进行节能改造，每年可以节约20万元能源费用。从长期来看，这个项目可能具有经济价值。但是工厂目前缺乏资金，也担心改造效果达不到预期。","假设节约的20万元按四、六比例分享，工厂获得8万元，服务商获得12万元以回收投入。"],"source":"教学设例","note":"数字仅作教学设例，实际节能量、投资回收和收益分配依据合同与核算结果。"}],"official":[{"quote":"广东2026年6月1日印发的《广东省公共机构合同能源管理办法（试行）》明确区分三种模式。","kind":"转述","source":"《广东省公共机构合同能源管理办法（试行）》，2026年6月1日印发","note":"该办法适用于公共机构，不是所有制造业合同的强制规则。"}],"use":["企业缺少技术和改造资金 | 提供专业解决方案，推广合同能源管理"],"see":[{"module":3,"label":"模块三 · 体制机制创新（风险分担、激励相容）","aspect":"制度创新：动力与风险"},{"module":7,"label":"模块七 · 利益共享（各方合理利益与共同目标一致）","aspect":"成本分担与利益共享"}]},{"text":"绿色改造不应该只重视设备采购与工程建设，还要重视持续监测、运行优化、效果评价。","src":"讲稿","cue":"装了节能设备就万事大吉吗？","reasoning":["假设企业安装了节能设备，但是设备运行方式不合理，维护不到位，或者实际生产负荷已经发生变化，原来制定的节能方案就可能逐渐失效。","这就是由单项设备供给走向综合能源服务的逻辑。设备只是节能的工具，真正具有价值的是持续实现节能效果的能力。"],"use":["改造后缺少持续维护 | 完善运营管理，加强动态监测与效果评价"],"see":[{"module":1,"label":"模块一 · 制造业服务化（从交付设备到整体解决方案）","aspect":"制造业服务化"}]}]}]},{"name":"整体提升：绿色产业生态","points":[{"text":"绿色转型需要从企业个体走向产业链和产业集群，通过资源共享与循环利用释放整体绿色发展效能。","src":"讲稿","cue":"绿色转型为何不能停在单个企业？","reasoning":["绿色工厂强调生产单元，绿色园区强调空间协同，绿色供应链强调全过程协同。"],"terms":[{"term":"绿色工厂","explain":"企业内部的能源、原料、工艺、设备和废物利用"},{"term":"绿色工业园区","explain":"企业之间的资源循环、共同设施、能源供给和园区运营"},{"term":"绿色供应链","explain":"将绿色要求贯穿原料采购、生产、运输、使用和回收等环节"}],"official":[{"quote":"广东2024年绿色工厂梯度培育管理实施细则，将绿色工厂、绿色工业园区、绿色供应链管理企业纳入同一培育体系，强调园区及供应链管理企业的带动作用。","kind":"转述","source":"广东2024年绿色工厂梯度培育管理实施细则"}],"see":[{"module":2,"label":"模块二 · 产业集群、产业链、产业生态的区别","aspect":"产业集群与生态竞争"}],"subs":[{"text":"产业循环利用能够将原本分散的资源消耗与废物排放转化为产业间的协作关系，提高资源利用的整体效率。","src":"讲稿","cue":"循环利用怎样改变企业间关系？","reasoning":["如果只从单个企业的角度考虑，垃圾处理企业产生的余热可能没有得到充分利用，而制造企业又需要消耗能源自行供热。如果从整个园区的角度考虑，这两家企业恰好存在可以相互衔接的供需关系。","但是，这种关系并不会自动形成。还需要管网建设、能源运输、供需调度、价格协商和持续运营等条件。这就是为什么循环经济需要产业协同，也需要专业服务。"],"terms":[{"term":"产业共生","explain":"产业共生指不同产业主体通过资源、能源和副产品的交换利用形成相互支撑的生产关系。"},{"term":"园区循环","explain":"产业共生、余热余压利用、资源梯级利用、能源互济、基础设施共享"}],"cases":[{"name":"南沙大岗循环经济产业园：垃圾焚烧余热供汽","text":["2026年6月，南沙区政府公开介绍，大岗循环经济产业园利用生活垃圾焚烧产生的余热，通过管网和移动储能等方式，为园区制造企业提供蒸汽，替代企业自行建设天然气锅炉的部分需求。"],"source":"南沙区政府2026年6月公开介绍","note":"案例不据宣传措辞认定全生命周期零排放。"}],"use":["园区内资源供需脱节 | 推进能源互济、设施共享和循环利用"]},{"text":"产业链上的绿色要求，不应仅仅变成链主向中小企业施加的成本压力，还需要通过专业服务和能力带动，推动上下游共同提升。","src":"讲稿","cue":"链主传递绿色要求要避免什么？","reasoning":["龙头企业可以通过绿色采购、供应商评价、绿色标准、技术指导等方式，将绿色要求向上游传递。","同时，龙头企业还可以帮助中小供应商开展技术改造，使其具备满足绿色要求的能力。"],"cases":[{"name":"新能源汽车：整车绿色不等于全生命周期绿色","text":["假设一家新能源汽车企业已经使用大量清洁能源，但它采购的电池材料、钢材和零部件，在生产过程中仍然产生大量排放。那么，整车生产环节的绿色化，就不足以代表整个产品生命周期的绿色化。"],"source":"教学设例"}],"use":["中小企业难以满足绿色采购要求 | 发挥链主带动作用，开展全链条绿色改造"],"see":[{"module":2,"label":"模块二 · 链主企业为什么要带动中小企业","aspect":"龙头引领与中小企业深耕"}]}]}]},{"name":"循环利用：循环经济与消费","points":[{"text":"健全资源循环利用体系，能够贯通生产、消费和回收环节，使扩大内需与绿色转型相互促进。","src":"讲稿","cue":"以旧换新为何不只是促进消费？","reasoning":["假设居民购买了一台高能效的新空调，原来的空调需要被处理。如果只促进居民购买新家电，却没有建立有效的旧家电回收体系，那么消费增长可能同时带来更多废弃物。","一项完整的以旧换新工作，需要同时考虑新产品供给、居民消费和旧产品回收利用。","制造企业提供更加节能、耐用、便于维修的产品；商贸企业组织消费品换新；专业服务企业开展回收、维修、拆解和材料再生。这些主体共同形成产品全生命周期的绿色管理体系。"],"terms":[{"term":"逆向物流","explain":"普通物流是将产品从制造企业送到消费者手中；逆向物流则将使用后的产品、零部件和包装等重新送回维修、回收或再生产体系。"}],"official":[{"quote":"广东2026年大规模设备更新和消费品以旧换新工作方案，按设备更新、消费品换新、回收循环利用等方向部署。回收体系建设涉及绿色分拣中心、生产企业逆向物流体系，以及县镇村回收网络。","kind":"转述","source":"广东2026年大规模设备更新和消费品以旧换新工作方案"}],"use":["以旧换新、绿色消费、废旧产品回收也是与第四模块相连的选材。"],"see":[{"module":4,"label":"模块四 · 扩大内需：消费、生产与投资","aspect":"扩大内需：消费生产投资"}]},{"text":"循环经济并不只是垃圾分类，也不是将所有旧产品简单拆解。它强调的是通过合理选择循环利用方式，尽可能保留产品和资源的价值。","src":"讲稿","cue":"循环经济只是垃圾分类吗？","terms":[{"term":"维修与再使用","explain":"延长原有产品的使用寿命"},{"term":"再制造","explain":"对符合条件的旧产品或零部件进行专业修复、加工和性能恢复"},{"term":"材料再生","explain":"将废弃物转化为可以重新使用的材料"}]}]},{"name":"市场竞争：碳足迹与认证","points":[{"text":"绿色标准与专业认证能够将企业的绿色发展成效转化为可信的市场信息，增强产品的绿色竞争力。","src":"讲稿","cue":"怎样让绿色表现获得市场信任？","reasoning":["以前，企业可以宣传自己的产品节能环保。但是，当国内外采购商需要比较不同产品的绿色表现时，仅凭企业的宣传是不够的。市场需要一套能够衡量、比较和验证绿色表现的制度体系。","如果不同企业采用完全不同的数据来源、计算方法和核算范围，那么最后得到的碳足迹数据就很难进行有效比较。因此，需要统一核算规则、完善基础数据库、提高数据质量，并通过专业机构进行核查。"],"terms":[{"term":"产品碳足迹","explain":"产品的碳足迹关注的是产品在规定生命周期范围内产生的温室气体排放总量，通常以二氧化碳当量表示。它将我们的观察对象从单个生产环节，扩展到产品的整个生命周期。"},{"term":"碳计量与监测","explain":"获取可靠的能源、物料及排放相关数据"},{"term":"碳核算","explain":"按规定方法计算碳排放"},{"term":"碳足迹认证","explain":"由专业机构按照相关规则进行评价验证"},{"term":"碳标签","explain":"将相关碳足迹信息以标识形式进行披露"},{"term":"碳排放因子","explain":"碳排放因子可以简单理解为某项生产活动、能源消耗或者材料使用对应的单位排放量。"}],"cases":[{"name":"一台空调的碳排放从哪里来","text":["假设广东一家企业生产空调。空调在工厂生产过程中会产生碳排放，但这并不是它全部的碳排放。它使用的金属、塑料、电子元器件，在生产过程中也会产生排放；产品运输需要消耗能源；空调在使用多年之后，还会产生大量用电需求；最后的回收处理同样涉及能源和材料利用。"],"source":"教学设例"},{"name":"碳排放因子的计算示例","text":["假设某企业使用1000度电，在教学设例中，电力排放因子是每度电0.5千克二氧化碳当量，那么这部分用电所对应的排放量就是500千克二氧化碳当量。"],"source":"教学设例","note":"实际核算更复杂，不能将示例因子当作广东真实数据。"},{"name":"首批重点产品碳足迹核算规则团体标准","text":["2026年广东公布首批32项重点产品碳足迹核算规则团体标准推荐清单，其中广东省计量科学研究院牵头编制的LED灯具、电能表、燃气热水器标准入选。"],"source":"2026年广东公布的推荐清单（公开转载）；广东省计量科学研究院网站"}],"official":[{"quote":"2025年8月27日，广东省生态环境厅等16部门印发碳足迹管理体系建设工作方案，部署产品碳足迹核算、因子数据库、分级管理、认证应用及国际衔接等工作。","kind":"转述","source":"广东省生态环境厅等16部门碳足迹管理体系建设工作方案（2025年8月27日印发；省生态环境厅原网页访问失败，据公开转载）"}],"use":["碳排放数据不准确、不可比 | 完善核算标准和因子数据库，提高数据质量"]},{"text":"绿色竞争力不仅取决于绿色生产能力，还取决于绿色标准、认证服务和市场认可程度。","src":"讲稿","cue":"绿色竞争力取决于哪些方面？","reasoning":["假设一家广东企业已经完成了产品碳足迹核算，也取得了相关证书。但进入另一个市场时，对方可能采用不同的核算规则，或者不认可原来的认证结果，企业就可能需要重复核算和认证。这就增加了跨市场经营的成本。","企业实际做到绿色，是生产能力问题；能够准确衡量绿色表现，是专业服务能力问题；绿色表现能否获得其他市场认可，则涉及制度与规则衔接。这三个环节连接起来，就是绿色制造、生产性服务业与制度型开放的共同作用。"],"cases":[{"name":"佛山金万达：粤港碳标签互认","text":["2024年9月，佛山金万达生产的一款薄膜产品实现粤港碳标签互认，在一次核查基础上获得两地相关证书。2025年广东省政府新闻发布会进一步介绍了这一合作实践。"],"source":"2025年广东省政府新闻发布会报道（南方+）；广州市生态环境局转载","note":"粤港碳标签互认不意味着自动获得所有国际市场认可。"}],"use":["产品绿色表现难获境外认可 | 加强认证服务，推动适用范围内的规则衔接与互认"],"see":[{"module":5,"label":"模块五 · 检验检测认证、制度型开放、湾区认证","aspect":"制度型开放与规则衔接"}]}]},{"name":"从能耗双控到碳排放双控","points":[{"text":"绿色治理由能源消耗管理进一步转向碳排放管理，有利于引导产业优化能源结构、提高能源利用效率。","src":"讲稿","cue":"转向碳排放双控有什么意义？","reasoning":["假设两家工厂消耗了相同数量的电力，但一家主要使用高碳能源产生的电力，另一家更多使用低碳电力。虽然两家工厂的用电量相同，但其对应的碳排放可能存在明显差异。","绿色转型既要提高能源利用效率，也要推动能源结构清洁化。","排放强度下降也不意味着排放总量一定下降。例如，企业产量翻倍，单位产品排放下降20%，排放总量仍然可能增加。"],"terms":[{"term":"能耗双控与碳排放双控","explain":"能耗双控控制能源消费总量与强度，碳排放双控控制碳排放总量与强度。"}],"official":[{"quote":"国家“十五五”规划明确提出全面实施碳排放总量和强度双控制度。","kind":"转述","source":"国家“十五五”规划"},{"quote":"2026年10月21日，工信部公布工业和信息化领域碳排放双控工作体系实施方案。","kind":"转述","source":"工信部工业和信息化领域碳排放双控工作体系实施方案（2026年10月21日公布）"},{"quote":"国务院有关方案明确，“十五五”时期以碳排放强度控制为主、总量控制为辅；碳达峰后则调整为以总量控制为主、强度控制为辅。","kind":"转述","source":"国务院有关方案（讲稿链接至生态环境部网站）"}]},{"text":"即使是宏观绿色政策的调整，也能够成为两业协同和产业创新的一个重要推动因素。","src":"讲稿","cue":"宏观绿色政策调整带来什么？","reasoning":["这类制度变化还会产生新的专业服务需求，例如企业碳排放管理、建设项目碳评价、产品碳足迹核算以及数字化能碳管理。"]}]}],"use":["重点关注绿色改造＋能源服务＋金融支持，绿色工厂＋园区循环＋链主带动，绿色产品＋碳足迹＋国际认证。","已考绿色不构成今年不会考绿色的依据。题干材料仍决定实际作答。"],"writing":[{"type":"题目大词","text":"绿色生产力、绿色制造体系、产业共生、全生命周期管理、绿色竞争力、协同降碳","src":"教师自拟"},{"type":"总结判断","text":"绿色转型不仅涉及制造企业自身的技术改造，还会产生大量专业服务需求，并推动新的产业分工和商业模式形成。","src":"教师自拟"}]},{"no":7,"name":"产业协作与区域共同发展","thesis":"以产业协作促进区域优势互补，将广东的产业优势转化为全域协调发展的动力。","thesisSrc":"模块七讲稿（开篇及“回到中心论点”）；08命题组合中心判断作“以产业协作促进优势互补，拓展区域共同发展的空间”，以讲稿为准","question":"产业怎样跨越空间形成协作，同时让承接地建立自身能力、获得持续发展机会？","boundary":"第二模块讲企业之间的分工协作，第五模块讲更大范围的资源配置，这一模块则进一步研究：产业发展怎样带动一个地方的发展？主要讲产业布局、有序转移、合作园区、县域内生发展动力、利益共享。","aspects":[{"name":"合理分工与有序转移","points":[{"text":"区域协调发展不是追求各地产业结构趋同，而是推动各地发挥比较优势，在合理分工中实现共同发展。","src":"讲稿","cue":"区域协调发展追求的是什么？","reasoning":["珠三角拥有比较雄厚的产业基础、丰富的人才资源和成熟的专业服务体系，而粤东粤西粤北部分地区拥有各具特色的资源、产业和空间条件，但产业集聚程度、专业服务能力仍有提升空间。","如果所有地方都按照同一种模式发展，那么各地就可能在相同产业中展开重复竞争。如果各地能够依据自身条件形成专业分工，再通过产业链建立联系，就能够在保留地方特色的同时，发挥整个广东的产业优势。","珠三角并不只能发展研发，粤东西北也并不只能从事生产加工。各地都可以在协作中不断提升产业层次。"],"terms":[{"term":"比较优势","explain":"发挥比较优势、构建合理产业分工体系"}]},{"text":"产业转移的意义，并不只是帮助欠发达地区发展，也是进一步优化全省产业资源配置。","src":"讲稿","cue":"产业转移对全省意味着什么？","reasoning":["对于珠三角而言，这有利于优化产业空间布局，为高附加值环节和新的产业发展腾出空间。对于承接地而言，则可能带来生产能力、技术资源、就业机会和产业配套需求。"],"terms":[{"term":"产业空间布局","explain":"梯度转移、优化产业空间布局"}],"cases":[{"name":"珠三角企业：生产环节外移，研发经营留存","text":["假设一家珠三角企业面临生产空间紧张、扩产成本较高等问题，但它在研发设计、市场经营和供应链管理方面具有成熟能力。企业可以根据实际经营需要，将部分生产环节安排到具有适宜承载条件的地区，同时保留或发展自身的研发、设计和经营能力。"],"source":"教学设例"}]},{"text":"有序转移不是简单地把珠三角不需要的工厂搬到其他地方，也不能把高污染、低效率产能转移给环境承载能力有限的地区。","src":"讲稿","cue":"“有序”转移要避免哪些做法？","reasoning":["它强调根据各地产业基础、资源条件、市场需要和生态要求进行合理的产业布局。"],"official":[{"quote":"2025年3月1日起施行的《广东省促进产业有序转移条例》提出四项原则：政府推动、企业主体、市场运作、合作共赢。","kind":"转述","source":"《广东省促进产业有序转移条例》，2025年3月1日起施行","note":"政府统筹布局，完善基础设施和协作机制；企业根据自身经营需求作出投资和生产决策；产业转移需要符合成本、需求和经营效益等市场规律；转出地与承接地都应获得发展机会。"}]}]},{"name":"产业承接与生态培育","points":[{"text":"产业有序转移的价值，不仅在于生产能力的空间转移，更在于推动产业配套完善和地方发展能力提升。","src":"讲稿","cue":"产业转移的价值落在哪里？","reasoning":["当地虽然获得了一个产业项目，却还没有充分形成产业发展的内生能力。","随着相关产业不断集聚，一家企业就有可能成为当地产业集群发展的起点。这就是由项目承接走向产业培育。"],"cases":[{"name":"县里引进汽车零部件企业：两种走向","text":["假设一个县成功引进一家汽车零部件企业。企业建成工厂，开始生产，带来了工业产值和就业岗位。但是，如果它使用的原材料全部来自外地，研发、检测、物流、维修等服务也全部由外地提供，那么它与当地经济的联系仍然比较有限。","另一种情况是，当地围绕这家企业开展上下游招商，培养本地配套企业，完善检测、物流、设备维护等专业服务。"],"source":"教学设例"}],"subs":[{"text":"一般招商可能更多关注能够引进多少企业、形成多少投资；产业链招商则需要进一步研究当地已有产业能力、缺少哪些配套环节，引进什么企业能够进一步完善产业链。","src":"讲稿","cue":"产业链招商要多研究什么？","reasoning":["引进铜杆生产企业，能够与当地已有产业形成原材料供给关系，增强产业配套能力。"],"terms":[{"term":"产业链招商","explain":"精准招商、补链强链、成链成群发展"}],"cases":[{"name":"广梅产业园：引进铜杆企业补原料链","text":["2026年6月《人民日报》报道广梅产业园原有铜箔生产企业，广州与梅州依托帮扶协作机制，于2024年引进铜杆生产企业，完善原材料供给链条。2025年园区工业总产值180.3亿元，同比增长50%。"],"source":"《人民日报》2026年6月报道","note":"数据是园区总体表现，不据此认定单一项目导致全部增长。这里最值得注意的不是产值数字，而是引进企业的逻辑。"}],"use":["招商与本地产业基础脱节 | 明确产业定位，开展产业链精准招商"]},{"text":"制造业项目为当地专业服务创造市场需求，专业服务能力的提升又能够增强当地产业承接能力。","src":"讲稿","cue":"制造项目与专业服务怎样互促？","reasoning":["产业承接不仅需要厂房和土地，还需要完善的生产性服务体系。"],"cases":[{"name":"有厂房、缺服务的承接地","text":["假设某个地方已经建成一批标准厂房，也成功引进制造企业。但企业在实际生产过程中发现，当地缺少设备维护人员、检测认证机构、工业软件服务商和专业物流企业。那么，企业每次需要这些服务，都必须从珠三角其他城市寻找，经营成本可能仍然很高。"],"source":"教学设例"}],"official":[{"quote":"《广东省促进产业有序转移条例》第十九条提出推动生产性服务业与制造业协同转移，第二十一条涉及工业设计、文化创意、信息技术、融资租赁等服务业的共同培育。","kind":"转述","source":"《广东省促进产业有序转移条例》第十九条、第二十一条"}],"see":[{"module":1,"label":"模块一 · 两业相融与价值提升（生产性服务业支撑制造业）","aspect":"服务业赋能制造业","point":"生产性服务业向专业化、高端化发展，为制造业提质增效、转型升级提供有力支撑。"}]},{"text":"产业真正能够长期留下来，依靠的是综合承载能力。","src":"讲稿","cue":"产业靠什么长期留下来？","reasoning":["产业基础（配套）、基础设施（交通能源供水物流）、专业服务（研发检测维护经营管理）、人才支撑（技术管理技能）、公共服务（劳动者家庭生活）、营商环境（制度性交易成本）共同作用。","建设产业园区不能只考虑生产空间，还需要考虑人的生活空间。"],"terms":[{"term":"产城融合","explain":"产城融合指产业发展为城市创造就业和经济活动，城市则通过基础设施、住房、教育、医疗和生活服务，为产业发展及劳动者提供支撑。"}],"use":["园区有厂房缺配套 | 完善生产生活设施，发展专业服务，提升承载能力"],"see":[{"module":8,"label":"模块八 · 产业升级与人的发展（人才支撑与公共服务）"}]}]}]},{"name":"反向飞地与跨区域创新","points":[{"text":"跨区域产业合作通过突破地理空间限制，能够实现创新资源共享与产业能力互补。","src":"讲稿","cue":"跨区域产业合作能带来什么？","reasoning":["两类合作载体可以共同发展：产业项目承接与科创资源异地利用相结合。","通过跨区域协作，企业能够利用珠三角的科技资源，当地产业又能够为科研成果提供生产条件和应用场景。"],"terms":[{"term":"跨区域协作","explain":"突破行政区划壁垒、促进创新要素跨区域配置、异地孵化、本地转化"}],"cases":[{"name":"东莞·揭阳产业协同创新中心","text":["2024年12月底，东莞·揭阳产业协同创新中心成立，利用东莞松山湖创新资源，为揭阳相关企业提供科研和产业服务，探索研发创新在东莞、落地转化在揭阳的合作模式。"],"source":"东莞市外商投资促进中心；省情研究"}],"use":["县域缺少研发人才与资源 | 共建科创平台，探索反向飞地，推动异地孵化本地转化"],"subs":[{"text":"反向飞地解决的是创新资源的空间分布与产业发展需求之间的不匹配。","src":"讲稿","cue":"反向飞地解决什么矛盾？","reasoning":["一个县或者一个城市，可能没有条件独立建设完整的研发体系，但它可以通过跨区域平台，利用其他地方已经形成的专业能力。","第二模块讲中小企业不必自行具备全部生产能力；这里进一步说明，一个地区也不必把所有产业资源都集中在自己的行政区域内。"],"cases":[{"name":"东莞与揭阳：研发平台建在东莞","text":["假设东莞与揭阳开展产业合作。传统的产业合作模式，是东莞帮助揭阳建设产业园区，引导相关企业到揭阳投资生产。","但揭阳企业可能还有另一种需求：它希望开展研发创新，却难以在当地立即获得足够的科研人才、专业研发机构和科技服务。","揭阳可以与东莞合作，在东莞建设研发、孵化和招商服务平台，利用当地已经形成的创新生态，为揭阳的产业发展服务。这就是反向飞地。"],"source":"教学设例"}],"see":[{"module":2,"label":"模块二 · 专业分工与产业协同（单个企业依托整个产业体系实现发展）","aspect":"产业集群与生态竞争","point":"完备的产业配套和专业化分工，使单个企业能够依托整个产业体系实现发展。"}]}]}]},{"name":"成本分担与利益共享","points":[{"text":"健全成本分担与利益共享机制，能够将区域协作由外部推动转化为各方共同发展的内在动力。","src":"讲稿","cue":"有了合作条件为何还要机制？","reasoning":["区域合作存在两个不同层次的问题。一是有没有互补的资源和能力，二是双方有没有持续投入的动力。前者属于资源配置问题，后者属于制度机制问题。","原本一个地区的发展收益主要集中在本地，通过合理的利益分配安排，可以使参与合作的不同地区都具有持续投入的理由。于是，地区之间不再只是一次性的项目合作，而有机会形成比较稳定的发展利益共同体。"],"cases":[{"name":"甲地帮乙地招商：投入与收益错位","text":["假设甲地投入资金、人员和招商资源，帮助乙地引进一家企业。企业最后在乙地投资生产，主要的就业、产值和相关地方财政收益也出现在乙地。甲地虽然完成了帮扶任务，但如果长期承担大量投入，却缺少合理的利益回报，那么它持续参与合作的积极性就可能受到影响。反过来，如果乙地承担了园区建设、公共设施和环境治理等成本，却无法获得与其投入相匹配的发展收益，它同样可能缺乏积极性。"],"source":"教学设例"},{"name":"莞揭协作：财政留成收益2∶6∶2分配","text":["2025年10月人民网报道，莞揭协作探索本级财政留成收益按东莞、揭阳及飞入地镇街2∶6∶2分配的安排，并根据贡献及发展情况调整机制，将部分收益用于园区升级和招商支持。"],"source":"人民网2025年10月报道","note":"这一比例是当地探索，不是全省统一规定，也不是全部税收直接分成。"}],"official":[{"quote":"广东“十五五”规划明确支持转出地和转入地探索成本分担、利益共享机制。","kind":"转述","source":"广东“十五五”规划纲要"}],"use":["合作各方投入与收益不匹配 | 健全成本分担、利益共享机制"]},{"text":"产业发展中大量的制度创新，都在解决同一个问题：怎样使各方的合理利益与共同发展目标形成一致的方向。","src":"讲稿","cue":"制度创新都在解决什么问题？","use":["这一关系可以迁移至高校与企业的科研投入与成果收益、链主与供应商的协作成本、村集体与运营企业的资产经营收益。"],"see":[{"module":3,"label":"模块三 · 科技创新与产业应用（成果赋权、收益共享）","aspect":"制度创新：动力与风险"},{"module":5,"label":"模块五 · 开放合作与市场拓展（制度型开放与规则衔接）","aspect":"制度型开放与规则衔接","point":"制度型开放通过推进规则、规制、管理和标准等方面的衔接，为商品和生产要素跨境流动创造稳定、透明、可预期的制度环境。"},{"module":6,"label":"模块六 · 绿色转型与产业竞争力（合同能源管理）","aspect":"专业服务：从意愿到能力"}]}]},{"name":"强县产业与富民产业","points":[{"text":"县域产业发展既要夯实地方经济根基，也要拓宽群众增收渠道，使产业发展成果惠及城乡居民。","src":"讲稿","cue":"县域产业发展要兼顾哪两头？","reasoning":["两者不是互斥的产业分类。一个工业项目如果能够提供大量适合当地群众的就业岗位，同样具有富民作用；一个特色农业产业如果能够形成足够规模的加工与销售体系，也可以成为强县产业。","产业产值增长并不能自动等同于群众收入增长。中间还需要就业吸纳、技能培养、本地企业参与和利益联结等传导机制。"],"terms":[{"term":"强县产业","explain":"增强县域经济实力和综合发展能力"},{"term":"富民产业","explain":"拓展群众参与经济活动和获得收益的渠道"}],"cases":[{"name":"一个县：装备项目与特色水果","text":["假设一个县发展先进制造业，引进大型装备生产项目，形成比较高的工业产值，并带动地方税源、基础设施和产业配套建设。","与此同时，当地农户发展特色水果种植，参与农产品加工、农村电商、民宿运营，获得更加稳定的经营收入和就业收入。"],"source":"教学设例"}],"official":[{"quote":"2026年5月，广东发布“百千万工程”实现五年显著变化行动方案，将县域产业攻坚放在首位，涉及特色产业、产业园区、现代农业、海洋经济和农文旅产业。","kind":"转述","source":"广东“百千万工程”实现五年显著变化行动方案，2026年5月发布"},{"quote":"广东“十五五”规划提出统筹强县产业与富民产业，因地制宜培育主导优势产业。","kind":"转述","source":"广东“十五五”规划"}],"see":[{"module":8,"label":"模块八 · 产业升级与人的发展（回归发展的目的：产值增长怎样惠及群众）","aspect":"回归发展的目的"}],"subs":[{"text":"延伸特色产业链条，能够将地方资源禀赋转化为持续的产业优势，拓展群众增收空间。","src":"讲稿","cue":"土特产怎样变成持续优势？","reasoning":["荔枝具有鲜明的地方特色，但鲜果集中上市、保鲜时间较短。如果一个地方只负责种植和销售鲜果，那么产业价值就容易受到季节、价格和市场渠道的限制。","通过品种改良、冷链保鲜、精深加工、品牌营销和电商销售，可以进一步拓展荔枝的价值实现方式。","农业提供特色种养，制造业开展精深加工，服务业提供冷链、品牌、销售，促进农业增值、产业增效、农民增收。"],"terms":[{"term":"农村一二三产业融合发展","explain":"这涉及一二三产业，更适合表述为农村一二三产业融合发展，而非只称两业协同。"}],"cases":[{"name":"高州荔枝：冻眠保鲜与精深加工","text":["2026年11月23日《经济参考报》报道，茂名高州利用冻眠技术延长荔枝保鲜期，并发展饮料、果干、冰淇淋等加工产品，拓宽鲜果产业经营空间。"],"source":"《经济参考报》2026年11月23日"}],"use":["农产品集中上市、销售渠道单一 | 完善冷链流通，发展精深加工，拓展产销渠道"]},{"text":"富民产业的发展不能只看产业规模，还要看群众参与产业发展的广度和深度。","src":"讲稿","cue":"富民产业发展要看什么？","reasoning":["即使荔枝加工、冷链物流和品牌经营能够产生更多收益，也不意味着这些收益必然会回到果农手中。企业可能获得加工收益，商贸机构可能获得销售收益，而农户仍然只获得原料销售收入。","需要进一步研究农户通过什么方式参与产业发展，并分享产业增值收益。这就是联农带农、利益联结机制需要解决的问题。","供销合作社发挥组织服务作用，专业企业发挥加工流通作用，农户提供生产能力。不同主体共同形成产业链，帮助小农户解决独立进入大市场时面临的困难。"],"cases":[{"name":"汕尾供销社：产地供应链中心","text":["2026年7月汕尾市供销社公布产地供应链中心实践：通过订单组织、对接农户收购、产后商品化处理及冷链运输，将分散农户与国内外市场联系起来。"],"source":"汕尾市供销社2026年7月公布"}],"use":["产业发展但农户参与程度低 | 健全联农带农机制，拓宽就业与增收渠道"]}]}]},{"name":"从外部帮扶到内生发展","points":[{"text":"区域帮扶应当注重发展能力培育，通过外部资源导入与本地优势挖掘相结合，增强县域发展的内生动力。","src":"讲稿","cue":"区域帮扶应把重点放在哪里？","reasoning":["如果当地始终缺少自主招商能力、专业运营能力、产业人才和经营主体，那么帮扶资源一旦减少，园区的发展就可能受到影响。","帮扶的长期价值，并不只体现在外部资源投入了多少，还体现在当地是否形成了持续发展的能力。"],"official":[{"quote":"2026年2月24日发布的县域产业帮扶协作行动计划，明确纵向支持与横向帮扶协作。","kind":"转述","source":"县域产业帮扶协作行动计划，2026年2月24日发布","note":"纵向支持更多发挥帮扶单位职能和资源优势，促进政策、资金、人才和项目下沉；横向帮扶协作更多发挥珠三角与粤东西北的比较优势，开展园区共建、联合招商和产业合作。两者并不是单纯地提供资金，而是要帮助县域形成更加完善的发展条件。"}],"use":["过度依赖外部帮扶 | 加强本地经营主体和人才培育，提升自主运营能力"]},{"text":"资源禀赋是发展基础，专业运营是价值实现的重要条件，内生能力则决定发展能否持续。","src":"讲稿","cue":"资源、运营、内生能力各起何作用？","reasoning":["一个村庄拥有闲置农房、自然景观和传统文化资源，这些资源本身具有一定价值，但村集体不一定具备品牌策划、商业经营、游客组织和专业管理能力。引入专业运营团队，就是为了补齐资源价值实现所需要的经营能力。","这件事的底层逻辑仍然是专业化分工。村集体负责组织集体资产与相关资源，专业团队提供经营能力，当地经营主体参与服务供给。","通过完善合同安排、明确收益与责任、培养本地运营人才，外部专业能力就有机会逐步转化为当地的发展能力。"],"cases":[{"name":"增城上九陂村：强村公司引入专业团队","text":["2025年9月《人民日报》报道广州增城区上九陂村乡村运营实践：强村公司通过购买服务引入专业团队，推动民宿集中采购、从业人员培训、网络宣传，并将民宿、餐饮和露营等业态联动起来。"],"source":"《人民日报》2025年9月"}],"see":[{"module":2,"label":"模块二 · 专业分工与产业协同（专业化分工）","aspect":"产业集群与生态竞争","point":"完备的产业配套和专业化分工，使单个企业能够依托整个产业体系实现发展。"}]}]}],"use":["重点组合：产业转移+生产性服务配套+反向飞地+利益共享；县域特色产业+农产品加工+专业流通+联农带农。共同说明外部资源怎样转化为地方发展能力和群众收益。","小题切口示意：概括跨区域产业协作的做法；分析承接地怎样把项目落地转化为持续发展能力。","成立条件：不能固定为“珠三角永远负责高端、其他地区只负责低端制造”。具体分工依据各地能力和材料，承接地也可以在合作中形成研发、服务与品牌优势。"],"writing":[{"type":"题目大词","text":"题目大词：全域协调发展、优势互补、产业有序转移、产城融合、兴业强县富民、内生动力。","src":"教师自拟"},{"type":"总结判断","text":"主要层次为合理分工、产业承接能力、跨区域创新资源配置、利益共享、强县富民、内生发展能力。","src":"教师自拟"}],"official":[{"quote":"构建优势互补、高质量发展的区域经济布局","kind":"原话","source":"广东“十五五”规划建议"}]},{"no":8,"name":"产业升级与人的发展","thesis":"以人的全面发展支撑产业转型升级，以产业发展成果拓展人的发展空间。","thesisSrc":"模块八讲稿开篇及“九 回到中心论点”；08命题组合中心判断作“以人的能力提升支撑产业升级，以产业升级拓展人的发展空间”，按要求以讲稿为准","question":"新技术需要的能力怎样形成，劳动者怎样参与升级并获得更好的发展机会？","boundary":"不能把精神文化内容只理解成文创产业，也不能将人才只列作一种投入。","aspects":[{"name":"人的双重地位","points":[{"text":"人具有双重地位：人是发展的主体，也是发展的目的。","src":"讲稿","cue":"人在发展中处于哪两种地位？","reasoning":["前面讲了技术、资本、设备、市场、产业组织和制度，但这些要素最终都需要人去创造、组织和使用。与此同时，产业发展的成果，也需要通过就业、收入、公共服务和生活质量的改善，真正惠及人民群众。"]}]},{"name":"人才结构与产业升级","points":[{"text":"人才是产业创新的根本支撑，产业结构的优化升级需要与人才结构的优化升级同步推进。","src":"讲稿","cue":"产业升级对人才提出什么要求？","reasoning":["人才强省建设不能仅仅理解为引进更多博士、教授和高学历人才。一个产业体系越复杂，所需要的人才类型就越丰富，各类人才之间也越需要形成协作。这与第二模块的产业组织逻辑一致：产业分工的深化，要求人才分工更加专业化。","尤其是两业协同，还要求人才具有跨领域能力。例如工业软件工程师不仅需要理解软件开发，还需要理解制造工艺和生产流程；技术经理人既要理解科研成果，也要具备市场、法律和经营知识。这就是复合型人才、人才结构优化、人才梯队建设的实际含义。"],"terms":[{"term":"战略科学家、科研人才","explain":"原始创新、前沿探索、技术突破"},{"term":"卓越工程师","explain":"工程化开发、技术集成、成果产业化"},{"term":"高技能人才、产业工人","explain":"工艺改进、精密制造、质量保障"},{"term":"企业家、经营管理人才","explain":"市场判断、资源整合、经营创新"},{"term":"专业服务人才","explain":"补齐产业发展所需的专业能力"}],"cases":[{"name":"智能机器人产业的人才分工","text":["假设广东要发展智能机器人产业。科学家需要研究人工智能、运动控制和新材料等基础问题；工程师需要将这些技术转化为能够稳定运行的设备；技能人才需要完成生产、装配、调试和维护；企业家则需要判断市场方向、组织生产资源、承担经营风险。与此同时，还需要工业设计、知识产权、法律、金融、市场营销等专业服务人才。"],"source":"教学设例"}],"official":[{"quote":"串联起科学家的奇思妙想、企业家的真金白银、工程师的灵巧双手","kind":"原话","source":"黄坤明2026年2月24日在广东省高质量发展大会上的讲话（讲话实录）"}],"see":[{"module":2,"label":"模块二 · 专业分工与产业协同（产业分工深化，要求人才分工更加专业化）"},{"module":1,"label":"模块一 · 两业相融与价值提升（两业协同要求跨领域的复合型人才）"}]}]},{"name":"教育科技人才一体发展","points":[{"text":"教育、科技、人才相互支撑，一体推进三者发展，能够形成知识创造、人才培养与产业创新相互促进的良性循环。","src":"讲稿","cue":"教育科技人才为何要一体推进？","reasoning":["传统人才培养可以简化理解为学校负责教育，学生毕业进入企业，企业再开展岗位培训。如果教育体系与产业发展长期脱节，就可能出现学校培养了大量人才，企业却仍然找不到合适的人。这不一定是人才总量不足，而可能是知识结构、实践能力与需求不匹配。","如果高校能够与科研机构、制造企业共同组织人才培养，那么学生不仅能够学习理论知识，还可以参与真实科研项目和工程实践。与此同时，产业技术的发展又能够为学校提供新的研究课题、实践条件和教学内容。","教育为科技创新培养人才，科技创新推动教育内容更新，产业实践又为人才培养提供真实场景。这就是为什么强调一体推进，而不是三个领域分别增加投入。","教育还承担立德树人、促进公平和人的全面发展等任务，不能将全部价值简化为满足企业当前的用工需求。"],"official":[{"quote":"广东“十五五”规划第四章前三节部署基础研究、关键核心技术攻关、科技创新与产业创新融合，第四节专门部署教育科技人才一体发展。","kind":"转述","source":"广东“十五五”规划纲要第四章"}],"use":["院校专业设置与产业需求脱节 | 优化专业布局，加强人才需求预测"],"subs":[{"text":"企业提出真实工程问题，学校与企业共同培养解决问题的人才，最后通过实践成果检验培养效果。","src":"讲稿","cue":"企业怎样参与人才培养全过程？","reasoning":["同一个校企项目可以同时具有三种作用。","企业从人才培养的末端进入培养过程。第三模块中企业提出科研需求，是为了强化创新的产业导向；这里企业提出培养需求，是为了强化育人的实践导向。两者相似，着力点不同。"],"terms":[{"term":"产学研融合","explain":"科研与产业创新，怎样形成和转化成果"},{"term":"产教融合","explain":"教育与产业发展，怎样培养符合产业发展需要的人才"},{"term":"科教融汇","explain":"科研与教育教学，怎样将科研资源和创新过程转化为育人资源"}],"cases":[{"name":"广东工业大学卓越工程师学院","text":["广东工业大学于2025年3月成立卓越工程师学院，围绕高端电子制造、绿色材料化工等领域组织工程硕博士培养，利用校企导师、产业项目和一线实践，提出“企业出题、校企共答、产业阅卷”。"],"source":"广东工业大学卓越工程师学院简介"}],"use":["学生缺少实践经验 | 深化校企协同育人，加强实训基地建设"],"see":[{"module":3,"label":"模块三 · 科技创新与产业应用（企业提出科研需求，强化创新的产业导向）","aspect":"科产融合：双向奔赴"}]}]}]},{"name":"产教评技能生态链","points":[{"text":"推动人才培养、技能评价与岗位使用有效衔接，能够缓解结构性就业矛盾，实现人才成长与产业发展双向赋能。","src":"讲稿","cue":"产教评衔接能解决什么问题？","reasoning":["评价不是简单多考一次试，而是通过标准和评价机制，将劳动者实际掌握的能力转化为能够被企业识别和使用的技能信息。"],"terms":[{"term":"产","explain":"企业需要什么人才、有哪些岗位"},{"term":"教","explain":"通过什么课程和实践培养能力"},{"term":"评","explain":"怎样判断劳动者是否具备相应技能"},{"term":"用","explain":"怎样实现岗位匹配和就业"},{"term":"激励","explain":"怎样让技能水平与职业发展、收入相联系"},{"term":"本节术语","explain":"产教评融通、校企协同育人、人岗匹配、技能人才供给、结构性就业矛盾"}],"cases":[{"name":"职业院校的证书与企业的顾虑","text":["假设一家职业院校培养一批工业机器人操作人员。学生完成课程，学校发放毕业证书，但是企业仍然不确定学生能否胜任真实岗位。企业可能需要重新组织考核，再安排较长时间岗位培训。这里存在一个没有完全接上的环节：技能培养的结果怎样得到企业和市场认可？"],"source":"教学设例"}],"official":[{"quote":"广东省人社厅等四部门于2025年7月5日印发《广东省深化产教评技能生态链建设实施办法（试行）》，明确企业、学校、政府的分工，即企业提供岗位标准与师傅，学校提供学生、教师与资源，政府提供政策服务和管理。","kind":"转述","source":"广东省人社厅等四部门《广东省深化产教评技能生态链建设实施办法（试行）》，2025年7月5日印发（讲稿所附页面为2026年3月9日转载）","note":"企业掌握市场需求和生产实践，能够明确岗位需要什么能力；学校拥有教学资源和培养能力，能够组织系统学习；政府提供政策支持、供需对接和必要监管。"}],"use":["企业不认可培训结果 | 完善技能评价标准，促进人岗精准匹配"],"subs":[{"text":"技能生态链既是产业组织创新，也是人才培养制度创新。","src":"讲稿","cue":"技能生态链属于哪两种创新？","reasoning":["链主企业联合上下游企业、院校、培训评价机构等建设技能生态链。这涉及第二模块：单个企业的能力，可以通过社会化协作转化为整个产业链的共同能力。","链主提供的不只是订单和生产技术，也可以提供人才培养与技能评价能力。中小企业不必通过大量招聘新员工来适应技术升级，也可以培养已有员工，建立自身人才梯队。这有利于企业降低人才培养成本和劳动者获得新的发展机会。"],"cases":[{"name":"东莞李群自动化：链主带动技能升级","text":["2026年7月31日《人民日报》报道东莞李群自动化公司开展产教评实践。企业招聘时发现人岗匹配效率不高，将人才培养向前延伸，参与制定适应实际生产的评价规范，为生态链企业提供培训和评价支持。广正模具塑胶有限公司原本培训资源不足，加入生态链后，在一年多时间内推动300多名老员工完成技能升级和评价。"],"source":"《人民日报》2026年7月31日"}],"use":["中小企业缺乏培训资源 | 发挥链主企业带动作用，共建共享培训资源"],"see":[{"module":2,"label":"模块二 · 专业分工与产业协同（单个企业的能力经社会化协作转化为产业链共同能力）","aspect":"产业链协同的共同条件"}]},{"text":"以产业需求引导人才供给，以人才供给支撑产业发展。","src":"讲稿","cue":"产业需求与人才供给是什么关系？","reasoning":["过去可能先开设培训课程，再寻找适合参训人员的就业岗位。现在则可以从现实岗位需求出发，确定培训内容，组织技能评价，并进一步开展就业对接。","培训人数多、发放证书多，不自动意味着就业效果好。最终还要看劳动者是否真正掌握技能、能否进入相应岗位，以及就业是否稳定。"],"official":[{"quote":"岗位需求+技能培训+技能评价+就业服务","kind":"原话","source":"广东2025—2027年大规模职业技能提升培训行动方案（项目化模式）"}]}]}]},{"name":"人才价值实现","points":[{"text":"健全人才培养、使用、评价与激励机制，才能将人才资源优势转化为持续的发展动能。","src":"讲稿","cue":"人才资源优势怎样变成发展动能？","reasoning":["引才解决人才能否来到有需求的地方；育才解决能力能否不断提高；用才解决是否有施展才能的岗位和平台；留才解决长期发展与稳定生活。引进人才后仍需要这些条件。"],"official":[{"quote":"广东2024年通过《广东省技能人才发展条例》，将技能人才的培养、使用、评价、激励纳入法规调整范围。","kind":"转述","source":"《广东省技能人才发展条例》，2024年通过"}],"subs":[{"text":"需要建立与管理岗位相区别、又能够衔接的技能人才职业发展通道。","src":"讲稿","cue":"技能人才不转管理怎样晋升？","reasoning":["如果只有管理岗位能够提供更高的收入、待遇和职业地位，优秀技能人才就可能不得不离开自己擅长的技术岗位。对个人而言限制职业发展，对企业而言可能造成核心技术能力流失。","优秀技术工人不必通过转向行政管理岗位才能获得进一步发展。"],"cases":[{"name":"两名员工：管理岗与技术岗","text":["假设一家制造企业两名员工，一名进入管理岗位，另一名长期深耕工艺、能够解决复杂技术问题，却没有相应职业晋升空间。"],"source":"教学设例"}],"official":[{"quote":"新八级工序列为学徒工、初级工、中级工、高级工、技师、高级技师、特级技师、首席技师。一般技能等级证书为原五级，企业根据需要向上下拓展","kind":"转述","source":"广州人社答疑；中国就业网","note":"重点不在增加三个名称，而是提供更完整的职业发展预期。"},{"quote":"通过技术技能人才贯通评价等方式，符合条件的高技能人才可以参与相关专业技术职称评审。","kind":"转述","source":"中央产业工人队伍建设改革意见（讲稿附工信部网站链接）","note":"这就是畅通职业发展通道、打破人才成长壁垒。"}],"use":["技术人才职业晋升受限 | 畅通职业发展通道，推进技术技能人才贯通评价"]},{"text":"技能评价不能止步于证书，还要连接岗位使用、薪酬分配和职业发展。","src":"讲稿","cue":"技能评价怎样真正发挥激励作用？","reasoning":["如果一名员工从中级工成长为高级工，承担更复杂工作，创造更多价值，但收入和职业待遇没有相应改善，那么培训和评价的激励作用仍然有限。","劳动者希望提高收入、实现成长，企业希望提升生产质量和技术能力，合理评价和薪酬机制有机会使两者利益方向更加一致。"],"use":["技能提升与待遇改善脱节 | 健全体现技能价值的薪酬分配机制"]},{"text":"人才高地不仅是人才数量集聚的地方，也应该是能够支持人才持续成长、充分发挥创造能力的地方。","src":"讲稿","cue":"人才高地只看人数多吗？","reasoning":["大量青年人才不仅补充产业所需劳动者和创新人才，也可能带来创业活动、消费需求和社会活力。",{"t":"公共服务同时服务人的生活与发展，不能把住房、照护等全部解释成企业留人工具。","from":"08命题组合"}],"cases":[{"name":"百万英才汇南粤","text":["2026年高质量发展大会披露，2025年百万英才汇南粤行动吸纳超过110万高校毕业生在粤就业创业，2026年目标仍为100万以上。"],"source":"2026年广东省高质量发展大会讲话","note":"年度目标不写成已完成实绩。"}],"official":[{"quote":"2026高校毕业生就业创业十大行动部署就业指导、岗位对接、青年安居等服务。","kind":"转述","source":"2026高校毕业生就业创业十大行动"}],"use":["青年人才引进后难以留住 | 完善人才服务体系，优化人才发展环境"]}]}]},{"name":"精神文化与产业发展","points":[{"text":"产业竞争力不仅来自技术、设备等物质条件，也来自长期积淀的创新精神、职业素养和价值追求。","src":"讲稿","cue":"产业竞争力还有哪些非物质来源？","reasoning":["关键是不同精神怎样影响人的行为，又怎样进入产业发展的过程。","表格是教学归纳，不替代官方完整定义，也不限定某种职业专有某种精神。"],"terms":[{"term":"企业家精神","explain":"开拓创新、担当责任 | 经营活力、产业创新"},{"term":"工匠精神","explain":"专注品质、追求卓越 | 产品质量、工艺进步"},{"term":"科学家精神","explain":"尊重规律、勇于探索 | 科技创新、自立自强"},{"term":"劳模精神","explain":"敬业奋斗、示范奉献 | 榜样引领、带动提升"},{"term":"劳动精神","explain":"尊重劳动、勤勉创造 | 劳动价值、社会风尚"}],"use":["2023广东县级卷青年人才材料、2024一卷科学家精神材料均能说明产业科技主题可以容纳精神文化。"],"subs":[{"text":"企业家精神是激发市场主体活力、推动产业创新发展的重要内生动力。","src":"讲稿","cue":"企业家精神对产业有什么作用？","reasoning":["企业家需要在不确定性下判断发展方向，并组织资源将判断变成实际行动。","制造业服务化需要经营模式创新，产业链协作需要契约精神和合作意识，企业出海需要国际视野和风险判断能力。企业家精神不是脱离经营活动的抽象品质，而是企业创新决策和发展行为的重要思想基础。"],"cases":[{"name":"传统制造企业：守成还是创新","text":["假设一家传统制造企业经营稳定，企业负责人可以继续维持原有生产模式，也可以主动投入研发、改造工艺、探索经营方式。后一种选择需要对趋势的判断，也需要承担创新失败的风险。"],"source":"教学设例"}],"official":[{"quote":"2020年7月21日企业家座谈会上，习近平从爱国、创新、诚信、社会责任和国际视野五方面阐述企业家精神。","kind":"转述","source":"习近平2020年7月21日在企业家座谈会上的讲话"}],"see":[{"module":1,"label":"模块一 · 两业相融与价值提升（制造业服务化需要经营模式创新）","aspect":"制造业服务化"},{"module":2,"label":"模块二 · 专业分工与产业协同（产业链协作需要契约精神和合作意识）","aspect":"产业链协同的共同条件"},{"module":5,"label":"模块五 · 开放合作与市场拓展（企业出海需要国际视野和风险判断能力）","aspect":"企业出海全链条服务"}]},{"text":"工匠精神将追求卓越的价值理念融入生产实践，为制造业提质升级奠定坚实的质量基础。","src":"讲稿","cue":"工匠精神怎样作用于制造业？","reasoning":["许多细小问题不一定能通过设备升级一次性解决，还需要劳动者在日常实践中不断发现、积累和改进。","工匠精神不仅体现认真工作，还涉及深耕专业领域、持续改进工艺、积淀实践经验、形成质量文化。","技术装备提高生产精度，劳动者的专业判断、质量意识和实践经验有助于先进装备真正发挥作用。"],"cases":[{"name":"同样设备的两家工厂","text":["假设两家工厂使用相同设备、工艺。一家只要求完成生产任务，另一家鼓励研究工艺细节、发现质量隐患、持续改进方法并传递经验。长期来看两家可能形成不同生产能力。"],"source":"教学设例"}],"official":[{"quote":"2020年11月24日全国劳动模范和先进工作者表彰大会讲话指出，工匠精神包括执着专注、精益求精、一丝不苟、追求卓越。","kind":"转述","source":"2020年11月24日全国劳动模范和先进工作者表彰大会讲话"}]},{"text":"科学家精神为科技创新提供价值引领和精神支撑，使科研人员能够面向长远发展需求，潜心研究、协同攻关。","src":"讲稿","cue":"科学家精神为科研提供什么？","reasoning":["科学研究具有不确定性。有些基础研究需要多年投入才能突破，也可能在否定已有假设中接近正确认识。","如果科研人员只追求短期成果和个人名利，就可能更倾向于易发表论文、易获得短期回报的方向。求实、奉献和创新与科研规律紧密联系。"],"official":[{"quote":"2019年中央弘扬科学家精神文件概括爱国、创新、求实、奉献、协同、育人六方面。","kind":"转述","source":"2019年中央弘扬科学家精神文件","note":"求实使科研尊重事实和规律；奉献支持长期探索；协同促进跨学科联合攻关；育人推动创新能力代际传承。"}]}]},{"text":"发挥先进典型的示范带动作用，能够推动个人的经验与精神追求转化为产业发展的共同财富。","src":"讲稿","cue":"个人经验怎样惠及整个产业？","reasoning":["精神引领能够激发人的创造活力，组织载体能够放大这种创造活力的社会价值。","弘扬工匠精神不能只停留在宣传优秀人物，还可通过技术攻关、技能传承、创新工作室，使精神文化进入生产实践。","弘扬奉献精神与保障劳动者合法权益不矛盾；尊重劳动价值、完善薪酬待遇、改善工作条件，也是良好职业文化的重要基础。"],"cases":[{"name":"老工匠与技能大师工作室","text":["假设一家企业拥有技术精湛的老工匠。如果经验始终停留在个人身上，企业能够获得的收益就相对有限。如果建立技能大师工作室，通过师徒传承、技术交流、联合攻关和培训实训，让经验传递给更多劳动者，个人能力就能够形成组织能力。"],"source":"教学设例"},{"name":"广东809支行业劳模工匠服务队","text":["2026年5月广东省总工会公布劳模工匠工作情况，全省建立809支行业劳模工匠服务队，为专精特新和中小微企业提供技术服务、解决生产难题、开展技能培训。"],"source":"广东省总工会2026年5月公布"}],"use":["优秀工匠经验难以传承 | 建设技能大师工作室，开展带徒传技"]}]},{"name":"产业升级与高质量就业","points":[{"text":"坚持就业优先导向，推动技术进步、产业升级与劳动者能力提升相协调，使经济发展创造更多高质量就业机会。","src":"讲稿","cue":"产业升级怎样兼顾劳动者就业？","reasoning":["技术对就业的影响包括岗位替代、岗位赋能、岗位创造。新岗位产生不意味着失去原有岗位的人自动进入新岗位，两者需要的技能可能完全不同。企业招不到合适人才与部分劳动者找不到适合工作并存，形成结构性就业矛盾。",{"t":"技术升级也不自动改善每个人的就业，需看培训、转岗与保障安排。","from":"08命题组合"}],"cases":[{"name":"工厂引入自动化生产线","text":["假设工厂引入自动化生产线。部分重复性人工操作可能不再需要那么多劳动者，同时产生设备维护、生产调度、工业软件、质量分析等岗位。"],"source":"教学设例"}],"official":[{"quote":"2026年10月24日公布的国务院办公厅有关意见也提出促进技术进步、产业升级与就业、民生改善协调发展。","kind":"转述","source":"国务院办公厅有关意见，2026年10月24日公布"}],"use":["自动化导致部分岗位减少 | 加强就业影响评估，开展转岗技能培训"],"subs":[{"text":"统筹产业转型与就业转型。","src":"讲稿","cue":"转型前、中、后怎样照顾就业？","reasoning":["技术应用之前，通过岗位需求调查、监测和影响评估，了解职业变化；产业转型过程中，通过在岗、转岗和终身技能培训帮助劳动者适应新技术、新工艺、新岗位；产业转型之后，完善就业服务和权益保障，帮助岗位对接，支持受影响群体，维护劳动报酬、安全生产、社会保障等权益。"],"terms":[{"term":"就业友好型发展方式","explain":"就业友好型发展方式不是为了保留所有旧岗位而阻止技术进步，也不是要求每个产业都增加用工数量。它强调在发展产业、应用技术、制定政策时把就业影响作为重要因素，使劳动者更好参与技术进步并分享成果。"}],"official":[{"quote":"2026年9月23日广东省人社厅印发《广东省促进就业“十五五”规划》，提出就业友好型发展方式和产业就业协同性，安排人工智能就业影响评估与监测。","kind":"转述","source":"广东省人社厅《广东省促进就业“十五五”规划》，2026年9月23日印发"}]},{"text":"产业升级、就业改善、居民增收、内需扩大，可以形成相互促进的经济循环。","src":"讲稿","cue":"高质量就业还能带来哪些连锁效应？","reasoning":["高质量就业能够改善居民收入与消费预期，为扩大内需提供稳定基础；消费需求增长又能为企业发展和就业扩大提供市场空间。"],"terms":[{"term":"高质量充分就业","explain":"高质量充分就业既关注岗位数量，也关注人岗匹配程度、劳动报酬、就业稳定性、职业发展及劳动权益。"}],"see":[{"module":4,"label":"模块四 · 供需互动与生活改善（消费需求增长为企业发展和就业扩大提供市场空间）","aspect":"扩大内需：消费生产投资"}]}]}]},{"name":"回归发展的目的","points":[{"text":"坚持以人民为中心的发展思想，使产业发展成果更多转化为就业机会、生活品质和人的发展能力。","src":"讲稿","cue":"产业发展成果应转化为什么？","reasoning":["如果始终只从企业需要什么、产业缺少什么认识人，论述仍然不完整。人不仅仅是一种生产要素。一个人的健康水平提高、教育机会增加、工作环境改善、职业选择更加丰富，本身就是发展成果。","能否进一步改善居民生活，需要看当地劳动者能否获得就业、能否通过培训进入技术岗位、劳动收入是否改善、地方新增发展资源能否用于教育医疗和其他公共服务。这些是产业发展成果惠及群众的具体途径。","产业实力增强是基础，群众能否受益取决于就业吸纳、利益联结、公共服务等机制。"],"cases":[{"name":"某县引进先进制造业项目","text":["假设某县引进先进制造业项目，产值大幅提高。这首先意味着县域生产能力增强。"],"source":"教学设例"}],"official":[{"quote":"让现代化建设成果更多更公平惠及全体人民","kind":"原话","source":"习近平2023年3月13日在十四届全国人大一次会议闭幕会上的讲话，新华网当日文字实录（据03正式表述积累第7组）","note":"这句话把发展成果与共享程度放到一起。用于产业题时，需要解释产业发展怎样通过就业、收入、产品和服务到达人，才能把民生意义说实。","use":"适合材料已经涉及就业、县域增收、公共服务或生活改善的综合题，在结尾交代发展的价值归宿。具体项目是否达到这一目标，仍需材料证据。","src":"03正式表述"}],"see":[{"module":7,"label":"模块七 · 产业协作与区域共同发展（强县与富民：群众能否受益取决于就业吸纳、利益联结、公共服务等机制）","aspect":"强县产业与富民产业"}],"subs":[{"text":"人的发展和产业发展不是简单投入产出关系，而是相互促进的关系。","src":"讲稿","cue":"人的发展与产业发展是什么关系？","reasoning":["劳动者技能水平提高支撑产业升级，居民健康和生活保障改善增强参与经济社会活动能力，消费能力和精神文化需求提升又为产业创新提供市场空间。"]},{"text":"产业发展的根本价值，最终要体现在人的发展之中。","src":"讲稿","cue":"产业发展的根本价值落在哪里？","reasoning":["产业体系不仅要更加先进、完整、安全，也要能够满足人民群众不断增长的美好生活需要。"],"official":[{"quote":"成就一个供需平衡、造福于人的现代化产业体系","kind":"原话","source":"2026年广东高质量发展大会讲话"}]}]}]}],"use":["重点组合一：产业人才需求+产教融合+技能评价+职业成长。重点组合二：技术进步+就业结构变化+技能提升+民生保障。青年人才、工匠、企业家故事可以在此进入精神文化论述。均为教学推演。","这一组适合增加产业材料的人文和发展目的层次，也能形成有区分度的小题。它不必每次成为作文独立分论点，但不能从完整准备中遗漏。","分析技能人才、工匠精神对产业发展的作用；概括某地促进人才培养、使用和成长的做法。"],"writing":[{"type":"题目大词","text":"题目大词：人才高地、产教融通、技能强企、人才价值实现、涵养创新文化、高质量充分就业、就业友好型发展方式、人的全面发展。","src":"教师自拟"},{"type":"总结判断","text":"主要支撑：教育科技人才一体发展；培养使用评价激励；精神文化与内生动力；产业与就业协同；发展成果惠民。","src":"教师自拟"}],"closing":["一 两业相融 | 价值创造方式的拓展","二 专业分工 | 产业组织方式的优化","三 科产融合 | 产业发展动力的更新","四 供需互动 | 产业供给与市场需求相互促进","五 开放合作 | 资源配置与市场范围拓展","六 绿色转型 | 生产方式向绿色低碳转型","七 区域协作 | 产业优势向区域发展能力转化","八 人的发展 | 产业发展与人的全面发展相互促进","具体写作围绕材料和题干，不将八章机械写成八个分论点。"]}]</script>
+<script>
+(function () {
+'use strict';
+
+var DATA = JSON.parse(document.getElementById('course-data').textContent);
+var CN = ['一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十'];
+var SRC = { '讲稿': '教师讲稿', '最新讲解': '模块一最新讲解', '纸面表达': '教师纸面表达', '08命题组合': '08命题组合', '03正式表述': '03正式表述积累', '旧讲稿05': '旧讲稿（第二讲）', '旧讲稿06': '旧讲稿（第三讲）' };
+
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function h(tag, props) {
+  var el = document.createElement(tag);
+  if (props) for (var k in props) {
+    var v = props[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+  return el;
+}
+function add(el, kid) {
+  if (kid == null || kid === false) return;
+  if (Array.isArray(kid)) { kid.forEach(function (k) { add(el, k); }); return; }
+  el.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid);
+}
+function icon(name) {
+  var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true');
+  var u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  u.setAttribute('href', '#i-' + name); s.appendChild(u);
+  return s;
+}
+function caret() { return h('span', { class: 'caret' }, icon('chev')); }
+function fnv(s) {
+  var x = 0x811c9dc5;
+  for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }
+  return x.toString(36);
+}
+function fmtUse(u) { return String(u).replace(/\s*\|\s*/g, ' → '); }
+function qText(q) { return Array.isArray(q) ? q.join(' ') : (q || ''); }
+function txt(r) { return typeof r === 'string' ? r : (r && r.t) || ''; }
+
+/* ---------- 存储 ---------- */
+var store = {
+  get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+var KEY = { prefs: 'gdcy1:prefs', open: 'gdcy1:open', fav: 'gdcy1:fav', weak: 'gdcy1:weak' };
+
+/* ---------- 数据预处理 ---------- */
+var points = {};      // id -> point
+var sentences = {};   // id -> {t, kind, mod, pid, src}
+var index = [];       // search entries
+var KCODE = { '说理': 'R', '写作': 'W', '官方': 'O' };
+function sidFor(kind, text, mod) { return (KCODE[kind] || 'X') + mod + ':' + fnv(kind + '|' + text); }
+function reg(kind, text, mod, extra) {
+  var id = sidFor(kind, text, mod);
+  sentences[id] = Object.assign({ id: id, t: text, kind: kind, mod: mod }, extra || {});
+  return id;
+}
+DATA.sort(function (a, b) { return a.no - b.no; });
+DATA.forEach(function (m) {
+  m.key = 'M' + m.no;
+  m.thesisId = 'T' + m.no + ':' + fnv(m.thesis || '');
+  sentences[m.thesisId] = { id: m.thesisId, t: m.thesis, kind: '中心论点', mod: m.no };
+  index.push({ t: m.thesis, kind: '中心论点', mod: m.no, sid: m.thesisId, target: 'thesis' });
+  if (m.question) index.push({ t: qText(m.question), kind: '回答的问题', mod: m.no, target: 'module' });
+  (m.aspects || []).forEach(function (a, ai) {
+    a.key = m.key + 'A' + ai; a.no = ai; a.mod = m.no;
+    index.push({ t: a.name, kind: '方面', mod: m.no, aspect: a.key, target: 'aspect' });
+    (a.points || []).forEach(function (p, pi) {
+      prep(p, m, a, null, pi);
+      (p.subs || []).forEach(function (s, si) { prep(s, m, a, p, si); });
+    });
+  });
+  (m.writing || []).forEach(function (w) {
+    w.sid = reg('写作', w.text, m.no, { src: w.type + ' · ' + (w.src || '') });
+    index.push({ t: w.text, kind: '写作 · ' + w.type, mod: m.no, sid: w.sid, block: 'W' });
+  });
+  (m.official || []).forEach(function (o) {
+    o.sid = reg('官方', o.quote, m.no, { src: o.source });
+    index.push({ t: [o.quote, o.source, o.note, o.use].filter(Boolean).join(' '), kind: '官方表述', mod: m.no, sid: o.sid, block: 'O' });
+  });
+  (m.use || []).forEach(function (u) { index.push({ t: fmtUse(u), kind: '命题与切口', mod: m.no, block: 'U' }); });
+  (m.closing || []).forEach(function (c) { index.push({ t: fmtUse(c), kind: '课程收束', mod: m.no, target: 'closing' }); });
+});
+function prep(p, m, a, parent, i) {
+  p.id = 'P' + m.no + ':' + fnv(p.text);
+  p.mod = m.no; p.aspect = a.key; p.parent = parent ? parent.id : null; p.i = i;
+  points[p.id] = p;
+  sentences[p.id] = { id: p.id, t: p.text, kind: parent ? '子论点' : '论点', mod: m.no, pid: p.id, src: p.src };
+  var base = { mod: m.no, aspect: a.key, pid: p.id };
+  index.push(Object.assign({ t: p.text, kind: parent ? '子论点' : '论点', sid: p.id }, base));
+  (p.reasoning || []).forEach(function (r) {
+    var t = txt(r); if (!t) return;
+    var sid = reg('说理', t, m.no, { pid: p.id, src: (r && r.from) || '' });
+    index.push(Object.assign({ t: t, kind: '说理', sid: sid, body: true }, base));
+  });
+  (p.terms || []).forEach(function (t) { index.push(Object.assign({ t: t.term + '：' + fmtUse(t.explain || ''), kind: '术语', body: true }, base)); });
+  (p.cases || []).forEach(function (c) { index.push(Object.assign({ t: [c.name].concat(c.text || [], c.source || [], c.note || []).join(' '), kind: '案例', body: true, group: 'c' }, base)); });
+  (p.official || []).forEach(function (o) {
+    o.sid = reg('官方', o.quote, m.no, { pid: p.id, src: o.source });
+    index.push(Object.assign({ t: [o.quote, o.source, o.note, o.use].filter(Boolean).join(' '), kind: o.kind === '转述' ? '政策转述' : '官方原话', sid: o.sid, body: true, group: 'o' }, base));
+  });
+  (p.use || []).forEach(function (u) { index.push(Object.assign({ t: fmtUse(u), kind: '适用情境', body: true, group: 'u' }, base)); });
+  if (p.gap) index.push(Object.assign({ t: p.gap, kind: '说明', body: true }, base));
+}
+
+/* ---------- 状态 ---------- */
+var prefs = Object.assign({ mode: 'study', filter: 'all', theme: 'auto' }, store.get(KEY.prefs, {}));
+var fav = store.get(KEY.fav, {}) || {};
+var weak = store.get(KEY.weak, {}) || {};
+var openStudy = new Set(store.get(KEY.open, null) || levelKeys(2, DATA));
+var openRecall = new Set(levelKeys(2, DATA));
+var open = prefs.mode === 'recall' ? openRecall : openStudy;
+var revealed = new Set();
+var current = DATA.length ? DATA[0].no : 1;
+var nodes = {};       // collapsible key -> {body, btn}
+
+function savePrefs() { store.set(KEY.prefs, prefs); }
+function saveOpen() { if (open === openStudy) store.set(KEY.open, Array.from(openStudy)); }
+function setMode(m) {
+  if (m === 'recall' && prefs.mode !== 'recall') { revealed = new Set(); openRecall = new Set(levelKeys(2, DATA)); }
+  prefs.mode = m;
+  open = m === 'recall' ? openRecall : openStudy;
+  savePrefs();
+}
+
+function allPoints(m) {
+  var out = [];
+  (m.aspects || []).forEach(function (a) { (a.points || []).forEach(function (p) { out.push(p); (p.subs || []).forEach(function (s) { out.push(s); }); }); });
+  return out;
+}
+function levelKeys(n, mods) {
+  var keys = [];
+  mods.forEach(function (m) {
+    keys.push('M' + m.no);
+    if (n >= 2) (m.aspects || []).forEach(function (a) { keys.push(a.key); });
+    if (n >= 4) {
+      allPoints(m).forEach(function (p) { keys.push(p.id, p.id + ':c', p.id + ':o', p.id + ':u'); });
+      keys.push('M' + m.no + ':W', 'M' + m.no + ':O', 'M' + m.no + ':U', 'M' + m.no + ':B');
+    }
+  });
+  return keys;
+}
+function setLevel(n, mods) {
+  var touched = {};
+  mods.forEach(function (m) { touched[m.no] = true; });
+  Array.from(open).forEach(function (k) { var mm = /^(?:M|P)(\d+)/.exec(k); if (mm && touched[+mm[1]]) open.delete(k); });
+  levelKeys(n, mods).forEach(function (k) { open.add(k); });
+  saveOpen(); applyOpen();
+}
+function toggle(key) {
+  if (open.has(key)) open.delete(key); else open.add(key);
+  saveOpen(); applyOne(key);
+}
+function applyOne(key) {
+  var n = nodes[key]; if (!n) return;
+  var on = open.has(key);
+  n.body.hidden = !on;
+  if (n.btn) n.btn.setAttribute('aria-expanded', String(on));
+}
+function applyOpen() { Object.keys(nodes).forEach(applyOne); }
+function bind(key, btn, body) { nodes[key] = { btn: btn, body: body }; applyOne(key); }
+
+/* ---------- 动作：复制、收藏、不熟悉 ---------- */
+function toast(msg) {
+  var t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 1800);
+}
+function copyText(text) {
+  function fallback() {
+    var ta = h('textarea', { style: 'position:fixed;left:-9999px;top:0', readonly: true });
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); toast(ok ? '已复制' : '复制没成功，请长按选中文字复制');
+  }
+  if (navigator.clipboard && window.isSecureContext !== false) {
+    navigator.clipboard.writeText(text).then(function () { toast('已复制'); }, fallback);
+  } else fallback();
+}
+function copyOf(sid) {
+  var s = sentences[sid]; if (!s) return '';
+  if (s.kind === '官方') return '“' + s.t + '”' + (s.src ? '（' + s.src + '）' : '');
+  return s.t;
+}
+function toggleFav(sid) {
+  var s = sentences[sid]; if (!s) return;
+  if (fav[sid]) { delete fav[sid]; toast('已取消收藏'); }
+  else { fav[sid] = { t: s.t, kind: s.kind, mod: s.mod, pid: s.pid || null, src: s.src || '', at: Date.now() }; toast('已收藏'); }
+  store.set(KEY.fav, fav); refreshMarks();
+}
+function toggleWeak(pid) {
+  var p = points[pid] || null;
+  var t = p ? p.text : (sentences[pid] && sentences[pid].t);
+  if (!t) return;
+  if (weak[pid]) { delete weak[pid]; toast('已取消“不熟悉”'); }
+  else { weak[pid] = { t: t, mod: p ? p.mod : sentences[pid].mod, at: Date.now() }; toast('已标为不熟悉'); }
+  store.set(KEY.weak, weak); refreshMarks();
+  if (prefs.filter === 'weak') render();
+}
+function acts(sid, opts) {
+  opts = opts || {};
+  var wrap = h('span', { class: 'acts' });
+  wrap.appendChild(h('button', { class: 'act', 'aria-label': '复制这句', title: '复制', onclick: function (e) { e.stopPropagation(); copyText(copyOf(sid)); } }, icon('copy')));
+  wrap.appendChild(h('button', { class: 'act act-fav' + (fav[sid] ? ' fav-on' : ''), 'data-sid': sid, 'aria-label': '收藏这句', 'aria-pressed': String(!!fav[sid]), title: '收藏', onclick: function (e) { e.stopPropagation(); toggleFav(sid); } }, icon('star')));
+  if (opts.weak) wrap.appendChild(h('button', { class: 'act act-weak' + (weak[sid] ? ' weak-on' : ''), 'data-pid': sid, 'aria-label': '标为不熟悉', 'aria-pressed': String(!!weak[sid]), title: '不熟悉', onclick: function (e) { e.stopPropagation(); toggleWeak(sid); } }, icon('flag')));
+  return wrap;
+}
+function refreshMarks() {
+  $$('.act-fav').forEach(function (b) { var on = !!fav[b.getAttribute('data-sid')]; b.classList.toggle('fav-on', on); b.setAttribute('aria-pressed', String(on)); });
+  $$('.act-weak').forEach(function (b) { var on = !!weak[b.getAttribute('data-pid')]; b.classList.toggle('weak-on', on); b.setAttribute('aria-pressed', String(on)); });
+  $$('.pt[data-id]').forEach(function (el) { el.classList.toggle('is-weak', !!weak[el.getAttribute('data-id')]); });
+  $('#favN').textContent = Object.keys(fav).length ? ' ' + Object.keys(fav).length : '';
+  $('#weakN').textContent = Object.keys(weak).length ? ' ' + Object.keys(weak).length : '';
+  renderToc();
+}
+function tapReveal(el) { el.addEventListener('click', function (e) { if (e.target.closest('.act, a, button')) return; el.classList.toggle('on'); }); }
+
+/* ---------- 渲染 ---------- */
+function render() {
+  nodes = {};
+  var c = $('#content'); c.textContent = '';
+  $$('.modes button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === prefs.mode)); });
+  $$('[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === prefs.filter)); });
+  var listView = prefs.filter === 'fav';
+  $('#expandGrp').hidden = listView || prefs.mode === 'overview';
+  $('#recallGrp').hidden = listView || prefs.mode !== 'recall';
+  if (listView) renderFavs(c);
+  else if (prefs.mode === 'overview') renderOverview(c);
+  else renderModules(c);
+  refreshMarks();
+  updateTopH();
+}
+
+function sentNode(sid, text, extra) {
+  var el = h('div', { class: 'sent', tabindex: '0', 'data-s': sid }, h('p', null, text, extra || null), acts(sid));
+  tapReveal(el);
+  return el;
+}
+
+function pointNode(p, num, isSub) {
+  var recall = prefs.mode === 'recall';
+  var el = h('div', { class: 'pt' + (isSub ? ' sub' : '') + (weak[p.id] ? ' is-weak' : ''), 'data-id': p.id, id: 'p-' + p.id.replace(':', '-') });
+  var line = h('div', { class: 'pt-line' });
+  var body = h('div', { class: 'pt-body' });
+  var shown = !recall || revealed.has(p.id);
+  if (shown) {
+    var btn = h('button', { class: 'pt-toggle', 'aria-expanded': 'false', onclick: function () { toggle(p.id); } },
+      h('span', { class: 'num' }, num),
+      h('span', { class: 'pt-text' }, recall && p.cue ? h('span', { class: 'cue-small' }, p.cue) : null, p.text));
+    line.appendChild(btn);
+    line.appendChild(acts(p.id, { weak: true }));
+    el.appendChild(line);
+    fillBody(body, p, isSub);
+    el.appendChild(body);
+    bind(p.id, btn, body);
+  } else {
+    var rb = h('button', { class: 'pt-reveal', onclick: function () { revealed.add(p.id); el.replaceWith(pointNode(p, num, isSub)); } },
+      h('span', { class: 'num' }, num),
+      h('span', null, h('span', { class: 'cue' }, p.cue || '想一想这一条论点'), h('span', { class: 'reveal-hint' }, '显示原句')));
+    line.appendChild(rb);
+    line.appendChild(acts(p.id, { weak: true }));
+    el.appendChild(line);
+  }
+  return el;
+}
+
+function fillBody(body, p, isSub) {
+  var srcBits = [SRC[p.src] || p.src || '教师讲稿', '模块' + CN[p.mod - 1]];
+  body.appendChild(h('div', { class: 'src-line' }, '来源：' + srcBits.join(' · ')));
+  if (p.reasoning && p.reasoning.length) {
+    body.appendChild(h('section', { class: 'layer' }, h('h4', { text: '说理' }),
+      p.reasoning.map(function (r) {
+        var t = txt(r), from = r && r.from;
+        var sid = sidFor('说理', t, p.mod);
+        return sentNode(sid, t, from ? h('span', { class: 'from' }, '〔' + (SRC[from] || from) + '〕') : null);
+      })));
+  }
+  if (p.terms && p.terms.length) {
+    body.appendChild(h('section', { class: 'layer' }, h('h4', { text: '术语' }),
+      h('dl', { class: 'terms' }, p.terms.map(function (t) { return h('div', null, h('dt', { text: t.term }), h('dd', null, fmtUse(t.explain || ''), t.from ? h('span', { class: 'from' }, '〔' + (SRC[t.from] || t.from) + '〕') : null)); }))));
+  }
+  if (p.gap) body.appendChild(h('p', { class: 'gap', text: p.gap }));
+  if (p.see && p.see.length) {
+    body.appendChild(h('div', { class: 'see' }, h('span', { class: 'meta', text: '相关说理：' }),
+      p.see.map(function (s) { return h('a', { href: '#m' + s.module, onclick: function (e) { e.preventDefault(); jumpSee(s); } }, s.label); })));
+  }
+  if (!isSub && p.subs && p.subs.length) {
+    var subs = h('div', { class: 'subs' });
+    p.subs.forEach(function (s, si) { subs.appendChild(pointNode(s, '（' + (si + 1) + '）', true)); });
+    body.appendChild(subs);
+  }
+  var groups = [];
+  if (p.cases && p.cases.length) groups.push(['c', '案例', p.cases.length, function (b) {
+    p.cases.forEach(function (cs) {
+      b.appendChild(h('div', { class: 'case' }, h('h5', { text: cs.name || '案例' }),
+        (cs.text || []).map(function (t) { return h('p', { text: t }); }),
+        cs.source ? h('div', { class: 'meta', text: '来源：' + cs.source }) : null,
+        cs.note ? h('div', { class: 'meta', text: '限定：' + cs.note }) : null));
+    });
+  }]);
+  if (p.official && p.official.length) groups.push(['o', '官方表述', p.official.length, function (b) {
+    p.official.forEach(function (o) { b.appendChild(officialNode(o)); });
+  }]);
+  if (p.use && p.use.length) groups.push(['u', '适用情境', p.use.length, function (b) {
+    b.appendChild(h('ul', { class: 'use-list' }, p.use.map(function (u) { return h('li', { text: fmtUse(u) }); })));
+  }]);
+  if (groups.length) {
+    var row = h('div', { class: 'l4' });
+    body.appendChild(row);
+    groups.forEach(function (g) {
+      var key = p.id + ':' + g[0];
+      var b = h('div', { class: 'l4-body' });
+      g[3](b);
+      var btn = h('button', { 'aria-expanded': 'false', onclick: function () { toggle(key); } }, caret(), g[1] + ' · ' + g[2]);
+      row.appendChild(btn);
+      body.appendChild(b);
+      bind(key, btn, b);
+    });
+  }
+}
+
+function officialNode(o) {
+  var sid = o.sid || sidFor('官方', o.quote, 0);
+  var isPara = o.kind === '转述';
+  var el = h('div', { class: 'off sent', tabindex: '0', 'data-s': sid },
+    h('div', { style: 'flex:1;min-width:0' },
+      h('div', null, h('span', { class: 'tag' + (isPara ? '' : ' official') }, isPara ? '政策转述' : '官方原话'), h('span', { class: 'meta', text: o.source || '' })),
+      h('p', { class: 'quote' + (isPara ? ' para' : ''), text: isPara ? o.quote : '“' + o.quote + '”' }),
+      o.note ? h('p', { class: 'note', text: o.note }) : null,
+      o.use ? h('p', { class: 'use', text: o.use }) : null),
+    acts(sid));
+  tapReveal(el);
+  return el;
+}
+
+function thesisNode(m) {
+  var recall = prefs.mode === 'recall';
+  var wrap = h('div', { class: 'thesis-wrap', id: 't-' + m.no });
+  wrap.appendChild(h('div', { class: 'k', text: '中心论点' }));
+  if (!recall || revealed.has(m.thesisId)) {
+    var row = h('div', { class: 'pt-line' }, h('p', { class: 'thesis', style: 'flex:1;min-width:0' }, m.thesis), acts(m.thesisId, { weak: true }));
+    wrap.appendChild(row);
+    if (m.thesisSrc) wrap.appendChild(h('div', { class: 'src-line', text: '来源：' + m.thesisSrc + '（教学拟写，非领导原话）' }));
+  } else {
+    wrap.appendChild(h('button', { class: 'hidden-thesis', onclick: function () { revealed.add(m.thesisId); wrap.replaceWith(thesisNode(m)); } },
+      h('span', { text: '先在脑中说出本模块的中心论点' }), h('span', { class: 'reveal-hint', text: '显示原句' })));
+  }
+  return wrap;
+}
+
+function renderModules(c) {
+  var recall = prefs.mode === 'recall', weakOnly = prefs.filter === 'weak';
+  c.appendChild(h('p', { class: 'hint', text: weakOnly
+    ? '只列出标为“不熟悉”的论点。点论点句展开说理；取消标记后它会从这里消失。'
+    : recall
+      ? '回忆模式：先看方面名称和提示，在脑中说出论点，再点“显示原句”。想不起道理，就继续点开原句看说理。'
+      : '点论点句展开说理和术语；再点“案例”“官方表述”“适用情境”看第四层。论点句、说理句均为讲稿原句；官方原话带引号并注明出处。' }));
+  var any = false;
+  DATA.forEach(function (m) {
+    var aspects = (m.aspects || []).map(function (a) {
+      var pts = (a.points || []).filter(function (p) { return !weakOnly || weak[p.id] || (p.subs || []).some(function (s) { return weak[s.id]; }); });
+      return { a: a, pts: pts };
+    }).filter(function (x) { return x.pts.length; });
+    if (weakOnly && !aspects.length && !weak[m.thesisId]) return;
+    any = true;
+    var sec = h('section', { class: 'mod', id: 'm' + m.no, 'data-mod': m.no });
+    var headBtn = h('button', { class: 'mod-toggle', 'aria-expanded': 'true', onclick: function () { toggle('M' + m.no); } },
+      caret(), h('span', { class: 'mod-no', text: '模块' + CN[m.no - 1] }), h('span', { class: 'mod-name', text: m.name }));
+    sec.appendChild(h('h2', { class: 'mod-h' }, headBtn));
+    sec.appendChild(thesisNode(m));
+    if (m.question && !weakOnly) sec.appendChild(h('p', { class: 'question', text: '回答的问题：' + qText(m.question) }));
+    var body = h('div', { class: 'mod-body' });
+    aspects.forEach(function (x) {
+      var a = x.a;
+      var asp = h('div', { class: 'asp', id: 'a-' + a.key });
+      var cnt = x.pts.reduce(function (s, p) { return s + 1 + (p.subs ? p.subs.length : 0); }, 0);
+      var abtn = h('button', { class: 'asp-toggle', 'aria-expanded': 'true', onclick: function () { toggle(a.key); } },
+        caret(), h('span', { class: 'asp-name' }, CN[a.no] + '、' + a.name, h('span', { class: 'asp-count', text: '　' + cnt + '条' })));
+      var abody = h('div', { class: 'asp-body' });
+      x.pts.forEach(function (p, pi) { abody.appendChild(pointNode(p, (pi + 1) + '.', false)); });
+      asp.appendChild(h('h3', { class: 'asp-h' }, abtn)); asp.appendChild(abody);
+      body.appendChild(asp);
+      bind(a.key, abtn, abody);
+    });
+    if (!weakOnly) body.appendChild(blocksNode(m));
+    sec.appendChild(body);
+    c.appendChild(sec);
+    bind('M' + m.no, headBtn, body);
+  });
+  if (!any) c.appendChild(h('p', { class: 'empty', text: '还没有标为“不熟悉”的论点。学习或回忆时，点论点句右侧的小旗即可标记。' }));
+}
+
+function blocksNode(m) {
+  var wrap = h('div', { class: 'blocks' });
+  function blk(code, title, fill) {
+    var key = 'M' + m.no + ':' + code;
+    var b = h('div', { class: 'blk-body' }); fill(b);
+    var btn = h('button', { class: 'blk-toggle', 'aria-expanded': 'false', onclick: function () { toggle(key); } }, caret(), title);
+    wrap.appendChild(btn); wrap.appendChild(b); bind(key, btn, b);
+  }
+  if (m.writing && m.writing.length) blk('W', '写作调用 · 标题、开头、结尾、总结判断（' + m.writing.length + '）', function (b) {
+    m.writing.forEach(function (w) {
+      var row = h('div', { class: 'wr', tabindex: '0', 'data-s': w.sid }, h('span', { class: 'wtype', text: w.type }), h('p', null, w.text, h('span', { class: 'from', text: '〔' + (w.src || '教师') + (w.from ? ' · ' + (SRC[w.from] || w.from) : '') + '〕' })), acts(w.sid));
+      tapReveal(row); b.appendChild(row);
+    });
+  });
+  if (m.official && m.official.length) blk('O', '本模块官方表述（' + m.official.length + '）', function (b) { m.official.forEach(function (o) { b.appendChild(officialNode(o)); }); });
+  if (m.use && m.use.length) blk('U', '命题组合与小题切口（' + m.use.length + '）', function (b) { b.appendChild(h('ul', { class: 'use-list' }, m.use.map(function (u) { return h('li', { text: fmtUse(u) }); }))); });
+  if (m.boundary) blk('B', '与其他模块的边界', function (b) { b.appendChild(h('p', { class: 'boundary', text: m.boundary })); });
+  return wrap;
+}
+
+function renderOverview(c) {
+  c.appendChild(h('p', { class: 'hint', text: '八个模块的中心论点和内容索引。点方面名称，进入学习模式并展开到那里。' }));
+  DATA.forEach(function (m) {
+    var n = allPoints(m).length;
+    var sec = h('section', { class: 'ov', id: 'm' + m.no, 'data-mod': m.no },
+      h('div', { class: 'mod-head' }, h('span', { class: 'mod-no', text: '模块' + CN[m.no - 1] }), h('h2', { class: 'mod-name', text: m.name })),
+      h('div', { class: 'pt-line' }, h('p', { class: 'thesis', style: 'flex:1;min-width:0' }, m.thesis), acts(m.thesisId, { weak: true })),
+      m.question ? h('p', { class: 'question', text: '回答的问题：' + qText(m.question) }) : null,
+      h('ul', { class: 'ov-index' }, (m.aspects || []).map(function (a) {
+        return h('li', null, h('button', { onclick: function () { goAspect(m, a); } }, CN[a.no] + '、' + a.name));
+      })),
+      h('div', { class: 'ov-meta', text: (m.aspects || []).length + '个方面 · ' + n + '条论点' }));
+    c.appendChild(sec);
+  });
+  var closing = [];
+  DATA.forEach(function (m) { (m.closing || []).forEach(function (t) { closing.push(t); }); });
+  if (closing.length) {
+    var rows = closing.filter(function (t) { return t.indexOf('|') >= 0; });
+    var paras = closing.filter(function (t) { return t.indexOf('|') < 0; });
+    c.appendChild(h('section', { class: 'closing', id: 'closing' }, h('h2', { text: '八模块课程收束' }),
+      rows.length ? h('dl', { class: 'close-grid' }, rows.map(function (t) {
+        var parts = t.split('|');
+        return h('div', null, h('dt', { text: parts[0].trim() }), h('dd', { text: parts.slice(1).join('|').trim() }));
+      })) : null,
+      paras.map(function (t) { return h('p', { text: t }); }),
+      h('div', { class: 'meta', text: '来源：模块八讲稿“八模块课程收束”' })));
+  }
+}
+
+function renderFavs(c) {
+  var ids = Object.keys(fav);
+  c.appendChild(h('h2', { class: 'list-head', text: '收藏的句子' }));
+  if (!ids.length) { c.appendChild(h('p', { class: 'empty', text: '还没有收藏。点句子右侧的星标即可收藏，收藏会保存在这台设备的浏览器里。' })); return; }
+  var byMod = {};
+  ids.forEach(function (id) { var f = fav[id]; (byMod[f.mod] = byMod[f.mod] || []).push([id, f]); });
+  DATA.forEach(function (m) {
+    var list = byMod[m.no]; if (!list) return;
+    c.appendChild(h('div', { class: 'grp-title', text: '模块' + CN[m.no - 1] + ' · ' + m.name }));
+    list.sort(function (a, b) { return a[1].at - b[1].at; }).forEach(function (pair) {
+      var id = pair[0], f = pair[1];
+      var meta = [f.kind === '官方' ? '官方表述' : f.kind, f.src && f.kind !== '论点' && f.kind !== '子论点' ? (SRC[f.src] || f.src) : ''].filter(Boolean).join(' · ');
+      var row = h('div', { class: 'fav-item' },
+        h('div', { style: 'flex:1;min-width:0' }, h('p', { text: f.kind === '官方' ? '“' + f.t + '”' : f.t }), h('span', { class: 'meta', text: meta })),
+        h('span', { class: 'acts' },
+          h('button', { class: 'act', title: '复制', 'aria-label': '复制', onclick: function () { copyText(f.kind === '官方' ? '“' + f.t + '”' + (f.src ? '（' + f.src + '）' : '') : f.t); } }, icon('copy')),
+          h('button', { class: 'act', title: '回到原处', 'aria-label': '回到原处', onclick: function () { locate(id, f); } }, '↗'),
+          h('button', { class: 'act act-fav fav-on', 'data-sid': id, title: '取消收藏', 'aria-label': '取消收藏', onclick: function () { toggleFav(id); render(); } }, icon('star'))));
+      c.appendChild(row);
+    });
+  });
+}
+
+function renderToc() {
+  var ol = $('#tocList'); ol.textContent = '';
+  DATA.forEach(function (m) {
+    var w = allPoints(m).filter(function (p) { return weak[p.id]; }).length + (weak[m.thesisId] ? 1 : 0);
+    ol.appendChild(h('li', null, h('a', { href: '#m' + m.no, class: m.no === current ? 'on' : '', onclick: function (e) { e.preventDefault(); jumpModule(m.no, false); closeToc(); } },
+      h('span', { text: CN[m.no - 1] }), h('span', { text: m.name }), w ? h('span', { class: 'wk', title: '不熟悉的论点数', text: String(w) }) : h('span'))));
+  });
+}
+
+/* ---------- 跳转与定位 ---------- */
+function scrollToEl(el, flashEl) {
+  if (!el) return;
+  var top = el.getBoundingClientRect().top + window.pageYOffset - (topH() + 12);
+  window.scrollTo(0, Math.max(0, top));
+  if (flashEl) { flashEl.classList.add('flash'); setTimeout(function () { flashEl.classList.remove('flash'); }, 1600); }
+}
+function jumpModule(no, ensureOpen) {
+  if (prefs.filter === 'fav') { prefs.filter = 'all'; savePrefs(); render(); }
+  if (ensureOpen && prefs.mode !== 'overview' && !open.has('M' + no)) { open.add('M' + no); saveOpen(); applyOne('M' + no); }
+  current = no; renderToc();
+  scrollToEl(document.getElementById('m' + no));
+}
+function seeKeyword(label) {
+  return String(label || '').replace(/^模块[一二三四五六七八]\s*·\s*/, '').split(/[（(]/)[0].trim();
+}
+function jumpSee(s) {
+  var m = DATA.filter(function (x) { return x.no === s.module; })[0];
+  if (!m) return;
+  if (s.point) {
+    var hit = allPoints(m).filter(function (p) { return p.text === s.point; })[0];
+    if (hit) { goEntry({ mod: m.no, aspect: hit.aspect, pid: hit.id, sid: hit.id }); return; }
+  }
+  var key = s.aspect || seeKeyword(s.label), a = null;
+  if (key) a = (m.aspects || []).filter(function (x) { return x.name.indexOf(key) >= 0 || key.indexOf(x.name) >= 0; })[0] || null;
+  if (a) goAspect(m, a); else jumpModule(s.module, true);
+}
+function goAspect(m, a) {
+  prefs.filter = 'all';
+  if (prefs.mode === 'recall') savePrefs(); else setMode('study');
+  open.add('M' + m.no); open.add(a.key); saveOpen();
+  render();
+  var el = document.getElementById('a-' + a.key);
+  scrollToEl(el, el && $('.asp-name', el));
+}
+function locate(sid, f) {
+  var e = null;
+  for (var i = 0; i < index.length; i++) if (index[i].sid === sid) { e = index[i]; break; }
+  if (!e) { var p = points[f.pid]; if (p) e = { mod: p.mod, aspect: p.aspect, pid: p.id, sid: p.id }; }
+  if (!e) { toast('找不到原处，内容可能已更新'); return; }
+  goEntry(e);
+}
+function goEntry(e) {
+  closeSearch();
+  prefs.filter = 'all';
+  if (prefs.mode === 'overview') setMode('study');
+  savePrefs();
+  open.add('M' + e.mod);
+  if (e.aspect) open.add(e.aspect);
+  var p = e.pid ? points[e.pid] : null;
+  if (p) {
+    if (p.parent) { open.add(p.parent); revealed.add(p.parent); }
+    if (e.body) open.add(p.id);
+    if (e.group) open.add(p.id + ':' + e.group);
+    revealed.add(p.id);
+  }
+  if (e.target === 'thesis') { var tm = DATA.filter(function (m) { return m.no === e.mod; })[0]; if (tm) revealed.add(tm.thesisId); }
+  if (e.block) open.add('M' + e.mod + ':' + e.block);
+  saveOpen();
+  if (e.target === 'closing') { setMode('overview'); render(); scrollToEl($('#closing')); return; }
+  render();
+  var target = null, flashEl = null;
+  if (e.sid) target = $('[data-s="' + e.sid + '"]') || (p ? document.getElementById('p-' + p.id.replace(':', '-')) : null);
+  if (!target && p) target = document.getElementById('p-' + p.id.replace(':', '-'));
+  if (!target && e.aspect) target = document.getElementById('a-' + e.aspect);
+  if (!target && e.target === 'thesis') target = document.getElementById('t-' + e.mod);
+  if (!target) target = document.getElementById('m' + e.mod);
+  if (target) flashEl = target.classList.contains('pt') ? $('.pt-text', target) : ($('p', target) || target);
+  scrollToEl(target, flashEl);
+}
+
+/* ---------- 搜索 ---------- */
+function runSearch(q) {
+  var box = $('#results'), col = $('#resultsCol');
+  $('#qClear').hidden = !q;
+  if (!q) { box.hidden = true; return; }
+  var ql = q.toLowerCase();
+  var hits = index.filter(function (e) { return e.t && e.t.toLowerCase().indexOf(ql) >= 0; });
+  col.textContent = '';
+  col.appendChild(h('h2', { class: 'list-head', text: '搜索“' + q + '”' }));
+  col.appendChild(h('p', { class: 'meta', text: hits.length ? '共 ' + hits.length + ' 处' + (hits.length > 300 ? '，先列出前 300 处' : '') + '。点结果会展开并定位到原处。' : '没有找到。可以换个词，或缩短关键词。' }));
+  var lastMod = null;
+  hits.slice(0, 300).forEach(function (e) {
+    if (e.mod !== lastMod) { lastMod = e.mod; var m = DATA.filter(function (x) { return x.no === e.mod; })[0]; col.appendChild(h('div', { class: 'grp-title', text: '模块' + CN[e.mod - 1] + ' · ' + (m ? m.name : '') })); }
+    var where = [];
+    if (e.aspect) { var a = findAspect(e.aspect); if (a) where.push(a.name); }
+    if (e.pid && e.kind !== '论点' && e.kind !== '子论点') where.push('“' + clip(points[e.pid].text, 18) + '”');
+    col.appendChild(h('button', { class: 'res', onclick: function () { goEntry(e); } },
+      h('span', { class: 'meta', text: e.kind + (where.length ? ' · ' + where.join(' · ') : '') }),
+      h('span', { class: 'snip' }, snippet(e.t, q))));
+  });
+  box.hidden = false;
+  box.scrollTop = 0;
+}
+function findAspect(key) {
+  var mm = /^M(\d+)A(\d+)$/.exec(key); if (!mm) return null;
+  var m = DATA.filter(function (x) { return x.no === +mm[1]; })[0];
+  return m ? m.aspects[+mm[2]] : null;
+}
+function clip(s, n) { return s.length > n ? s.slice(0, n) + '…' : s; }
+function snippet(t, q) {
+  var i = t.toLowerCase().indexOf(q.toLowerCase());
+  var s = Math.max(0, i - 36), e = Math.min(t.length, i + q.length + 60);
+  var frag = document.createDocumentFragment();
+  frag.appendChild(document.createTextNode((s > 0 ? '…' : '') + t.slice(s, i)));
+  frag.appendChild(h('mark', { text: t.slice(i, i + q.length) }));
+  frag.appendChild(document.createTextNode(t.slice(i + q.length, e) + (e < t.length ? '…' : '')));
+  return frag;
+}
+function closeSearch() { $('#results').hidden = true; }
+
+/* ---------- 其他 ---------- */
+function topH() { return $('#top').offsetHeight; }
+function updateTopH() { document.documentElement.style.setProperty('--top-h', topH() + 'px'); }
+function spy() {
+  var y = topH() + 40, cur = current;
+  $$('[data-mod]').forEach(function (s) { if (s.getBoundingClientRect().top <= y) cur = +s.getAttribute('data-mod'); });
+  if (cur !== current) { current = cur; $$('#tocList a').forEach(function (a, i) { a.classList.toggle('on', DATA[i] && DATA[i].no === current); }); }
+}
+function openToc() { $('#toc').classList.add('open'); $('#scrim').hidden = false; $('#tocBtn').setAttribute('aria-expanded', 'true'); }
+function closeToc() { $('#toc').classList.remove('open'); $('#scrim').hidden = true; $('#tocBtn').setAttribute('aria-expanded', 'false'); }
+function applyTheme() {
+  var t = prefs.theme;
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme');
+  $$('.theme').forEach(function (b) { b.textContent = t === 'light' ? '浅色' : t === 'dark' ? '深色' : '跟随系统'; });
+}
+
+$$('.modes button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var m = b.getAttribute('data-mode');
+    if (prefs.filter === 'fav') prefs.filter = 'all';
+    setMode(m); closeSearch(); render(); window.scrollTo(0, 0);
+  });
+});
+$$('[data-filter]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var f = b.getAttribute('data-filter');
+    prefs.filter = f;
+    if (f === 'weak' && prefs.mode === 'overview') setMode('study');
+    savePrefs(); closeSearch(); render(); window.scrollTo(0, 0);
+  });
+});
+$$('[data-act]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var a = b.getAttribute('data-act');
+    if (a === 'level2') setLevel(2, DATA);
+    else if (a === 'expandAll') setLevel(4, DATA);
+    else if (a === 'collapseAll') setLevel(1, DATA);
+    else if (a === 'expandCur') {
+      var m = DATA.filter(function (x) { return x.no === current; })[0] || DATA[0];
+      setLevel(4, [m]);
+      if (prefs.mode === 'recall') { allPoints(m).forEach(function (p) { revealed.add(p.id); }); revealed.add(m.thesisId); render(); }
+      scrollToEl(document.getElementById('m' + m.no));
+    }
+    else if (a === 'revealAll') { DATA.forEach(function (m) { revealed.add(m.thesisId); allPoints(m).forEach(function (p) { revealed.add(p.id); }); }); render(); }
+    else if (a === 'hideAll') { revealed = new Set(); render(); }
+  });
+});
+var qEl = $('#q');
+qEl.addEventListener('input', function () { clearTimeout(qEl.t); qEl.t = setTimeout(function () { runSearch(qEl.value.trim()); }, 160); });
+qEl.addEventListener('keydown', function (e) { if (e.key === 'Escape') { qEl.value = ''; runSearch(''); qEl.blur(); } });
+$('#qClear').addEventListener('click', function () { qEl.value = ''; runSearch(''); qEl.focus(); });
+document.addEventListener('keydown', function (e) {
+  if (e.key === '/' && document.activeElement !== qEl && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); qEl.focus(); }
+  if (e.key === 'Escape') { closeToc(); }
+});
+$$('.theme').forEach(function (b) { b.addEventListener('click', function () {
+  prefs.theme = prefs.theme === 'auto' ? 'light' : prefs.theme === 'light' ? 'dark' : 'auto';
+  savePrefs(); applyTheme();
+}); });
+$('#tocBtn').addEventListener('click', function () { if ($('#toc').classList.contains('open')) closeToc(); else openToc(); });
+$('#scrim').addEventListener('click', closeToc);
+window.addEventListener('scroll', function () { if (spy.raf) return; spy.raf = requestAnimationFrame(function () { spy.raf = 0; spy(); }); }, { passive: true });
+window.addEventListener('resize', updateTopH);
+
+applyTheme();
+render();
+})();
+</script>
+</body>
+</html>
